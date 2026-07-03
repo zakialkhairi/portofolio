@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4465 >>
+stream
+BT /F1 18 Tf 50 790 Td (Muhammad Zaki Al Khairi) Tj ET
+BT /F1 10 Tf 50 768 Td (Undergraduate Computer Engineering) Tj ET
+BT /F1 8 Tf 50 754 Td (+62-858-8733-3078 | zakialkhairi16@gmail.com | linkedin.com/in/zakialkhairi |) Tj ET
+BT /F1 8 Tf 50 742 Td (github.com/zakialkhairi | Jakarta Selatan) Tj ET
+BT /F1 8 Tf 50 730 Td () Tj ET
+BT /F1 12 Tf 50 722 Td (PROFILE) Tj ET
+BT /F1 9 Tf 50 706 Td (Computer Engineering student at Universitas Indonesia with a focus on full-stack web) Tj ET
+BT /F1 9 Tf 50 693 Td (development, data management, and AI integration. Experienced in building web applications) Tj ET
+BT /F1 9 Tf 50 680 Td (using Next.js, TypeScript, PostgreSQL, and Redis, and knowledgeable in computer networking) Tj ET
+BT /F1 9 Tf 50 667 Td (and network management design. Interested in developing intelligent, data-driven) Tj ET
+BT /F1 9 Tf 50 654 Td (applications that bridge software engineering and AI capabilities.) Tj ET
+BT /F1 8 Tf 50 641 Td () Tj ET
+BT /F1 12 Tf 50 633 Td (EDUCATION) Tj ET
+BT /F1 9 Tf 50 617 Td (Computer Engineering, Universitas Indonesia | Depok, Jawa Barat | Current GPA: 3.22 | 2024 -) Tj ET
+BT /F1 9 Tf 50 604 Td (Present) Tj ET
+BT /F1 9 Tf 50 591 Td (SMA Negeri 8 Jakarta | Jakarta Selatan, DKI Jakarta | GPA: 86.21 | 2021 - 2024) Tj ET
+BT /F1 8 Tf 50 578 Td () Tj ET
+BT /F1 12 Tf 50 570 Td (EXPERIENCE) Tj ET
+BT /F1 9 Tf 50 554 Td (Staff of Strategy Research and Action - Ikatan Mahasiswa Elektro FTUI \(IME FTUI\) | Feb 2025) Tj ET
+BT /F1 9 Tf 50 541 Td (- Dec 2025) Tj ET
+BT /F1 9 Tf 50 528 Td (- Conducted policy research and synthesized socio-political issues into discussion materials) Tj ET
+BT /F1 9 Tf 50 515 Td (to foster critical thinking among engineering students.) Tj ET
+BT /F1 9 Tf 50 502 Td (- Served as Event Lead for Diskusi Elektro, a recurring discussion forum attended by 50+) Tj ET
+BT /F1 9 Tf 50 489 Td (participants per session, coordinating logistics and execution end-to-end.) Tj ET
+BT /F1 9 Tf 50 476 Td (- Designed publication materials including posters and infographics using Figma to support) Tj ET
+BT /F1 9 Tf 50 463 Td (campaigns and event promotion.) Tj ET
+BT /F1 8 Tf 50 450 Td () Tj ET
+BT /F1 12 Tf 50 442 Td (SKILLS) Tj ET
+BT /F1 9 Tf 50 426 Td (Programming Languages: Python, C, C++, Java, TypeScript, JavaScript, SQL, AVR Assembly, VHDL) Tj ET
+BT /F1 9 Tf 50 413 Td (Frameworks & Libraries: Next.js, Express.js, React) Tj ET
+BT /F1 9 Tf 50 400 Td (Databases & Infrastructure: PostgreSQL, Redis, Supabase, Neon) Tj ET
+BT /F1 9 Tf 50 387 Td (Tools & Platforms: Git, GitHub, Nginx, Cloudflare, Postman, Proteus, Arduino IDE, Visual) Tj ET
+BT /F1 9 Tf 50 374 Td (Studio Code, IntelliJ IDEA, Cisco Packet Tracer, Linux Ubuntu) Tj ET
+BT /F1 8 Tf 50 361 Td () Tj ET
+BT /F1 12 Tf 50 353 Td (PROJECTS) Tj ET
+BT /F1 9 Tf 50 337 Td (Applytics \(TypeScript, 2026\): Job application tracker built with Next.js, Express.js,) Tj ET
+BT /F1 9 Tf 50 324 Td (PostgreSQL, and Redis, including tracking, reminders, notes, analytics, JWT authentication,) Tj ET
+BT /F1 9 Tf 50 311 Td (email verification, and VPS deployment.) Tj ET
+BT /F1 9 Tf 50 298 Td (Smart Door Lock with Multi-Mode Access \(AVR Assembly, 2026\): Arduino-based smart lock with) Tj ET
+BT /F1 9 Tf 50 285 Td (password access, serial monitoring, interrupts, timer lockout logic, and direct register) Tj ET
+BT /F1 9 Tf 50 272 Td (manipulation.) Tj ET
+BT /F1 9 Tf 50 259 Td (Is There Anyone? \(Java, 2025\): 2D top-down indie horror escape game using OOP concepts,) Tj ET
+BT /F1 9 Tf 50 246 Td (mission progression, and win/lose game states.) Tj ET
+BT /F1 9 Tf 50 233 Td (16-Channel Parallel Sorting Network \(VHDL, 2025\): FPGA sorter for 16 simultaneous integer) Tj ET
+BT /F1 9 Tf 50 220 Td (inputs using Bitonic Sort architecture.) Tj ET
+BT /F1 9 Tf 50 207 Td (FAST \(Hardware, 2024\): Flood early warning system using HC-SR04, IC 555 timer, NOR gate) Tj ET
+BT /F1 9 Tf 50 194 Td (latch, binary counter, 7-segment display, and Proteus validation.) Tj ET
+BT /F1 8 Tf 50 181 Td () Tj ET
+BT /F1 12 Tf 50 173 Td (CERTIFICATIONS) Tj ET
+BT /F1 9 Tf 50 157 Td (- CCNA - Introduction to Networks - 2026) Tj ET
+BT /F1 9 Tf 50 144 Td (- CCNA - Switching, Routing, and Wireless Essentials - 2026) Tj ET
+BT /F1 9 Tf 50 131 Td (- Red Hat - Getting Started with Linux Fundamentals \(RH104 - RHA\) - Ver. 9.1 - 2026) Tj ET
+BT /F1 8 Tf 50 118 Td () Tj ET
+BT /F1 12 Tf 50 110 Td (PORTFOLIO) Tj ET
+BT /F1 9 Tf 50 94 Td (https://zakialkhairi.vercel.app) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000004758 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+4828
+%%EOF
