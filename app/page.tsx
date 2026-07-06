@@ -3,34 +3,25 @@ import { Navbar } from "@/components/layout/Navbar";
 import { CertificateSection } from "@/components/sections/CertificateSection";
 import { ConnectSection } from "@/components/sections/ConnectSection";
 import { EducationSection } from "@/components/sections/EducationSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { StacksSection } from "@/components/sections/StacksSection";
-
-function SectionDivider() {
-  return (
-    <div className="section-divider" aria-hidden="true">
-      <span />
-    </div>
-  );
-}
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
-        <HeroSection />
-        <SectionDivider />
-        <StacksSection />
-        <SectionDivider />
-        <ProjectsSection />
-        <SectionDivider />
-        <EducationSection />
-        <SectionDivider />
-        <CertificateSection />
-        <SectionDivider />
-        <ConnectSection />
+      <main className="layout-container">
+        <div className="content-col">
+          <HeroSection />
+          <StacksSection />
+          <ExperienceSection />
+          <ProjectsSection />
+          <EducationSection />
+          <CertificateSection />
+          <ConnectSection />
+        </div>
       </main>
       <Footer />
     </>

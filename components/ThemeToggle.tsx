@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 function SunIcon() {
   return (
@@ -43,15 +43,7 @@ function MoonIcon() {
 }
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark";
-    setDark(isDark);
-  }, []);
+  const [dark, setDark] = useState(true);
 
   const toggle = () => {
     const next = !dark;
@@ -63,15 +55,6 @@ export function ThemeToggle() {
       // localStorage unavailable
     }
   };
-
-  // Prevent hydration mismatch: render a placeholder until mounted
-  if (!mounted) {
-    return (
-      <button className="theme-toggle" aria-label="Toggle theme" disabled>
-        <span style={{ opacity: 0 }}>—</span>
-      </button>
-    );
-  }
 
   return (
     <button
