@@ -1,10 +1,37 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
+const eixample = localFont({
+  src: [
+    {
+      path: "../public/fonts/fonnts.com-Eixample_Villa_Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/fonnts.com-Eixample_Villa_Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/fonnts.com-Eixample_Villa_Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/fonnts.com-Eixample_Villa_ExtraBold.otf",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-eixample",
+});
+
 export const metadata: Metadata = {
-  title: "Muhammad Zaki Al Khairi",
+  title: "Under Maintenance — Muhammad Zaki Al Khairi",
   description:
-    "Portfolio of Muhammad Zaki Al Khairi, a Computer Engineering student focused on full-stack web development, data management, AI integration, embedded systems, and networking.",
+    "Muhammad Zaki Al Khairi's portfolio is under maintenance and will be back online soon.",
 };
 
 export default function RootLayout({
@@ -13,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={eixample.variable}>
       <body>{children}</body>
     </html>
   );
