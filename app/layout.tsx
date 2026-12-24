@@ -29,7 +29,7 @@ const eixample = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Under Maintenance — Muhammad Zaki Al Khairi",
+  title: "Muhammad Zaki Al Khairi",
   description:
     "Muhammad Zaki Al Khairi's portfolio is under maintenance and will be back online soon.",
 };
