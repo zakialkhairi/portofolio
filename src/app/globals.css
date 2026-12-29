@@ -273,3 +273,61 @@
     @apply inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-muted underline decoration-edge-interactive underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-current active:text-fg-subtle;
   }
 }
+
+/* Motion layer. .draw traces a path that sets pathLength="1". */
+@layer components {
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .intro {
+    display: none;
+  }
+
+  html[data-intro="play"] {
+    /* 1.15s hold + 0.24s fade, then out of the way of pointer and keyboard. */
+    .intro {
+      display: flex;
+      animation: intro-out 0.24s linear 1.15s forwards;
+    }
+
+    .intro .draw {
+      animation-duration: 0.45s;
+    }
+
+    .intro-coords {
+      animation: fade-in 0.15s linear 0.75s backwards;
+    }
+
+    .hero-mark .draw {
+      animation-delay: 1.15s;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes intro-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

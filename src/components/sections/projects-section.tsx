@@ -44,12 +44,14 @@ function Tags({ items }: { items: string[] }) {
   );
 }
 
-export function ProjectCard({ project, lead = false }: { project: Project; lead?: boolean }) {
+type CardProps = { project: Project; lead?: boolean; step?: number };
+
+export function ProjectCard({ project, lead = false, step = 0 }: CardProps) {
   const { slug, title, category, status, summary, stack, architecture, liveUrl, repoUrl } = project;
 
   return (
     <li className={`bg-bg ${lead ? "md:col-span-2 md:grid md:grid-cols-[1fr_17rem]" : "flex"}`}>
-      <article className="gutter flex w-full flex-col py-6">
+      <article className="gutter flex w-full flex-col py-6" data-reveal={step}>
         <div className="cad-label flex flex-wrap gap-x-4">
           <span>{projectCode(project)}</span>
           <span>{category}</span>
@@ -98,7 +100,7 @@ export function ProjectGrid({ items }: { items: Project[] }) {
   return (
     <ul className="grid gap-px border-t border-edge bg-edge md:grid-cols-2">
       {items.map((project, index) => (
-        <ProjectCard key={project.slug} project={project} lead={hasLead && index === 0} />
+        <ProjectCard key={project.slug} project={project} lead={hasLead && index === 0} step={index % 2} />
       ))}
     </ul>
   );
@@ -107,8 +109,8 @@ export function ProjectGrid({ items }: { items: Project[] }) {
 export function LabList({ items }: { items: LabItem[] }) {
   return (
     <ul className="divide-y divide-edge border-t border-edge">
-      {items.map((lab) => (
-        <li key={lab.title} className="gutter grid gap-x-6 gap-y-2 py-5 md:grid-cols-[4rem_1fr_10rem]">
+      {items.map((lab, index) => (
+        <li key={lab.title} data-reveal={index} className="gutter grid gap-x-6 gap-y-2 py-5 md:grid-cols-[4rem_1fr_10rem]">
           <span className="cad-label leading-6">LAB-{pad(labs.indexOf(lab) + 1)}</span>
           <div>
             <h3 className="title-3">{lab.title}</h3>

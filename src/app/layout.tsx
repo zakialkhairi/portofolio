@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { AmbientFxBar } from "@/components/motion/ambient-fx-bar";
+import { DraftingIntro } from "@/components/motion/drafting-intro";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { SpecReveal } from "@/components/motion/spec-reveal";
 import { BlueprintFooter } from "@/components/shell/blueprint-footer";
 import { SiteFrame } from "@/components/shell/site-frame";
 import { SysNav } from "@/components/shell/sys-nav";
@@ -29,6 +33,9 @@ export const metadata: Metadata = {
 // Runs before first paint so a saved light theme never flashes dark.
 const themeBootScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
 
+// Also before first paint: play the FIG_001 intro once per session, never under reduced motion.
+const introBootScript = `try{if(!sessionStorage.getItem("zaki_intro_seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("zaki_intro_seen","1");document.documentElement.dataset.intro="play"}}catch{}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -40,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
       <body className="font-sans antialiased">
         <a
@@ -48,11 +56,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
-        <SiteFrame>
-          <SysNav />
-          {children}
-          <BlueprintFooter />
-        </SiteFrame>
+        <MotionProvider>
+          <DraftingIntro />
+          <SiteFrame>
+            <SysNav />
+            {children}
+            <BlueprintFooter />
+          </SiteFrame>
+          <AmbientFxBar />
+          <SpecReveal />
+        </MotionProvider>
       </body>
     </html>
   );

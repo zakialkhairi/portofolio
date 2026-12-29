@@ -16,7 +16,8 @@ export function Section({ id, sheet, title, count, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
       <HatchDivider label={`SEC_${pad(sheet)}`} />
-      <div className="mx-auto max-w-3xl">
+      {/* Sections with a count reveal row by row, the rest as one module. */}
+      <div className="mx-auto max-w-3xl" data-reveal={count === undefined ? 0 : undefined}>
         <h2 id={`${id}-title`} className="display-2 gutter pt-10 pb-5 md:pt-14 md:pb-6">
           {title}
           {count !== undefined && (

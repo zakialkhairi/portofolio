@@ -12,7 +12,7 @@ const cells = [
 
 export function BlueprintFooter() {
   return (
-    <footer className="border-b border-edge">
+    <footer className="border-b border-edge max-lg:pb-16">
       <div className="mx-auto max-w-3xl">
         <dl className="grid grid-cols-2 gap-px border-b border-edge bg-edge md:grid-cols-6">
           {cells.map(({ term, value, span }) => (

@@ -1,26 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { BlueprintMonogram } from "@/components/motion/blueprint-monogram";
 import { CopyEmail } from "@/components/shell/copy-email";
 import { LiveClockWib } from "@/components/shell/live-clock-wib";
 import { siteConfig } from "@/data/site-config";
-
-/** Single strokes on an 8-unit grid, so phase 3 can draw each path with pathLength. */
-function Monogram() {
-  return (
-    <svg
-      viewBox="0 0 104 48"
-      aria-hidden="true"
-      className="h-12 fill-none stroke-fg md:h-16"
-      strokeWidth="6"
-      strokeMiterlimit="10"
-    >
-      <path d="M4 7H40L8 41H44" />
-      <path d="M59 4V44" />
-      <path d="M98 5L62 27" />
-      <path d="M74 20L98 43" />
-    </svg>
-  );
-}
 
 function Avatar() {
   if (siteConfig.avatar) {
@@ -65,11 +48,7 @@ export function HeroOverview() {
   return (
     <section id="overview" aria-labelledby="overview-title">
       <div className="hatch-fill border-b border-edge">
-        <div className="mx-auto flex h-28 max-w-3xl items-center justify-center md:h-40">
-          <div className="border border-edge bg-bg px-6 py-4 md:px-8 md:py-5">
-            <Monogram />
-          </div>
-        </div>
+        <BlueprintMonogram />
       </div>
 
       <div className="mx-auto max-w-3xl">
