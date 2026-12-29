@@ -49,6 +49,13 @@ export function AmbientFxBar() {
   const speed = useRef(1);
   useClickSound(sfx);
 
+  // Sent by the command palette.
+  useEffect(() => {
+    const onMode = (event: Event) => setMode((event as CustomEvent<"off" | FxMode>).detail);
+    window.addEventListener("fx-mode", onMode);
+    return () => window.removeEventListener("fx-mode", onMode);
+  }, []);
+
   const active = reduced ? "off" : mode;
 
   function changeSpeed(by: number) {

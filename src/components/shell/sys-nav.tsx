@@ -1,7 +1,8 @@
 "use client";
 
-import { Menu, Search } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
+import { CommandPalette } from "@/components/shell/command-palette";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { navItems, siteConfig } from "@/data/site-config";
 import { pad } from "@/lib/pad";
@@ -45,17 +46,7 @@ export function SysNav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* TODO(phase 4): open the command palette. Disabled and labelled until then. */}
-          <button
-            type="button"
-            disabled
-            aria-label="Command palette, coming soon"
-            className="inline-flex h-11 shrink-0 items-center gap-1.5 px-2 text-xs text-fg-subtle"
-          >
-            <Search aria-hidden="true" size={15} strokeWidth={1.65} />
-            <kbd className="font-mono max-md:hidden">⌘K</kbd>
-            soon
-          </button>
+          <CommandPalette />
 
           <ThemeToggle />
 
