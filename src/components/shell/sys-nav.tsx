@@ -6,6 +6,7 @@ import { CommandPalette } from "@/components/shell/command-palette";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { navItems, siteConfig } from "@/data/site-config";
 import { pad } from "@/lib/pad";
+import { scrollInPage } from "@/lib/scroll-in-page";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -16,6 +17,7 @@ function NavList({ className }: { className: string }) {
         <li key={label}>
           <Link
             href={href}
+            onNavigate={(event) => scrollInPage(href) && event.preventDefault()}
             className="flex min-h-11 items-center font-mono text-[0.8125rem] whitespace-nowrap text-fg-muted underline-offset-4 transition-colors duration-150 hover:text-fg hover:underline active:text-fg-subtle md:px-2"
           >
             <span className="text-fg-subtle">
@@ -35,6 +37,7 @@ export function SysNav() {
       <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 border-x border-edge pr-4 pl-1.5 md:px-3.5 xl:px-5.5">
         <Link
           href="/"
+          onNavigate={(event) => scrollInPage("/") && event.preventDefault()}
           aria-label={`${siteConfig.name}, home`}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm font-display text-lg font-semibold text-fg transition-colors duration-150 hover:bg-surface-hover active:bg-surface-elevated"
         >

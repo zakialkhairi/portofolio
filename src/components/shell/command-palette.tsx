@@ -8,6 +8,7 @@ import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 import { toggleTheme } from "@/components/shell/theme-toggle";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
+import { scrollInPage } from "@/lib/scroll-in-page";
 
 const sections = [
   ["Home", "/"],
@@ -74,11 +75,7 @@ export function CommandPalette() {
   }
 
   function go(href: string) {
-    const id = href.split("#")[1];
-    // router.push does not scroll again when the URL already holds this hash.
-    if (id && window.location.pathname === "/" && window.location.hash === `#${id}`) {
-      document.getElementById(id)?.scrollIntoView();
-    } else router.push(href);
+    if (!scrollInPage(href)) router.push(href);
   }
 
   // Stays open, so the result is visible.

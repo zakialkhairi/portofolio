@@ -6,7 +6,7 @@ Ditulis 31 Des 2026 di akhir Fase 4. Situs: https://zakialkhairi.vercel.app (aut
 
 - **`AGENTS.md` sudah usang.** Isinya masih desain lama (latar krem, Eixample Villa) dan bertentangan dengan `docs/DESIGN_SPEC.md`. Ikuti `DESIGN_SPEC.md` dan kode yang ada. Jangan "kembalikan" desain ke `AGENTS.md`.
 - Next.js 16.5.3 dengan pnpm. Baca `node_modules/next/dist/docs/` sebelum memakai API Next.
-- Nomor telepon **tidak boleh** masuk repo (publik). Riwayat Git sudah ditulis ulang untuk menghapusnya; clone lama jangan di-push.
+- Nomor telepon **tidak boleh** masuk repo (publik). Mulai dari clone baru; jangan push clone lama.
 - Jalankan `pnpm` hanya di root repo ini. Di folder induk ia bisa naik ke `C:\Users\ASUS\package.json` dan mengubah instalasi di sana.
 - Cek: `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`.
 
@@ -64,14 +64,14 @@ Audit otomatis tidak mengukur kontras teks di dalam SVG, popover, atau dialog. I
    - Apakah `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` proyek Group 11?
    - Hapus font Eixample Villa di `public/fonts/` (berbayar, dari `fonnts.com`, tidak dipakai, publik)?
    - Selaraskan atau hapus `AGENTS.md` lama?
-7. Deploy Vercel, lalu Lighthouse (belum pernah dijalankan).
+7. Lighthouse di situs live (lokal sudah 99 sampai 100).
+8. Temuan MEDIUM dan LOW di `docs/AUDIT_REPORT.md`.
 
 ## Risiko untuk smoke test
 
-- **Belum diuji:** perangkat sentuh asli, Safari, Firefox, bunyi SFX.
+- **Belum diuji:** perangkat sentuh asli, Safari asli, screen reader, bunyi SFX. Hasil audit terbaru ada di `docs/AUDIT_REPORT.md`.
 - **Intro** menutupi konten sekitar 1,4 detik di kunjungan pertama; bisa memengaruhi LCP.
 - **Reveal:** elemen di bawah layar transparan sampai di-scroll. Screenshot full-page otomatis bisa tampak kosong.
 - **Build** butuh jaringan ke Fontshare. Jika Fontshare mati, build gagal.
-- **Palette** bisa tertutup panel FX jika panel itu terbuka saat `⌘K` ditekan (popover ada di top layer). Belum diuji.
+- **Palette** tertutup menu mobile jika menu itu terbuka saat `Ctrl+K` ditekan (M-4 di laporan audit).
 - **Replay intro** memuat ulang halaman, jadi FX dan SFX kembali `OFF`.
-- **Commit lama** berisi nomor telepon masih bisa dibuka di GitHub lewat SHA langsung; hanya GitHub Support yang bisa menghapusnya.
