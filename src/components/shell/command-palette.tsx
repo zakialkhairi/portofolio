@@ -13,7 +13,7 @@ import { scrollInPage } from "@/lib/scroll-in-page";
 
 const sections = [
   ["Home", "/"],
-  ["Projects", "/#projects"],
+  ["Projects", "/projects"],
   ["Labs", "/#labs"],
   ["Stack", "/#stack"],
   ["Experience", "/#experience"],

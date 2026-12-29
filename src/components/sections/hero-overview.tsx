@@ -62,7 +62,8 @@ export function HeroOverview() {
             </h1>
           </div>
           <div className="gutter py-6 max-md:col-span-2 md:pt-4 md:pb-8">
-            <p className="prose-body">{siteConfig.description}</p>
+            <p className="cad-label">{siteConfig.microLabel}</p>
+            <p className="prose-body mt-2">{siteConfig.description}</p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-status-bg px-3 py-1 text-sm text-status">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
               {siteConfig.availability}
@@ -86,7 +87,7 @@ export function HeroOverview() {
           <Fact term="EMAIL">
             <CopyEmail email={siteConfig.email} />
           </Fact>
-          <Fact term="GRADUATION">Expected around August 2027</Fact>
+          <Fact term="GRADUATION">{siteConfig.graduation}</Fact>
           <Fact term="GITHUB">
             <a href={siteConfig.social.github} className="text-link">
               {withoutProtocol(siteConfig.social.github)}

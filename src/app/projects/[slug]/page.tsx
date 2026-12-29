@@ -63,14 +63,13 @@ export default async function ProjectPage({ params }: Props) {
   if (index === -1) notFound();
 
   const project = projects[index];
-  const { title, year, role, status, category, summary, problem, architecture } = project;
+  const { title, year, type, status, summary, problem, architecture } = project;
 
   // Facts still open in TODO_LINKS.md are null and leave no empty cell behind.
   const facts = [
     { term: "SHEET", value: `${pad(index + 1)} OF ${pad(projects.length)}` },
-    { term: "CATEGORY", value: category },
+    { term: "TYPE", value: type },
     { term: "YEAR", value: year },
-    { term: "ROLE", value: role },
     { term: "STATUS", value: status && <StatusTag status={status} /> },
   ].filter(({ value }) => value !== null);
 
@@ -94,9 +93,12 @@ export default async function ProjectPage({ params }: Props) {
 
         <dl className="flex flex-wrap gap-px border-t border-edge bg-edge">
           {facts.map(({ term, value }) => (
-            <div key={term} className="grow basis-36 bg-bg px-4 py-3 first:pl-4 md:px-5 md:first:pl-6 xl:first:pl-8">
+            <div
+              key={term}
+              className={`grow basis-36 bg-bg px-4 py-3 first:pl-4 md:px-5 md:first:pl-6 xl:first:pl-8 ${term === "TYPE" ? "md:basis-72" : ""}`}
+            >
               <dt className="cad-label">{term}</dt>
-              <dd className="mt-1 text-sm text-fg-secondary">{value}</dd>
+              <dd className="mt-1 text-sm text-balance text-fg-secondary">{value}</dd>
             </div>
           ))}
         </dl>

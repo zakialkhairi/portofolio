@@ -1,274 +1,241 @@
-# CONTENT_BRIEF.md
+# Portfolio Content Brief — Muhammad Zaki Al Khairi
 
-> **Phase:** Fase 0 (Verified Content & Copy Source of Truth)
-> **Owner:** Muhammad Zaki Al Khairi (Zaki)
-> **Editorial Policy:** Strictly follows `antislop-copywriting` (zero em dashes, zero AI buzzwords, zero fabricated metrics, zero copied third-party data, active human voice, natural sentence case in lists). Every missing URL, asset, or unconfirmed detail carries an explicit `[TODO-XX]` tag tracked in `docs/TODO_LINKS.md`.
-
----
-
-## 1. Identity & Privacy Guardrails
-
-| Field | Verified Content | Public Display Policy |
-|---|---|---|
-| Full Name | Muhammad Zaki Al Khairi | Hero `<h1>`, page `<title>`, `/llms.txt` |
-| Short Name / Handle | Zaki (`@zakialkhairi`) | Sticky nav (`SYS_NAV // REV_01`), footer coordinate |
-| Academic Status | Undergraduate Computer Engineering (S1 Teknik Komputer), Dept. of Electrical Engineering, FTUI Universitas Indonesia (Semester 6) | Hero subtitle & Tabular Overview |
-| Availability Status | `Open for KP / Internship · July 2027` | Single functional status badge in Hero *(Middot replaces em dash per `antislop` R-02; explicit confirmation requested in `[TODO-04]`)* |
-| Academic Timeline | KP / Internship target: July 2027; Expected graduation: ~August 2027 | Tabular Overview & `/llms.txt` |
-| Current Campus Role | Teaching Assistant (Asisten Dosen), Advanced Mathematics (Matematika Lanjut), Universitas Indonesia | Overview & Experience bar (`[TODO-09]` for exact term & duties) |
-| Location & Timezone | Jakarta Selatan / Depok, Indonesia (WIB, UTC+7) | Tabular Overview + live WIB clock (`tabular-nums`) |
-| Career Focus | Network Engineering, IoT, Linux Server Administration, Cloud/Infra, Cyber Security, Full-Stack Web Development | Hero role line, Profile & `/llms.txt` |
-| GitHub | `https://github.com/zakialkhairi` | Verified public channel |
-| LinkedIn | `https://www.linkedin.com/in/zakialkhairi/` | Verified public channel |
-| Email | `zakialkhairi16@gmail.com` | Verified address; confirm `mailto:` + copy vs. copy-only in `[TODO-03]` |
-| Portfolio URL | `https://zakialkhairi.vercel.app` | Canonical metadata URL only (do not self-link in Connect strip) |
-| Personal Phone | **REDACTED (NEVER PUBLISH)** | Permanently excluded from source code, public UI, and `/llms.txt`. Share only in direct private applications. |
-
----
-
-## 2. Section-by-Section Content & Copy
-
-### 2.1 Sticky Navigation (`SYS_NAV // REV_01`)
-
-Every nav link points to an existing section anchor or real route (zero dead links per R-24):
-- **Left brand anchor:** `ZAKI` (`#top`) with subtle mono tag `REV_01`
-- **Section anchors (desktop `>= 768px` / mobile `Menu` drawer):** `Projects` (`#projects`), `Labs` (`#labs`), `Stack` (`#stack`), `Track Record` (`#track-record`), `Connect` (`#connect`)
-- **Right controls:** Command Palette trigger (`Search` / `Cmd+K`), Theme Toggle (`Dark` / `Light`), and on `< 768px` a labelled `Menu` button (`>= 44x44px`)
-
-### 2.2 Blueprint Hero & Tabular Overview (`SEC_01 // IDENTITY`)
-
-- **Avatar:** Monochrome circular portrait (`[TODO-01]`: existing `public/images/profile/profile.jpeg` is `853x1280` color portrait; confirm monochrome crop or replacement).
-- **Status Badge:** `Open for KP / Internship · July 2027` (solid `6px` emerald status dot, zero glow, zero looping pulse).
-- **Headline (`<h1>`):** `Muhammad Zaki Al Khairi`
-- **Role Line:** `Computer Engineering student at Universitas Indonesia. I build network tooling, embedded firmware, Linux infrastructure, and full-stack web software.`
-- **Primary CTAs (action-specific per R-15):**
-  - Primary solid button: `Download CV (PDF)` -> `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` (`[TODO-13]` update for Semester 6 & verify phone redaction)
-  - Secondary hairline button: `View GitHub` -> `https://github.com/zakialkhairi`
-  - Utility action button: `Copy Email` (copies `zakialkhairi16@gmail.com`, announces `"Email copied to clipboard"` via `aria-live="polite"`, pending `[TODO-03]`)
-- **Tabular Overview (2-column hairline table on `>= 768px`, 1-column stack on `< 768px`):**
-  - `ROLE`: Teaching Assistant (Matematika Lanjut, UI) · Semester 6 Computer Engineering
-  - `FOCUS`: Networking · IoT · Linux Infra · Cyber Security · Full-Stack Web
-  - `LOCATION`: Jakarta Selatan / Depok, ID · `HH:MM:SS WIB (UTC+7)`
-  - `TARGET`: KP / Internship July 2027 · Est. graduation ~Aug 2027
-  - `GITHUB`: `github.com/zakialkhairi`
-  - `LINKEDIN`: `linkedin.com/in/zakialkhairi`
-
-### 2.3 Profile & Verified Highlights (`SEC_02 // PROFILE`)
-
-#### About Prose (Plain, Active Voice, Zero Buzzwords)
-
-> I am a sixth-semester Computer Engineering student at the Department of Electrical Engineering, Faculty of Engineering, Universitas Indonesia (FTUI). My work spans full-stack web applications, Linux server administration, computer networking, embedded C++ and AVR firmware, and practical network security labs.
+> Source of truth for all copy, metadata, projects, labs, stack, and education on the portfolio website.
+> **Strict rule:** Do not invent download counts, user numbers, GitHub stars, testimonials, or unverified metrics. Anything marked `[TODO]` or `[VERIFY]` belongs in `docs/TODO_LINKS.md` and must render gracefully or remain hidden until confirmed.
 >
-> Outside classes, I teach as an Assistant Lecturer (Asisten Dosen) for Advanced Mathematics (Matematika Lanjut) at UI and previously ran policy research and discussion forums at IME FTUI. I am preparing for a Kerja Praktik (internship) starting July 2027 in network engineering, Linux/cloud infrastructure, IoT, cyber security, or full-stack development.
-
-#### Engineering Highlights Strip (Verified Facts Only, Zero Fabricated Metrics)
-
-Compact 1px hairline row (`rhythmdoshi.xyz` modular influence, strictly grounded in verifiable records):
-- **Core builds:** 5 flagship projects spanning Jabodetabek transit data, network security labs, ESP32 FreeRTOS telemetry, AI route agents, and VPS-deployed web software.
-- **Systems foundation:** Bare-metal AVR Assembly, VHDL FPGA sorting, and POSIX C Linux systems programming.
-- **Verified credentials (2026):** Cisco CCNA (Introduction to Networks; Switching, Routing, and Wireless Essentials) and Red Hat Linux Fundamentals (RH104).
-- **Availability:** Seeking KP / Internship for July 2027 (expected graduation ~August 2027).
+> **Read §11 first.** It lists where the repositories and live sites disagree with §1 to §10. The website follows §11.
 
 ---
 
-### 2.4 Flagship Projects (`SEC_03 // FLAGSHIP_PROJECTS`)
+## 1. Identity & Global Metadata
 
-Five flagship builds with intentional visual hierarchy: **Lintara** spans full width (`col-span-full`) as the lead architecture card, followed by a 2-column hairline grid for builds 02 to 05. External Live and Repo buttons render only when a verified URL exists (zero placeholder `href="#"` controls).
+| Field | Value |
+| :--- | :--- |
+| Full Name | Muhammad Zaki Al Khairi |
+| Short Name / Handle | Zaki · `@zakialkhairi` |
+| Monogram | `ZK` |
+| Role Line | Computer Engineering Student · Systems, Networking & Web |
+| Institution | Universitas Indonesia — Dept. of Electrical Engineering, Faculty of Engineering |
+| Location | Jakarta Selatan / Depok, Indonesia |
+| Timezone | `Asia/Jakarta` (WIB, UTC+7) |
+| Status Badge | `Open for KP / Internship — July 2027` |
+| Expected Graduation | August 2027 (target) |
+| Public Email | `zakialkhairi16@gmail.com` `[VERIFY_PUBLIC_EMAIL]` |
+| GitHub | `https://github.com/zakialkhairi` |
+| LinkedIn | `https://www.linkedin.com/in/zakialkhairi/` |
+| Site URL | `[TODO: NEXT_PUBLIC_SITE_URL]` |
+| Phone Number | **DO NOT PUBLISH** (keep out of public repository and JSON-LD) |
 
-#### 01. Lintara (Full-Width Lead Feature)
+---
+
+## 2. Voice & Anti-Cliché Copy Rules
+
+- **Register:** Plain, direct engineering English. Prefer nouns, verbs, and concrete constraints over adjectives.
+- **Banned words:** *passionate, innovative, cutting-edge, dedicated, seamless, synergy, leverage, elevate, robust, enthusiast, lifelong learner, crafting digital experiences, turning ideas into reality, pixel-perfect guru*.
+- **Copy ratio:** Every section should explain *what the system does*, *what constraint drove the design*, and *which tools were used*—not self-praise.
+
+---
+
+## 3. Hero & About Copy
+
+### Hero Tagline
+`Computer Engineering student building networked systems, embedded firmware, and web tools.`
+
+### Hero Subline (Optional micro-label)
+`Teknik Komputer · Universitas Indonesia · Available July 2027`
+
+### About Section (Short)
+> I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia working across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.
+>
+> Most of my projects start from a practical constraint: serving Greater Jakarta transit data without heavy tile infrastructure, isolating SQL injection and IDOR flaws inside a controlled academic portal, or pinning real-time sensor and network tasks onto separate ESP32 cores. I rely on public transit daily and care about software that stays fast, legible, and straightforward to debug.
+>
+> Currently looking for a *Kerja Praktik* (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting **July 2027**.
+
+### Quick Highlights (3 concise bullets)
+- **Coursework focus:** Operating Systems, Computer Networks, Network Security, Real-Time Systems & IoT, Embedded Systems, Database Systems, and Modern Computer Architecture.
+- **Credential:** CCNA: Switching, Routing, and Wireless Essentials — Cisco Networking Academy (May 2026).
+- **Teaching:** Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*), Universitas Indonesia `[VERIFY_DATES]`.
+
+---
+
+## 4. Navigation Labels (`SYS_NAV // REV_01`)
+
+- `01 //HOME` → `/`
+- `02 //PROJECTS` → `/projects`
+- `03 //STACK` → `/#stack`
+- `04 //NOTES` → `/#notes`
+- Action button: `⌘K` (Command Palette trigger)
+
+---
+
+## 5. Flagship Projects (`PRJ-01` – `PRJ-05`)
+
+> Order matches engineering breadth across full-stack transit data, web security, real-time IoT, agentic AI workflows, and backend systems.
+
+### `PRJ-01` · Lintara
 - **Slug:** `lintara`
-- **Domain Tag:** `FULL-STACK / TRANSIT DATA`
-- **Live URL:** `https://lintara-sage.vercel.app/` (verified)
-- **Repo URL:** None shown. `zakialkhairi/Lintara` is private as of 2026-12-29, so a public link returns 404 (`[TODO-17]`).
-- **Preview Asset:** `[TODO-12]` (`16:10` dark-mode screenshot of Jabodetabek transit heatmap & schedule view)
-- **Summary:** Crowd-density map and schedule explorer for Greater Jakarta (Jabodetabek) rail, covering KRL Commuter Line, MRT Jakarta, and LRT Jabodebek.
-- **Coverage (read from the live site on 2026-12-29):** 84 KRL, 13 MRT Jakarta, and 18 LRT Jabodebek stations. TransJakarta is marked "Segera Hadir" (coming soon) and LRT Jakarta is not listed, so neither is claimed as covered.
-- **Technical scope:**
-  - Renders interactive vector maps with MapLibre GL JS and Protomaps PMTiles for quick pan and zoom across Jabodetabek transit lines.
-  - Stores and queries schedule records in Neon PostgreSQL through Drizzle ORM, paired with Upstash Redis caching.
-  - Presents multi-operator schedules and station crowd levels in one view so commuters can check conditions before boarding.
-- **Stack:** `Next.js`, `TypeScript`, `MapLibre GL JS`, `Protomaps PMTiles`, `Neon PostgreSQL`, `Drizzle ORM`, `Upstash Redis`
+- **Year:** `2026`
+- **Type:** Solo Project · Full-Stack Web
+- **Status:** `LIVE` / `ACTIVE`
+- **Live URL:** `https://lintara-sage.vercel.app/`
+- **Repository:** `https://github.com/zakialkhairi/Lintara`
+- **Stack Tags:** `Next.js`, `TypeScript`, `MapLibre GL JS`, `Protomaps (PMTiles)`, `Neon PostgreSQL`, `Drizzle ORM`, `Upstash Redis`
+- **One-line Summary:** Public-transit crowd-density heatmap and schedule web app for Greater Jakarta's rail and BRT lines.
+- **Problem:** Commuters navigating Jabodetabek rail and bus networks lack a fast, uncluttered interface that combines station schedules with crowd-density context without bloating bandwidth or relying on expensive commercial map APIs.
+- **Architecture:** Built as a Next.js and TypeScript app backed by Neon PostgreSQL with Drizzle ORM for structured line/station data and Upstash Redis for low-latency caching. Maps render through MapLibre GL JS consuming Protomaps (`PMTiles`) vector archives, covering 5 KRL Commuter Line routes, MRT Jakarta, LRT Jabodebek, LRT Jakarta, and TransJakarta.
+- **Key Decisions & Trade-offs:**
+  - Switched from hosted third-party map tiles to Protomaps (`PMTiles`) to keep map rendering low-latency, self-contained, and free of per-request API quotas.
+  - Documented UI/map iterations via Architecture Decision Records (theme switcher, map sidebar layout, and mode hub routing across v2.1–v2.2 updates).
+  - Kept the map interface dark and minimal to preserve legibility over transit lines and crowd layers.
+- **Outcome / Current Status:** Live on Vercel and actively refined as a solo project. `[TODO_METRIC: verified station/route count & baseline latency]`
 
-#### 02. Finpro Kemjar
+---
+
+### `PRJ-02` · Finpro Kemjar
 - **Slug:** `finpro-kemjar`
-- **Domain Tag:** `CYBER SECURITY / LAB`
-- **Live URL:** `https://finpro-kemjar.vercel.app/` (verified)
-- **Repo URL:** `https://github.com/zakialkhairi/finpro-kemjar` (public, verified 2026-12-29; 2026, team of two)
-- **Preview Asset:** `[TODO-12]` (`16:10` screenshot framed with clear educational lab context)
-- **Summary:** Intentionally vulnerable academic portal built for Network Security (Keamanan Jaringan) coursework to demonstrate SQL Injection and Insecure Direct Object Reference (IDOR) vulnerabilities alongside remediation patterns.
-- **Technical scope:**
-  - Seeds 21 test accounts across student and admin roles on SQLite so every exploit walkthrough stays reproducible.
-  - Isolates vulnerable query paths and broken authorization endpoints on Next.js 16 for controlled security testing.
-- **Stack:** `Next.js 16`, `TypeScript`, `SQLite`, `SQLi / IDOR Security Lab`
+- **Year:** `2026`
+- **Type:** Network Security Final Project · Security Lab
+- **Status:** `DEPLOYED`
+- **Live URL:** `https://finpro-kemjar.vercel.app/`
+- **Repository:** `https://github.com/zakialkhairi/finpro-kemjar` `[VERIFY_REPO_SCOPE]`
+- **Stack Tags:** `Next.js 16`, `TypeScript`, `SQLite`, `Vercel`
+- **One-line Summary:** Controlled academic portal seeded with 21 test accounts to demonstrate SQL Injection and IDOR exploitation alongside patched fixes.
+- **Problem:** Abstract security slides rarely show how authorization gaps and raw query construction fail under real HTTP requests. The course capstone required a reproducible target environment that could be both exploited safely and remediated cleanly.
+- **Architecture:** Full-stack Next.js 16 application backed by an embedded SQLite database pre-populated with 21 synthetic student/staff accounts. Separate Git branches isolate vulnerable implementations from their remediated counterparts.
+- **Key Decisions & Trade-offs:**
+  - Selected SQLite over a managed database server so the vulnerable dataset stays deterministic, lightweight, and easy to reset between demonstrations.
+  - Restricted the scope to synthetic test records with zero real user credentials.
+- **Outcome / Current Status:** Deployed for academic demonstration with documented vulnerable and remediated code paths. `[TODO_METRIC: list of specific SQLi/IDOR endpoints remediated]`
 
-#### 03. ESP32 Smart Solar Tracker & BMS
-- **Slug:** `esp32-solar-tracker-bms`
-- **Domain Tag:** `EMBEDDED / IOT`
-- **Live URL:** None (hardware/firmware project)
-- **Repo URL:** `[TODO-06]`
-- **Preview Asset:** `[TODO-12]` (hardware build photograph or clean SVG block schematic)
-- **Summary:** Dual-core FreeRTOS C++ firmware (`main.cpp`) combining automated solar panel tracking with real-time battery monitoring, local LCD output, and remote telemetry alerts.
-- **Technical scope:**
-  - Splits sensor sampling, SG90 servo actuation guided by an LDR array, and network publishing across ESP32 dual-core FreeRTOS tasks.
-  - Reads voltage and current from an INA219 sensor, updates a 16x2 I2C LCD locally, publishes telemetry over MQTT, and sends alerts via Discord and Telegram HTTP webhooks.
-- **Stack:** `C++`, `ESP32`, `FreeRTOS`, `INA219`, `LDR`, `SG90 Servo`, `I2C LCD 16x2`, `MQTT`, `Discord/Telegram HTTP`
+---
 
-#### 04. Accessibility-Based Multimodal Route Processing (Group 11)
-- **Slug:** `multimodal-route-processing`
-- **Domain Tag:** `AI AGENTS / QA`
-- **Live URL:** `[TODO-07]` (omit button if none)
-- **Repo URL:** `[TODO-07]`
-- **Preview Asset:** `[TODO-12]`
-- **Summary:** Team engineering project building an AI-agent multimodal route processor focused on accessibility constraints, delivered across Scrum sprints with automated end-to-end tests.
-- **Technical scope:**
-  - Pairs structured agent tool-calling with explicit grounding rules so route recommendations stay tied to verified transit and accessibility constraints.
-  - Verifies core routing flows automatically with Playwright E2E test suites across sprint releases.
-- **Stack:** `TypeScript`, `AI Tool-Calling`, `Grounding Rules`, `Scrum`, `Playwright E2E`
+### `PRJ-03` · ESP32 Smart Solar Tracker & BMS
+- **Slug:** `esp32-smart-solar-tracker`
+- **Year:** `2026`
+- **Type:** Team Project · Real-Time Systems & IoT
+- **Status:** `COMPLETED`
+- **Live URL:** `null`
+- **Repository:** `[TODO: GitHub repo URL]`
+- **Stack Tags:** `ESP32`, `C++`, `FreeRTOS SMP`, `MQTT`, `INA219`, `I2C LCD`
+- **One-line Summary:** Dual-core FreeRTOS solar tracking and battery management prototype separating real-time sensor control from Wi-Fi, MQTT, and HTTP alerting.
+- **Problem:** Combining servo actuation, current/voltage sensing, LCD updates, and blocking network calls on a single microcontroller loop causes jitter, missed readings, and sluggish safety responses.
+- **Architecture:** Built on an ESP32 DevKit V1 using FreeRTOS Symmetric Multiprocessing (SMP). **Core 1** isolates deterministic hardware tasks (`TaskBMS`, `TaskSolarTracker`, `TaskDisplay`) reading INA219 power sensors and LDRs to drive an SG90 servo and 16x2 I2C LCD. **Core 0** handles Wi-Fi connectivity, MQTT telemetry publishing, and outbound HTTPS alerts to Discord and Telegram. Shared state is synchronized via FreeRTOS queues (`g_qTelemetry`, `g_qCommand`, `g_qAlert`), mutexes (`g_mtxI2C`, `g_mtxState`), and a binary semaphore (`g_semEmergency`).
+- **Key Decisions & Trade-offs:**
+  - Dedicated `g_mtxI2C` mutex prevents bus contention between the INA219 sensors and the 16x2 LCD sharing the I2C bus.
+  - Decoupled network stalls on Core 0 from Core 1 actuation loops using bounded queues rather than shared globals.
+- **Outcome / Current Status:** Completed hardware and firmware prototype for Real-Time Systems & IoT coursework. `[TODO_METRIC: sampling interval / alert threshold values]`
 
-#### 05. Applytics
+---
+
+### `PRJ-04` · Accessibility-Based Multimodal Route Processing
+- **Slug:** `multimodal-accessibility-route`
+- **Year:** `2026`
+- **Type:** Group 11 Capstone · AI Engineering & QA
+- **Status:** `COMPLETED`
+- **Live URL:** `[TODO: live URL if deployed]`
+- **Repository:** `[TODO: GitHub repo URL]`
+- **Stack Tags:** `TypeScript`, `Agentic AI Tool-Calling`, `Grounding Rules`, `Playwright`, `Scrum`
+- **One-line Summary:** Multimodal route-processing system using grounded tool-calling agents and end-to-end Playwright testing.
+- **Problem:** Free-form LLM route suggestions frequently hallucinate stops, transfer rules, or accessibility details when not constrained to structured tools and verification rules.
+- **Architecture:** Collaborative Group 11 software engineering project pairing agentic AI tool-calling flows with explicit grounding rules to constrain route outputs. Managed iteratively under Scrum sprints and verified with automated Playwright browser end-to-end test suites.
+- **Key Decisions & Trade-offs:**
+  - Enforced tool-calling and grounding constraints rather than relying on raw prompt instructions for factual route details.
+  - Integrated Playwright E2E checks into sprint reviews to catch UI and routing regressions early.
+- **Outcome / Current Status:** Delivered as a collaborative engineering project in late 2026. `[TODO_METRIC: exact backend framework & Zaki's specific module ownership]`
+
+---
+
+### `PRJ-05` · Applytics
 - **Slug:** `applytics`
-- **Domain Tag:** `FULL-STACK / INFRA`
-- **Live URL:** `[TODO-08]` (omit button if offline)
-- **Repo URL:** `[TODO-08]`
-- **Preview Asset:** `[TODO-12]`
-- **Summary:** Full-stack job application tracker with multi-stage status history, interview reminders, application notes, and a response analytics dashboard.
-- **Technical scope:**
-  - Connects a Next.js and TypeScript frontend to an Express.js REST API backed by PostgreSQL primary storage and Redis analytics caching.
-  - Implements JWT authentication with email verification and deploys on a Linux VPS behind Nginx reverse proxy and Cloudflare Tunnel.
-- **Stack:** `Next.js`, `Express.js`, `TypeScript`, `PostgreSQL`, `Redis`, `Nginx`, `Cloudflare Tunnel`
+- **Year:** `[TODO: verify year]`
+- **Type:** Personal Project · Full-Stack Web
+- **Status:** `[VERIFY_STATUS]`
+- **Live URL:** `[TODO: live URL if deployed]`
+- **Repository:** `[TODO: GitHub repo URL]`
+- **Stack Tags:** `TypeScript`, `Next.js`, `Express.js`, `PostgreSQL`, `Redis`
+- **One-line Summary:** Full-stack job application tracker separating a Next.js client from an Express.js API backed by PostgreSQL and Redis.
+- **Problem:** Tracking application stages, roles, and follow-up dates across spreadsheets breaks down quickly as volume grows and status updates overlap.
+- **Architecture:** Decoupled TypeScript architecture combining a Next.js frontend with an Express.js REST API, relational persistence in PostgreSQL, and Redis for fast state/caching layers.
+- **Key Decisions & Trade-offs:**
+  - Separated API logic into Express.js instead of putting all backend logic inside Next.js route handlers to keep service boundaries explicit.
+- **Outcome / Current Status:** `[TODO: confirm deployment status & key features shipped]`
 
 ---
 
-### 2.5 Labs & Coursework Archive (`SEC_04 // LABS_COURSEWORK`)
+## 6. Labs & Coursework Archive (`LAB-01` – `LAB-04`)
 
-Separated structurally from Flagship Projects into a compact hairline table/accordion (`iamengineer.vercel.app` pattern), with an optional dedicated `/labs` archive page if the list grows.
-
-| Code | Title | Domain | Stack | Concise Scope | Repo |
-|---|---|---|---|---|---|
-| `LAB_01` | OS Linux C Suite | Systems / OS | `C`, `Linux`, `POSIX` | Custom command shell, inter-process communication via named pipes (FIFO), and a CLI text editor with POSIX signal handling. | `[TODO-11]` |
-| `LAB_02` | AVR Assembly ATmega328P | Embedded / Bare-Metal | `AVR Assembly`, `ATmega328P` | Direct register-level firmware without abstraction libraries: Multi-Mode Smart Door Lock (interrupts, timer lockout, serial monitor) plus I2C/TWI, ADC, and UART drivers. | `[TODO-11]` |
-| `LAB_03` | 16-Channel Parallel Sorting Network | Digital Hardware / FPGA | `VHDL`, `FPGA` | Bitonic Sort hardware pipeline sorting 16 integer inputs in parallel with deterministic fixed latency, verified through simulation-first testing. | `[TODO-11]` |
-| `LAB_04` | Jetpack Joyride Backend | Backend / OOP | `Java`, `Spring Boot` | Java Spring Boot game backend handling session state and persistence endpoints (`[TODO-11]` confirm exact endpoint scope). | `[TODO-11]` |
-
-*(Earlier CV builds `Is There Anyone?` (2025, Java OOP) and `FAST: Flood Alert System` (2024, 555 Timer/HC-SR04/Proteus) are queued in `[TODO-11]` for Zaki to keep in `/labs` or retire.)*
+| Code | Title | Period | Focus | Summary | Stack | Repo |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `LAB-01` | Linux Systems C Suite | Feb–Mar 2026 | Operating Systems | Custom Linux shell, named-pipe IPC client-server, CLI text editor with auto-save and signal handling, and `fork()`/`exec()` multi-process orchestrators. | `C`, `POSIX`, `Linux` | `[TODO]` |
+| `LAB-02` | AVR Assembly Hardware Modules | Apr–May 2026 | Embedded Systems | Bare-metal ATmega328P programs covering an Arduino-based Smart Door Lock, I2C/TWI master-slave sensor communication, ADC photoresistor control, buzzer output, and UART serial telemetry. | `AVR Assembly`, `ATmega328P`, `I2C/TWI`, `UART` | `[TODO]` |
+| `LAB-03` | 16-Channel Bitonic Sorting Network | `[TODO: year]` | Digital Systems | Parallel hardware sorting network implemented on an Intel FPGA using Bitonic Sort in VHDL. | `VHDL`, `Intel FPGA`, `ModelSim / Quartus` | `[TODO]` |
+| `LAB-04` | Jetpack Joyride REST Backend | Oct 2025 | Backend / OOP | Spring Boot REST API with controller–service–repository layering for player and score management (Maven, Tomcat). | `Java`, `Spring Boot`, `REST API`, `Maven` | `[TODO]` |
 
 ---
 
-### 2.6 Tech Stack (`SEC_05 // TECH_STACK`)
+## 7. Tech Stack Matrix (`01` – `05`)
 
-Five numbered rows inspired by `chanhdai.com` (`number // group` on left, wrapped `Geist Mono` chips on right). Zero progress bars, zero proficiency percentages, zero star ratings.
-
-- **`01 // Languages`:** C, C++, Python, TypeScript, JavaScript, Java, SQL, AVR Assembly, VHDL
-- **`02 // Frontend & UI`:** Next.js, React, Tailwind CSS, shadcn/ui, MapLibre GL JS, Motion
-- **`03 // Backend & Data`:** Node.js, Express.js, Spring Boot, PostgreSQL, Neon, Supabase, SQLite, Drizzle ORM, Redis, Upstash
-- **`04 // Systems, Network & IoT`:** Linux (Ubuntu / RHEL), Nginx, Cloudflare Tunnel, Cisco IOS / Packet Tracer, MQTT, ESP32, FreeRTOS, ATmega328P / Arduino, Proteus, FPGA (VHDL)
-- **`05 // Tooling & Security`:** Git, GitHub, Playwright, Postman, Protomaps PMTiles, SQLi / IDOR Testing, VS Code, IntelliJ IDEA
+- **`01 // Languages`:** TypeScript, JavaScript, Python, C, C++, Java, SQL, AVR Assembly, VHDL
+- **`02 // Frontend & UI`:** Next.js, React, Tailwind CSS, shadcn/ui, MapLibre GL JS, Motion, Figma
+- **`03 // Backend & Data`:** Node.js, Express.js, Spring Boot, PostgreSQL (Neon), MySQL, SQLite, Redis (Upstash), Drizzle ORM
+- **`04 // Systems, Network & IoT`:** Linux (Ubuntu, Kali, Arch), Docker, ESP32, FreeRTOS, MQTT, Arduino (ATmega328P), Cisco Packet Tracer, Vercel
+- **`05 // Tooling & Security`:** Git, GitHub, Nmap, Wireshark, Playwright, Protomaps (PMTiles), Cloudinary
 
 ---
 
-### 2.7 Track Record: Experience, Education, Certifications & GitHub (`SEC_06 // TRACK_RECORD`)
+## 8. Experience, Education & Certifications
 
-#### Compact Experience Bar (Most-Recent-First)
+### Experience
+- **Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*)** · Universitas Indonesia `[VERIFY_DATES: e.g., Semester / Year]`
+  - Coursework grade achieved: `A-`.
+  - Graded assignments, quizzes, and exams, and assisted with evaluation problem variations `[VERIFY_EXACT_RESPONSIBILITIES]`.
+  - *(Note: Do NOT list pending internship applications as completed experience.)*
 
-1. **Teaching Assistant (Asisten Dosen), Matematika Lanjut**
-   - **Organization:** Universitas Indonesia (FTUI)
-   - **Period:** `[TODO-09]` (confirm active semester dates)
-   - **Scope:** `[TODO-09]` (confirm 1 to 2 concrete duties, e.g., leading tutorial sessions, grading problem sets, holding student Q&A)
-2. **Staff of Strategy Research and Action**
-   - **Organization:** Ikatan Mahasiswa Elektro FTUI (IME FTUI)
-   - **Period:** Feb 2025 to Dec 2025
-   - **Scope:** Researched socio-political topics for engineering student discussions, coordinated Diskusi Elektro (Distro) as Event Lead (PIC) with 50+ participants per session, and designed campaign infographics in Figma.
+### Education
+- **Bachelor of Engineering — Computer Engineering (*Teknik Komputer*)** · Universitas Indonesia (FTUI)
+  - Period: `[TODO: start year]` – Aug 2027 (expected)
+  - Status: Undergraduate (Semester 6) · Mandatory *Kerja Praktik* (KP) scheduled July 2027.
 
-#### Education (Most-Recent-First)
-
-| Institution | Location | Period | Record |
-|---|---|---|---|
-| S1 Computer Engineering, Universitas Indonesia | Depok, Jawa Barat | 2024 to Present | Semester 6 · GPA 3.22 (`[TODO-10]` confirm latest or omit) |
-| SMA Negeri 8 Jakarta | Jakarta Selatan, DKI Jakarta | 2021 to 2024 | GPA 86.21 |
-
-#### Certifications (Verified Assets in `public/images/certificate/`)
-
-| Certification | Issuer | Year | Asset Path & Measured Size |
-|---|---|---|---|
-| CCNA: Introduction to Networks | Cisco | 2026 | `public/images/certificate/introduction-to-network-cisco.png` (`600x600`) |
-| CCNA: Switching, Routing, and Wireless Essentials | Cisco | 2026 | `public/images/certificate/switching-routing-&-wireless-essential-cisco.png` (`600x600`, rename to remove `&` per `TODO-16`) |
-| Getting Started with Linux Fundamentals (RH104 - RHA, v9.1) | Red Hat | 2026 | `public/images/certificate/linux-fundamentals-redhat.png` (`800x800`) |
-
-#### GitHub CAD Activity Matrix & Engineering Notes
-
-- **GitHub CAD Matrix:** Fetches real 52-week public contribution data for `zakialkhairi` via `GET /api/github` (`[TODO-14]`). Displays interactive daily readout + real total count only when live data loads; never renders fabricated fallback counts.
-- **Notes / Writeups (Optional):** Omitted from navigation and page render until at least one real engineering note exists (`[TODO-15]`, per `antislop` C-3 and R-38).
+### Certifications & Coursework Credentials
+- **CCNA: Switching, Routing, and Wireless Essentials** — Cisco Networking Academy · Completed May 28, 2026 `[TODO: Credly/badge URL if available]`
 
 ---
 
-### 2.8 Connect & Blueprint Footer (`SEC_07 // CONNECT`)
+## 9. Planned Technical Notes (`Notes` Section — Phase 5)
 
-Direct hairline channel strip (no fake contact form without a real mail handler):
-- **GitHub:** `https://github.com/zakialkhairi`
-- **LinkedIn:** `https://www.linkedin.com/in/zakialkhairi/`
-- **Email:** `zakialkhairi16@gmail.com` (`[TODO-03]` confirm `mailto:` + copy vs. copy-only)
-- **CV / Resume:** `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` (`[TODO-13]`)
-- **Machine-Readable Brief:** `/llms.txt`
-
-**Footer Title Block:**
-- Left cell: `MUHAMMAD ZAKI AL KHAIRI · JAKARTA SELATAN / DEPOK (UTC+7)`
-- Right cell: `REV_01 · /llms.txt · FX: OFF` (compact button opening the opt-in `AmbientFxToolbar` popover)
+1. **Serving Low-Latency Vector Transit Maps with Protomaps (PMTiles) and MapLibre GL JS** — Trade-offs learned while building Lintara without third-party per-tile billing.
+2. **Isolating Sensor Loops from Wi-Fi Stalls on a Dual-Core ESP32 with FreeRTOS** — Queue, mutex, and semaphore design from the Smart Solar Tracker & BMS prototype. *(Alternative topic: Demonstrating and Patching SQLi & IDOR in a Seeded Next.js 16 Lab.)*
 
 ---
 
-## 3. UI State Copy Specification (`antislop` R-27)
+## 10. Footer Title Block Metadata (`parminder.pro` CAD Style)
 
-Every dynamic or interactive UI surface uses explicit, helpful copy instead of bare spinners or generic `"No data"` messages:
-
-| Surface | State | Exact Copy |
-|---|---|---|
-| `GitHubCadMatrix` | Loading | `Loading GitHub contribution calendar for @zakialkhairi...` (paired with exact-dimension skeleton grid) |
-| `GitHubCadMatrix` | Empty (0 contributions) | `No public GitHub contributions recorded in the selected 52-week window. Inspect repositories directly on github.com/zakialkhairi.` |
-| `GitHubCadMatrix` | Error / Unconfigured token | `Live GitHub activity is currently unavailable. Open github.com/zakialkhairi to view recent commits directly.` (with real link button) |
-| `CommandPalette` (`Cmd+K`) | Input placeholder | `Jump to a section, project, link, or setting...` |
-| `CommandPalette` (`Cmd+K`) | Empty search match | `No commands match "{query}". Try "Projects", "Lintara", "Theme", or "Copy Email".` |
-| `Copy Email` button | Copied feedback (`aria-live="polite"`) | `Copied zakialkhairi16@gmail.com` (reverts after `2500ms`) |
-| `AmbientFxToolbar` | Default (`OFF`) | `Ambient FX: OFF (optional)` |
-| `AmbientFxToolbar` | Reduced motion active | `Paused: system Reduced Motion preference is active.` |
+- `PROJECT`: `PORTFOLIO ARCHITECTURE`
+- `DRAWN BY`: `M. ZAKI AL KHAIRI`
+- `LOC`: `JAKARTA, ID // UTC+7`
+- `REV`: `01`
+- `STATUS`: `DEV` *(flip to `PRODUCTION` on v1.0.0)*
+- `SHEET`: `1 OF 1`
+- `CREDITS`: Layout rhythm inspired by `chanhdai.com` and CAD motion language inspired by `parminder.pro`.
 
 ---
 
-## 4. `/llms.txt` Blueprint
+## 11. Corrections Against Evidence (2026-12-30)
 
-Served at `GET /llms.txt` (`Content-Type: text/plain; charset=utf-8`), generated directly from `src/content/*.ts` so human copy and LLM summary stay synchronized.
+§1 to §10 are the owner's text, unchanged. Each row below was checked against a repository, a course report, or a live site. Open questions are in `docs/TODO_LINKS.md`.
 
-```text
-# Muhammad Zaki Al Khairi (Zaki)
+| Where | The brief says | What the evidence shows | On the site |
+| :--- | :--- | :--- | :--- |
+| All UI copy | Em dashes | The project's copy rule (`antislop` R-02) bans them | Commas and `·` |
+| §1, §8 | Semester 6, graduating August 2027 | The CV gives 2024 as entry year, which makes December 2026 semester 5 | No semester, graduation shown as a target |
+| §5 `PRJ-01` | Covers BRT, LRT Jakarta, and TransJakarta | The live site has KRL (84 stations), MRT Jakarta (13), and LRT Jabodebek (18). TransJakarta is `Segera Hadir` | Rail only, 115 stations, TransJakarta coming soon |
+| §5 `PRJ-01` | Public repository link | The URL returns 404 for visitors | Link hidden |
+| §5 `PRJ-01` | Switched from hosted tiles, dark map, releases v2.1 to v2.2 | PMTiles was the first choice. The theme switcher, light theme, and sidebar arrived in v2.3 | Wording corrected |
+| §5 `PRJ-02` | No team size | The repository lists two members | Team of two, 1 admin and 20 student accounts, endpoints named |
+| §5 `PRJ-05` | Personal project, TypeScript throughout | Course repository by a team of four, with Zaki on the frontend. The API is JavaScript | Team project, frontend role |
+| §6 `LAB-02` | Smart Door Lock | Group project | Marked as a group project |
+| §6 `LAB-03` | Implemented on an Intel FPGA, year open | The course report shows ModelSim simulation and Quartus synthesis. Commits date from December 2025 | Simulated and synthesized, Dec 2025 |
+| §9 | Two planned notes | The PMTiles and SQLi/IDOR notes are live | FreeRTOS note not written |
+| §10 | `STATUS`: `DEV` | `v1.0.0` is tagged | `PRODUCTION`, plus a `BUILD` cell |
 
-> Undergraduate Computer Engineering student (Semester 6) at the Department of Electrical Engineering, Faculty of Engineering, Universitas Indonesia (FTUI). Open for Kerja Praktik / Internship starting July 2027 (expected graduation ~August 2027).
-
-## Profile
-- Location: Jakarta Selatan / Depok, Indonesia (WIB, UTC+7)
-- Focus: Network Engineering, IoT, Linux Server Administration, Cloud/Infra, Cyber Security, Full-Stack Web Development
-- Current Role: Teaching Assistant (Asisten Dosen) for Advanced Mathematics (Matematika Lanjut), Universitas Indonesia
-- Previous Campus Role: Staff of Strategy Research and Action, IME FTUI (Feb 2025 to Dec 2025)
-
-## Verified Links
-- Portfolio: https://zakialkhairi.vercel.app
-- GitHub: https://github.com/zakialkhairi
-- LinkedIn: https://www.linkedin.com/in/zakialkhairi/
-- Email: zakialkhairi16@gmail.com [confirm public inclusion via TODO-03]
-
-## Flagship Projects
-1. Lintara (https://lintara-sage.vercel.app/): Jabodetabek rail crowd-density map and schedule explorer (KRL Commuter Line, MRT Jakarta, LRT Jabodebek) built with Next.js, TypeScript, MapLibre GL JS, Protomaps PMTiles, Neon PostgreSQL, Drizzle ORM, and Upstash Redis.
-2. Finpro Kemjar (https://finpro-kemjar.vercel.app/): Intentionally vulnerable academic portal (Next.js 16, SQLite, 21 test accounts) for Network Security SQL Injection and IDOR coursework demonstrations.
-3. ESP32 Smart Solar Tracker & BMS: Dual-core FreeRTOS C++ firmware integrating INA219, LDR sensors, SG90 servo, 16x2 I2C LCD, MQTT telemetry, and Discord/Telegram HTTP alerts.
-4. Accessibility-Based Multimodal Route Processing (Group 11): AI-agent multimodal route processor using tool-calling, grounding rules, Scrum sprints, and Playwright E2E testing.
-5. Applytics: Full-stack job application tracker built with Next.js, Express.js, TypeScript, PostgreSQL, Redis, Nginx, and Cloudflare Tunnel.
-
-## Labs & Coursework
-- OS Linux C Suite: Custom shell, IPC named pipe, CLI editor with POSIX signal handling.
-- AVR Assembly ATmega328P: Bare-metal Smart Door Lock, I2C/TWI, ADC, and UART drivers.
-- 16-Channel Parallel Sorting Network: VHDL FPGA Bitonic Sort hardware pipeline.
-- Jetpack Joyride Backend: Java Spring Boot game backend service.
-
-## Certifications
-- CCNA: Introduction to Networks (Cisco, 2026)
-- CCNA: Switching, Routing, and Wireless Essentials (Cisco, 2026)
-- Red Hat: Getting Started with Linux Fundamentals (RH104 - RHA, v9.1) (Red Hat, 2026)
-```
+**Kept from the CV, not mentioned in this brief:** IME FTUI staff role (Feb to Dec 2025), SMA Negeri 8 Jakarta (2021 to 2024), CCNA: Introduction to Networks (2026), and Red Hat RH104 (2026). They stay on the site until the owner asks to remove them.

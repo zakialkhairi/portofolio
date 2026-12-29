@@ -1,6 +1,6 @@
 import { certifications, education, experience } from "@/data/projects";
 
-type Entry = { title: string; place: string; period: string; highlights: string[] };
+type Entry = { title: string; place: string; period: string | null; highlights: string[] };
 
 const groups: { heading: string; entries: Entry[] }[] = [
   {
@@ -30,9 +30,9 @@ export function ExperienceStrip() {
           <ul className="space-y-7">
             {entries.map(({ title, place, period, highlights }) => (
               <li key={title}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                <div className="flex items-baseline justify-between gap-x-6 max-md:flex-wrap">
                   <h4 className="title-3">{title}</h4>
-                  <span className="cad-label">{period}</span>
+                  {period && <span className="cad-label shrink-0">{period}</span>}
                 </div>
                 <p className="mt-1 text-sm text-fg-muted">{place}</p>
                 {highlights.length > 0 && (
@@ -50,12 +50,12 @@ export function ExperienceStrip() {
       <div className="gutter grid gap-4 py-7 md:grid-cols-[9rem_1fr]">
         <h3 className="text-sm leading-6 font-medium text-fg-muted">Certifications</h3>
         <ul className="space-y-3">
-          {certifications.map(({ name, issuer, year }) => (
-            <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-6">
-              <span className="text-sm text-fg-secondary md:text-[0.9375rem]">{name}</span>
-              <span className="cad-label">
-                {issuer}, {year}
-              </span>
+          {certifications.map(({ name, issuer, date }) => (
+            <li key={name}>
+              <p className="text-sm text-fg-secondary md:text-[0.9375rem]">{name}</p>
+              <p className="cad-label mt-0.5">
+                {issuer}, {date}
+              </p>
             </li>
           ))}
         </ul>

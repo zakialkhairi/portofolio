@@ -39,7 +39,7 @@ const personJsonLd = {
   url: siteUrl,
   email: `mailto:${siteConfig.email}`,
   description: siteConfig.description,
-  jobTitle: "Computer Engineering Student & Teaching Assistant",
+  jobTitle: "Computer Engineering Student",
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "Universitas Indonesia",

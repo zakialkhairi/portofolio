@@ -10,7 +10,7 @@ export const projectCode = (project: Project) => `PRJ-${pad(projects.indexOf(pro
 
 export function StatusTag({ status }: { status: ProjectStatus }) {
   return (
-    <span className={`cad-label ${status === "ACADEMIC" ? "text-fg-muted" : "text-status"}`}>
+    <span className={`cad-label ${status === "COMPLETED" ? "text-fg-muted" : "text-status"}`}>
       {status}
     </span>
   );
@@ -114,7 +114,10 @@ export function LabList({ items }: { items: LabItem[] }) {
           <span className="cad-label leading-6">LAB-{pad(labs.indexOf(lab) + 1)}</span>
           <div>
             <h3 className="title-3">{lab.title}</h3>
-            <p className="prose-muted mt-1">{lab.summary}</p>
+            <p className="cad-label mt-1">
+              {lab.focus}, {lab.period}
+            </p>
+            <p className="prose-muted mt-2">{lab.summary}</p>
             {lab.repoUrl && <ExternalLink href={lab.repoUrl}>Source</ExternalLink>}
           </div>
           <span className="cad-label leading-6 md:text-right">{lab.stack.join(", ")}</span>

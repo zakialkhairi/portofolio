@@ -31,7 +31,7 @@ function buildLlmsTxt(): string {
 
   const labLines = labs.map((lab) => {
     const title = lab.repoUrl ? `[${lab.title}](${lab.repoUrl})` : lab.title;
-    return `${title}: ${lab.summary} Stack: ${lab.stack.join(", ")}.`;
+    return `${title} (${lab.focus}, ${lab.period}): ${lab.summary} Stack: ${lab.stack.join(", ")}.`;
   });
 
   const stackLines = stack.map((group) => `${group.name}: ${group.items.join(", ")}`);
@@ -47,10 +47,15 @@ function buildLlmsTxt(): string {
 
 ## Profile
 ${list([
+  `Role: ${siteConfig.role}`,
   `Location: ${siteConfig.location} (WIB, UTC+7)`,
-  "Focus: Network Engineering, IoT, Linux Server Administration, Cloud/Infra, Cyber Security, Full-Stack Web Development",
-  "Target role: Kerja Praktik (internship) starting July 2027, expected graduation around August 2027",
-  ...experience.map((item) => `${item.role}, ${item.organization} (${item.period})`),
+  "Institution: Universitas Indonesia, Department of Electrical Engineering, Faculty of Engineering",
+  "Focus: Linux systems, computer networks, cybersecurity, embedded hardware, full-stack web development",
+  "Looking for: Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering, starting July 2027",
+  `Expected graduation: ${siteConfig.graduation}`,
+  ...experience.map((item) =>
+    [item.role, item.organization, item.period].filter(Boolean).join(", "),
+  ),
 ])}
 
 ## Site pages
@@ -77,7 +82,7 @@ ${list(stackLines)}
 ${list(educationLines)}
 
 ## Certifications
-${list(certifications.map((item) => `${item.name} (${item.issuer}, ${item.year})`))}
+${list(certifications.map((item) => `${item.name} (${item.issuer}, ${item.date})`))}
 
 ## Public contact
 ${list([

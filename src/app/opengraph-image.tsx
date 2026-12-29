@@ -156,12 +156,8 @@ export default function OpenGraphImage() {
                 gap: 8,
               }}
             >
-              <div style={{ fontSize: 28, color: "#d4d4d8" }}>
-                Computer Engineering · UI
-              </div>
-              <div style={{ fontSize: 22, color: "#a1a1aa" }}>
-                Systems, Network, Security &amp; Web
-              </div>
+              <div style={{ fontSize: 28, color: "#d4d4d8" }}>{siteConfig.role}</div>
+              <div style={{ fontSize: 22, color: "#a1a1aa" }}>Universitas Indonesia</div>
             </div>
           </div>
 

@@ -1,55 +1,87 @@
-# TODO_LINKS.md
+# Portfolio TODO Links, Assets & Verification Checklist
 
-> **Status:** Updated at Phase 5 (`v1.0.0`)
-> **Rule:** Zero links, statistics, photos, or dates are invented. Every missing item below must be provided or confirmed by Zaki. While an optional link or metric remains unverified, the UI omits it cleanly rather than shipping a dead link or fabricated figure (per `antislop` R-17, R-24, R-26, R-36, R-38).
+Track every missing URL, asset, environment variable, or fact check here before promoting `v1.0-rc` to production (`v1.0.0`). Leave items unchecked until verified in the live browser or repository.
 
----
-
-## 1. P0 Blockers & Owner Decisions
-
-| Done | ID | Category | Target Section / Path | Current Observed State | Action Needed from Zaki |
-|---|---|---|---|---|---|
-| `[ ]` | `TODO-01` | Visual Asset | Hero Avatar (`src/data/site-config.ts`, `public/images/profile/`) | `public/images/profile/profile.jpeg` exists on disk (`853x1280` color portrait). UI currently renders a monochrome drafting placeholder (`avatar: null`). | Confirm setting `siteConfig.avatar = "/images/profile/profile.jpeg"` (renders with `object-cover object-top grayscale`), or supply a dedicated pre-cropped square portrait (`>= 512x512px`). |
-| `[x]` | `TODO-02` | Typography | `src/app/layout.tsx`, `src/app/globals.css`, `public/fonts/` | Resolved in Phase 5 per owner decision (`samakan fontnya dengan referensi`): switched to `Geist` + `Geist Mono` via `next/font/google` (matching `chanhdai.com` and `parminder.pro`), deleted the 6 unused paid Eixample Villa `.otf` files (closes Audit `H-3`), and removed `Chillax` + `scripts/fetch-fonts.mjs` (closes Audit `M-6`). | None. |
-| `[x]` | `TODO-03` | Privacy / Contact | Connect, Hero, `/llms.txt`, `/index.md`, JSON-LD | Resolved: hero shows email with copy button, Contact uses `mailto:`, `/llms.txt`, `/index.md`, and JSON-LD list email only. Personal phone remains permanently excluded. | None. |
-| `[ ]` | `TODO-04` | Policy & Cleanup | `AGENTS.md`, Semester 5 vs. 6, Graduation Date | (a) Legacy `AGENTS.md` still describes the superseded light-paper + Eixample Villa brief and contradicts `docs/DESIGN_SPEC.md` (Audit `M-7`). (b) `docs/CONTENT_BRIEF.md` and `src/data/projects.ts` list Semester 6 and graduation around August 2027, while entry year 2024 puts Dec 2026 in Semester 5 (Audit `M-2`). | (a) Confirm rewriting or archiving legacy `AGENTS.md`. (b) Confirm current semester number and target graduation date. |
+> **Last checked:** 2026-12-30. `v1.0.0` is live, so open items are follow-ups. Notes marked **Checked** come from a repository or the live site. Old IDs (`TODO-xx`) stay because the other docs still use them.
 
 ---
 
-## 2. P1 Missing Links & Verified Content Details
+## 1. High Priority — Required Before Launch
 
-| Done | ID | Category | Target Section | Current Observed State | Action Needed from Zaki |
-|---|---|---|---|---|---|
-| `[x]` | `TODO-05` | Project Repo | Flagship 02: **Finpro Kemjar** | Resolved: `https://github.com/zakialkhairi/finpro-kemjar` (public, 2026). | None. |
-| `[ ]` | `TODO-06` | Project Repo | Flagship 03: **ESP32 Smart Solar Tracker & BMS** | Hardware/FreeRTOS architecture documented; `year`, `role`, `status`, and `repoUrl` remain `null` and hidden in UI. | Provide public GitHub repo URL for `main.cpp` and confirm year, role, and status. |
-| `[ ]` | `TODO-07` | Project Links | Flagship 04: **Accessibility-Based Multimodal Route Processing (Group 11)** | Scope documented; `year`, `liveUrl`, and `repoUrl` remain `null`. | Confirm whether `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` (`https://ntd-web.vercel.app`) is this project (no commits appear under `zakialkhairi`), or provide the verified repo/demo URLs and year. |
-| `[ ]` | `TODO-08` | Project Links | Flagship 05: **Applytics** | Year (`2026`) and frontend role verified from CV; `status`, `liveUrl`, and `repoUrl` remain `null`. | Confirm whether the VPS + Cloudflare Tunnel deployment is still online, and provide public repo/live URLs if available. |
-| `[ ]` | `TODO-09` | Experience | Track Record: **Asisten Dosen Matematika Lanjut (UI)** | Period shows `"Current"` with one general line. | Provide exact term dates (e.g., `Feb 2026 to Present`) and 1 to 2 concrete duties (tutorial sessions, grading, office hours). |
-| `[ ]` | `TODO-10` | Education | Track Record: **Universitas Indonesia** | Public UI omits GPA; CV PDF still lists `GPA 3.22`. | Confirm keeping GPA omitted on the site, displaying `3.22`, or updating to latest GPA. |
-| `[ ]` | `TODO-11` | Labs / Archive | Section 07: **Labs & Systems** | `LAB-03` links to `Hadar15/Kelompok10_FINPRO_PSD`. Other 3 lab repos remain `null`. | Provide public repo URLs for `LAB-01`, `LAB-02`, and `LAB-04` (or keep them omitted). Decide whether legacy CV builds `Is There Anyone?` (2025) and `FAST` (2024) stay retired. |
-| `[ ]` | `TODO-12` | Project Media | `public/images/projects/` | Case studies currently render structured architecture flow diagrams and layer tables without screenshots. | Optionally supply `16:10` dark-mode screenshots (`1200x750px` WebP/PNG) for Flagship projects plus a hardware photo/schematic for ESP32 Solar Tracker. |
-| `[ ]` | `TODO-13` | Downloadable CV | `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` | Phone number was removed from the PDF, but content still reflects the earlier CV (missing Asdos UI, Lintara, Finpro Kemjar). | Replace with updated CV PDF (keep personal phone number excluded). |
-| `[ ]` | `TODO-17` | Project Repo | Flagship 01: **Lintara** | `zakialkhairi/Lintara` is private, so only the live Vercel link is rendered. | Make the repo public if you want a Source link, or keep it private. |
+- [ ] **Public email confirmation:** Confirm `zakialkhairi16@gmail.com` is the exact email you want exposed publicly (and scraped by bots), or switch to a dedicated alias. `TODO-03` **Checked:** the address is shown on the site today.
+- [x] **Production site URL (`NEXT_PUBLIC_SITE_URL`):** Decide between default Vercel domain (`https://<slug>.vercel.app`) or custom domain so `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `/llms.txt`, and JSON-LD resolve properly. **Checked:** the default domain `https://zakialkhairi.vercel.app` is in use. Canonical, sitemap, robots, OG image, and JSON-LD all point to it. Set the variable only for a custom domain.
+- [ ] **GitHub Heatmap Token (`GITHUB_TOKEN`):** Generate a fine-grained read-only GitHub token (no write scopes) and store it strictly in **Vercel Environment Variables** (server-side only, never `NEXT_PUBLIC_`). Until set, the CAD heatmap must stay labeled `SAMPLE_PREVIEW`. `TODO-14` **Checked:** the live site still shows `SAMPLE_PREVIEW`.
+- [x] **Finpro Kemjar vs. Smart PLTS repo verification:** Confirm whether `https://github.com/zakialkhairi/finpro-kemjar` exclusively hosts the Next.js 16 SQLi/IDOR security web app, or if the Smart PLTS ESP32 (`FINPRO KEMJAR GROUP 25`) documentation lives in a separate repo/branch. Fix the link mapping in `src/data/projects.ts` accordingly. **Checked:** both branches contain only the Next.js app. The link mapping is correct.
+- [x] **Privacy check:** Verify no phone number, birth date, student ID (NPM), or private API credentials appear anywhere in `src/`, `docs/`, `public/`, `/llms.txt`, or JSON-LD. **Checked:** no match in tracked text files, the CV PDF, `/llms.txt`, or JSON-LD. `src/data/content.test.mjs` rejects phone numbers in `src/`.
 
 ---
 
-## 3. P2 Integrations, Notes & Asset Hygiene
+## 2. Missing Repository & Live Demo URLs
 
-| Done | ID | Category | Target Section / Path | Current Observed State | Action Needed from Zaki |
-|---|---|---|---|---|---|
-| `[ ]` | `TODO-14` | API Integration | `GitHubCadHeatmap` (`src/lib/github.ts`) | Live site shows `SAMPLE_PREVIEW` because `GITHUB_TOKEN` is not set in Vercel yet. | Create a read-only GitHub PAT (`read:user` scope), add `GITHUB_TOKEN` in Vercel Project Environment Variables, and redeploy. |
-| `[x]` | `TODO-15` | Engineering Notes | `src/data/notes.ts`, `src/app/notes/[slug]/page.tsx` | Resolved in Phase 5: both notes (`pmtiles-maplibre-lintara` and `sqli-idor-finpro-kemjar`) are live, linked from Home, `⌘K`, `/llms.txt`, `/index.md`, and `/sitemap.xml`. | Review technical wording alongside project trade-offs and request edits if any nuance differs from actual implementation. |
-| `[ ]` | `TODO-16` | Asset Hygiene | `public/images/`, `.commandcode/`, `src/app/icon.png` | Unused starter/old assets sit in `public/images/stacks/`, `public/images/connect/`, `public/images/certificate/` (note `&` in Cisco filename), and `.commandcode/`. Favicon/icon still reads `AZ` while site monogram is `ZK` (Audit `L-8`, `L-13`). | Confirm removing unused image files, updating `src/app/icon.png` and `src/app/favicon.ico` to `ZK`, and deleting `.commandcode/` screenshots. |
+### Flagship Projects
+- [ ] `PRJ-01` Lintara — Live: `https://lintara-sage.vercel.app/` · Repo: `https://github.com/zakialkhairi/Lintara` `TODO-17` **Checked:** the live site works, but the repo returns 404 for visitors. Make it public, then set `repoUrl` in `src/data/projects.ts`. The link stays hidden until then.
+- [x] `PRJ-02` Finpro Kemjar — Live: `https://finpro-kemjar.vercel.app/` · Repo: `https://github.com/zakialkhairi/finpro-kemjar` *(scope verified above)*
+- [ ] `PRJ-03` ESP32 Smart Solar Tracker & BMS — Add GitHub repo URL (or mark `private / academic`) + optional demo video/photo link. `TODO-06` **Checked:** no matching repo found.
+- [ ] `PRJ-04` Multimodal Accessibility Route (Group 11) — Add GitHub repo URL (confirm org/repo visibility) + optional live demo URL. `TODO-07` **Checked:** probably `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` (public, live at `https://ntd-web.vercel.app`). Zaki needs to confirm before it is linked.
+- [ ] `PRJ-05` Applytics — Add GitHub repo URL + live demo URL (if deployed). `TODO-08` **Checked:** a public course repo exists. Zaki needs to approve the link. No live URL found.
+
+### Labs & Coursework Archive
+- [ ] `LAB-01` Linux Systems C Suite — Add repo URL (or monorepo folder path). `TODO-11`
+- [ ] `LAB-02` AVR Assembly Hardware Modules — Add repo URL. `TODO-11` **Checked:** a public repo for the Smart Door Lock exists. Zaki needs to approve the link.
+- [x] `LAB-03` 16-Channel Bitonic Sorting Network (VHDL) — Add repo URL. **Checked:** linked to `https://github.com/Hadar15/Kelompok10_FINPRO_PSD`.
+- [ ] `LAB-04` Jetpack Joyride REST Backend (Spring Boot) — Add repo URL. `TODO-11` **Checked:** no public repo found.
 
 ---
 
-## 4. `[TODO_METRIC]` Unverified Engineering Metrics (Optional Enrichment)
+## 3. Visual Assets (`public/images/`)
 
-Zero metrics are invented in `src/data/projects.ts` or `src/data/notes.ts`. If you pull real measurements from your repositories or hardware bench later, replace the relevant summary or outcome line with verified data:
+- [ ] **Primary avatar (monochrome):** Square headshot (`>= 512x512`, dark-neutral background) saved to `public/images/avatar-mono.webp` (for hero panel). `TODO-01`
+- [ ] **Outline / alternate avatar (optional):** Stylistic outline or high-contrast variant if keeping the dual-style avatar hover from `chanhdai.com`.
+- [ ] **Project cover / preview frames (optional but recommended):** Clean dark-mode screenshots or architecture diagrams (16:9 WebP, compressed under 200 KB) for: `TODO-12`
+  - [ ] Lintara (station map + crowd-density layer)
+  - [ ] Finpro Kemjar (portal UI / patched diff snippet)
+  - [ ] ESP32 Smart Solar Tracker (hardware wiring photo or CAD block diagram)
+  - [ ] Multimodal Accessibility Route (architecture flow / test report)
+  - [ ] Applytics (dashboard view)
+- [ ] **Resume PDF (`public/resume-zaki.pdf`):** Upload current ATS-friendly CV (strip personal phone number if undesired on a public site, or link to LinkedIn/email request). `TODO-13` **Checked:** the site links to `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf`. That file does not mention the TA role, Lintara, or Finpro Kemjar yet.
 
-| Done | Tag | Project | Metric to Measure & Verify |
-|---|---|---|---|
-| `[ ]` | `[TODO_METRIC-01]` | **Lintara** | Actual `.pmtiles` archive file size (MB), median viewport tile range request size (KB), and Redis cache hit rate or station query timing from production logs. |
-| `[ ]` | `[TODO_METRIC-02]` | **ESP32 Smart Solar Tracker & BMS** | Measured FreeRTOS task loop cadence (ms), MQTT publish interval (s), and side-by-side INA219 energy log (Wh) comparing fixed-angle vs. tracked solar panel output. |
-| `[ ]` | `[TODO_METRIC-03]` | **Accessibility-Based Multimodal Route Processing (Group 11)** | Verified number of Playwright E2E test specs and supported transit modes or accessibility constraint rules in the final sprint release. |
-| `[ ]` | `[TODO_METRIC-04]` | **Applytics** | Verified PostgreSQL vs. Redis response timing on the analytics dashboard endpoint and VPS uptime/resource footprint if still deployed. |
+---
+
+## 4. Facts, Dates & `[TODO_METRIC]` Verification
+
+- [ ] **Education start year:** Confirm entry year at Universitas Indonesia (`2023` vs `2024`) to populate `YYYY – Aug 2027 (expected)`. `TODO-04` **Checked:** the CV says 2024. That makes December 2026 semester 5 and August 2027 a three-year degree, so entry year, semester, and graduation date need one consistent answer. The site shows only `Expected Aug 2027`.
+- [ ] **Teaching Assistant status & period:** Confirm exact semester(s) and whether *Matematika Lanjut* TA duties are active, completed, or pending—adjust bullet wording in `src/data/projects.ts` / `experience-strip.tsx` so nothing overstates status. `TODO-09` **Checked:** the site shows the role without dates or duties.
+- [ ] **Applytics year & status:** Confirm completion year and whether it is `LIVE`, `IN_DEVELOPMENT`, or `ARCHIVED`. **Checked:** the year is 2026 (commits in May 2026). The status is still open, so the site shows none.
+- [x] **Bitonic Sorting Network year:** Confirm semester/year completed. **Checked:** December 2025, from the commit dates.
+- [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public.
+- [ ] **`[TODO_METRIC]` values (only add real, verifiable figures):**
+  - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). Bundle size and first paint are still open. `TODO_METRIC-01`
+  - [x] Finpro Kemjar: exact number/list of SQLi & IDOR endpoints demonstrated and patched. **Checked:** SQL injection on `POST /api/login` and `GET /api/search`, IDOR on `GET /api/profile`. All three are fixed on the patched branch.
+  - [ ] ESP32 Solar Tracker: sensor sampling rate, queue sizes, or alert thresholds from `main.cpp`. `TODO_METRIC-02`
+  - [ ] Group 11 Multimodal Route: backend framework name, Zaki's owned module(s), and Playwright test count. `TODO_METRIC-03`
+- [ ] **Optional extra projects to decide on:** Keep out of the 4-item Labs strip, or swap in *Is There Anyone?* (2D Java indie horror game) / *SusunJadwal* only if repos are public and polished.
+
+---
+
+## 5. Social & Secondary Profile Links (Optional)
+
+- [ ] **X / Twitter:** Add handle URL only if active for tech/dev posts (otherwise omit icon from hero social strip).
+- [ ] **LeetCode / Medium / Discord:** Add only if you actively maintain public profiles worth showing recruiters.
+- [ ] **Internship applications:** Only add to `Experience` after an offer is accepted and active (never list pending applications).
+
+---
+
+## 6. Post-Launch Polish (v1.1+)
+
+- [ ] Add interactive live demo embed or lightweight architecture diagram SVG on `/projects/lintara` and `/projects/esp32-smart-solar-tracker`.
+- [ ] Configure Vercel Web Analytics or privacy-friendly analytics (e.g., OpenPanel / Umami) if you want minimal traffic metrics.
+- [x] Verify `/llms.txt`, `/index.md`, `/sitemap.xml`, `/robots.txt`, and `/opengraph-image` return HTTP 200 on the deployed production domain. **Checked:** all return 200.
+
+---
+
+## 7. Carried Over From the Previous List
+
+- [ ] **Trade-off wording:** Read the decisions on the five project pages and both notes. Parts of the reasoning were derived from the code and this brief, so confirm that they match what you decided at the time.
+- [ ] **Entries the brief leaves out:** IME FTUI, SMA Negeri 8 Jakarta, CCNA: Introduction to Networks, and Red Hat RH104 are still on the site. Keep or remove?
+- [ ] **`AGENTS.md`:** It still describes the old light design and contradicts `docs/DESIGN_SPEC.md`. Rewrite or archive? `TODO-04`
+- [ ] **Icons and unused images:** `src/app/icon.png` and `src/app/favicon.ico` read `AZ` instead of `ZK`. Most of `public/images/` is not used by the site. `TODO-16`

@@ -2,12 +2,19 @@ const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const cells = [
-  { term: "PROJECT", value: "PORTFOLIO ARCH", span: "col-span-2 md:col-span-3" },
+  { term: "PROJECT", value: "PORTFOLIO ARCHITECTURE", span: "col-span-2 md:col-span-3" },
   { term: "DRAWN BY", value: "M. ZAKI AL KHAIRI", span: "col-span-2 md:col-span-3" },
+  { term: "LOC", value: "JAKARTA, ID // UTC+7", span: "col-span-2" },
   { term: "REV", value: "01", span: "" },
-  { term: "STATUS", value: "LIVE", span: "" },
-  { term: "SHEET", value: "1 OF 1", span: "md:col-span-2" },
+  { term: "SHEET", value: "1 OF 1", span: "" },
+  { term: "STATUS", value: "PRODUCTION", span: "md:col-span-2" },
   { term: "BUILD", value: `${commit} / ${buildDate}`, span: "md:col-span-2" },
+  {
+    term: "CREDITS",
+    value:
+      "Layout rhythm inspired by chanhdai.com and CAD motion language inspired by parminder.pro.",
+    span: "col-span-2 md:col-span-4",
+  },
 ];
 
 export function BlueprintFooter() {

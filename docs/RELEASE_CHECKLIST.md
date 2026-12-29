@@ -6,27 +6,9 @@
 
 ---
 
-## 1. Sisa Item `docs/TODO_LINKS.md` (Aksi Manual Zaki)
+## 1. Item yang Masih Terbuka
 
-Semua halaman sudah siap produksi tanpa tautan mati atau angka karangan. Item di bawah adalah data/aset milik Zaki yang bisa dilengkapi kapan saja tanpa mengubah arsitektur:
-
-### Prioritas Tinggi (Pasca-Launch Segera)
-- [ ] **`TODO-14` · Pasang `GITHUB_TOKEN` di Vercel:** buat Fine-Grained atau Classic Personal Access Token read-only (`read:user`), tambahkan ke **Vercel Project Settings -> Environment Variables** (`GITHUB_TOKEN`, aktifkan untuk Production & Preview), lalu **Redeploy** agar CAD GitHub Heatmap berubah dari `SAMPLE_PREVIEW` menjadi data live.
-- [ ] **`TODO-01` · Avatar Monokrom Asli:** konfirmasi memakai `public/images/profile/profile.jpeg` (`siteConfig.avatar = "/images/profile/profile.jpeg"`, tampil monokrom otomatis lewat `grayscale object-cover object-top`) atau unggah foto persegi monokrom baru (`>= 512x512px`).
-- [ ] **`TODO-04` · Konfirmasi Semester & `AGENTS.md`:**
-  - Pastikan apakah saat ini Semester 5 atau Semester 6, serta apakah target lulus ~Agustus 2027 sudah tepat (`src/components/sections/about-profile.tsx` & `src/data/projects.ts`).
-  - Konfirmasi menyelaraskan atau mengarsipkan `AGENTS.md` lama agar tidak bertentangan dengan `docs/DESIGN_SPEC.md`.
-- [ ] **`TODO-13` · Perbarui PDF CV:** ganti `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` dengan versi terbaru (mencakup Asdos Matematika Lanjut UI, Lintara, Finpro Kemjar, ESP32 Solar Tracker). Pastikan **nomor telepon pribadi tetap tidak dimasukkan**.
-
-### Prioritas Sedang (Tautan Proyek, Media & Metrik Nyata)
-- [ ] **`TODO-06` · ESP32 Smart Solar Tracker & BMS:** isi `year`, `role`, `status`, dan `repoUrl` (`main.cpp`).
-- [ ] **`TODO-07` · Group 11 Multimodal Route Processing:** konfirmasi apakah `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` (`https://ntd-web.vercel.app`) adalah proyek ini, serta isi tahun & tautan resmi.
-- [ ] **`TODO-08` · Applytics:** konfirmasi apakah VPS + Cloudflare Tunnel masih online (`status` dan `liveUrl`) serta tautan repo publik jika ada.
-- [ ] **`TODO-09` & `TODO-10` · Asdos & IPK:** lengkapi tanggal semester dan 1 hingga 2 tugas konkret Asdos Matematika Lanjut UI; konfirmasi tetap menyembunyikan atau menampilkan IPK UI.
-- [ ] **`TODO-11` & `TODO-17` · Repo Labs & Lintara:** tambahkan URL repo `LAB-01`, `LAB-02`, `LAB-04` bila dibuka publik; putuskan status privat/publik repo `Lintara`.
-- [ ] **`TODO-12` & `TODO-16` · Media & Kebersihan Aset:** ganti favicon/icon `AZ` menjadi `ZK` (`src/app/icon.png`, `src/app/favicon.ico`), hapus gambar lama yang tidak terpakai di `public/images/` serta screenshot `.commandcode/`.
-- [ ] **`[TODO_METRIC-01..04]`:** opsional tambahkan metrik terukur (ukuran `.pmtiles`, log daya INA219 ESP32, jumlah test Playwright Group 11, latency cache Redis Applytics) ke `src/data/projects.ts` bila sudah diverifikasi dari sumber asli.
-- [ ] **Validasi Trade-Off & Notes:** baca ulang bagian *Decisions and trade-offs* di 5 halaman `/projects/[slug]` dan 2 catatan di `/notes/[slug]` untuk memastikan seluruh alasan teknis cocok persis dengan keputusan implementasi Zaki.
+Semua tautan, aset, dan fakta yang menunggu konfirmasi ada di [`docs/TODO_LINKS.md`](./TODO_LINKS.md). Daftarnya tidak diulang di sini agar tidak ada dua versi.
 
 ---
 

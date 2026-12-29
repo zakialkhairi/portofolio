@@ -1,4 +1,4 @@
-export type ProjectStatus = "ACTIVE" | "DEPLOYED" | "ACADEMIC";
+export type ProjectStatus = "ACTIVE" | "DEPLOYED" | "COMPLETED";
 
 export const categories = ["Full-Stack", "Systems & IoT", "Security & AI"] as const;
 export type Category = (typeof categories)[number];
@@ -7,8 +7,8 @@ export type Category = (typeof categories)[number];
 export type Project = {
   slug: string;
   title: string;
-  year: number | null;
-  role: string | null;
+  year: number;
+  type: string;
   status: ProjectStatus | null;
   category: Category;
   summary: string;
@@ -28,6 +28,8 @@ export type Project = {
 
 export type LabItem = {
   title: string;
+  period: string;
+  focus: string;
   category: Category;
   summary: string;
   stack: string[];
@@ -39,7 +41,7 @@ export type StackCategory = { name: string; items: string[] };
 export type ExperienceItem = {
   role: string;
   organization: string;
-  period: string;
+  period: string | null;
   highlights: string[];
 };
 
@@ -50,86 +52,84 @@ export type EducationItem = {
   highlights: string[];
 };
 
-export type Certification = { name: string; issuer: string; year: number };
+export type Certification = { name: string; issuer: string; date: string };
 
 export const projects: Project[] = [
   {
     slug: "lintara",
     title: "Lintara",
     year: 2026,
-    role: "Sole developer",
+    type: "Solo Project · Full-Stack Web",
     status: "ACTIVE",
     category: "Full-Stack",
     summary:
-      "Crowd-density map and schedule explorer for Greater Jakarta rail: KRL Commuter Line, MRT Jakarta, and LRT Jabodebek.",
+      "Public-transit crowd-density heatmap and schedule web app for Greater Jakarta's rail lines.",
     problem:
-      "Jabodetabek rail services operate under separate agencies with separate schedule apps and no shared view of station crowding. Commuters switching between KRL Commuter Line, MRT Jakarta, and LRT Jabodebek have to check multiple sources before boarding. Lintara brings those three networks into one map and schedule explorer, while marking TransJakarta clearly as coming soon.",
+      "Commuters navigating Jabodetabek rail and bus networks lack a fast, uncluttered interface that combines station schedules with crowd-density context without bloating bandwidth or relying on expensive commercial map APIs.",
     architecture: {
       overview:
-        "Static map geometry is decoupled from structured schedules and short-lived crowd state. MapLibre GL JS loads viewport vector tiles via HTTP Range requests from one Protomaps PMTiles archive, while Next.js routes query Neon PostgreSQL for station schedules and Upstash Redis for expiring crowd signals.",
+        "Built as a Next.js and TypeScript app backed by Neon PostgreSQL with Drizzle ORM for structured line and station data, and Upstash Redis for short-lived crowd state. Maps render through MapLibre GL JS from one Protomaps (PMTiles) vector archive, covering five KRL Commuter Line routes, MRT Jakarta, and LRT Jabodebek.",
       flow: [
-        "Browser with MapLibre GL JS + Protomaps PMTiles",
-        "Next.js App Router, one dedicated view per rail network",
-        "Upstash Redis for expiring crowd state, Neon PostgreSQL (Drizzle ORM) for stations and schedules",
+        "Browser: MapLibre GL JS + Protomaps (PMTiles)",
+        "Next.js App Router, one page per rail network",
+        "Upstash Redis for crowd state, Neon PostgreSQL (Drizzle ORM) for stations and schedules",
       ],
       layers: [
         {
-          layer: "Vector basemap",
-          component: "MapLibre GL JS, Protomaps PMTiles",
+          layer: "Base map",
+          component: "MapLibre GL JS, Protomaps (PMTiles)",
           purpose:
-            "Renders Greater Jakarta rail corridors, stations, and basemap tiles directly in the browser from a static archive.",
+            "Draws rail corridors, stations, and streets in the browser from one static archive.",
         },
         {
-          layer: "Application & API",
+          layer: "Application and API",
           component: "Next.js, TypeScript",
           purpose:
-            "Serves network-specific views and typed API handlers for station lookups, timetables, and crowd reports.",
+            "Serves one page per rail network and the endpoints for stations, schedules, and crowd reports.",
         },
         {
-          layer: "Live crowd store",
+          layer: "Crowd state",
           component: "Upstash Redis",
-          purpose: "Stores short-lived station crowd signals with fast reads and automatic expiry.",
+          purpose: "Keeps short-lived crowd signals that expire on their own.",
         },
         {
-          layer: "Relational records",
+          layer: "Line and station records",
           component: "Neon PostgreSQL, Drizzle ORM",
-          purpose:
-            "Persists structured station metadata, line mappings, and schedule records through typed queries.",
+          purpose: "Stores stations, the lines that serve them, and timetables.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Single static PMTiles archive instead of a live tile server",
+        choice: "Protomaps (PMTiles) over hosted third-party map tiles",
         tradeoff:
-          "Eliminates tile-server hosting and per-tile API quotas by serving byte ranges from static storage. Updating basemap geometry requires regenerating and republishing the archive rather than editing a database row.",
+          "Map rendering stays self-contained and free of per-request API quotas. In exchange, I rebuild and republish the archive by hand when the base map changes.",
       },
       {
-        choice: "Crowd estimates combining schedule baselines with anonymous rider reports",
+        choice: "Architecture Decision Records for UI and map changes",
         tradeoff:
-          "Every station shows a usable estimate even when recent rider submissions are sparse. The output is an estimate rather than a turnstile count, so the interface labels it plainly as an estimate.",
+          "Written records cover the mode hub routes, the theme switcher, and the collapsible map sidebar across releases v2.1 to v2.3.",
       },
       {
-        choice: "Separate route and layout per rail network",
+        choice: "Dark, minimal map by default",
         tradeoff:
-          "Each network exposes only what its underlying data supports: KRL pairs schedules with live crowd inputs, while MRT Jakarta and LRT Jabodebek present headway and pattern views instead of empty placeholders.",
+          "Transit lines and crowd layers stay legible on a quiet background. A light theme is available as an option since v2.3.",
       },
     ],
     outcome:
-      "Live on Vercel, covering 84 KRL Commuter Line stations, 13 MRT Jakarta stations, and 18 LRT Jabodebek stations. TransJakarta is marked as coming soon on the live site, and the repository remains private.",
+      "Live on Vercel and actively refined as a solo project. The map covers 115 stations: 84 on KRL Commuter Line, 13 on MRT Jakarta, and 18 on LRT Jabodebek. TransJakarta is marked as coming soon. Crowd scores are estimates from schedule patterns and reports that riders choose to share. They are not passenger counts.",
     nextSteps: [
-      "Add TransJakarta corridor routes and stop schedules once structured feed data is verified.",
-      "Automate PMTiles basemap rebuilds when OpenStreetMap rail geometries or new stations open.",
-      "Profile basemap tile transfer sizes and API query timings on throttled mobile connections.",
+      "Add TransJakarta, which the live site already lists as coming soon.",
+      "Measure first paint and tile transfer size on mobile connections.",
     ],
     stack: [
       "Next.js",
       "TypeScript",
       "MapLibre GL JS",
+      "Protomaps (PMTiles)",
       "Neon PostgreSQL",
-      "Upstash Redis",
       "Drizzle ORM",
-      "Protomaps PMTiles",
+      "Upstash Redis",
     ],
     liveUrl: "https://lintara-sage.vercel.app/",
     repoUrl: null,
@@ -138,220 +138,197 @@ export const projects: Project[] = [
     slug: "finpro-kemjar",
     title: "Finpro Kemjar",
     year: 2026,
-    role: "Developer, team of two",
+    type: "Network Security Final Project · Team of Two",
     status: "DEPLOYED",
     category: "Security & AI",
     summary:
-      "Intentionally vulnerable academic portal for demonstrating SQL injection and IDOR in a Network Security course.",
+      "Controlled academic portal seeded with 21 test accounts to demonstrate SQL injection and IDOR exploitation alongside patched fixes.",
     problem:
-      "Demonstrating SQL injection and broken object-level authorization in a Network Security (Keamanan Jaringan) course requires a target that is legal to test, isolated from real user data, and repeatable across every walkthrough. Finpro Kemjar provides that lab environment alongside a parameterized endpoint for side-by-side remediation review.",
+      "Abstract security slides rarely show how authorization gaps and raw query construction fail under real HTTP requests. The course capstone required a reproducible target environment that could be both exploited safely and remediated cleanly.",
     architecture: {
       overview:
-        "Next.js 16 route handlers talk directly to an embedded SQLite database through better-sqlite3. First request access automatically seeds 21 fictional accounts (one admin and 20 students) so exploit walkthroughs stay reproducible with zero external database setup.",
+        "Full-stack Next.js 16 application backed by an embedded SQLite database pre-populated with 21 test accounts (1 admin and 20 students). Separate Git branches isolate vulnerable implementations from their remediated counterparts.",
       flow: [
-        "Browser UI: login, registration, student search, and profile view",
-        "Next.js 16 route handlers (three vulnerable endpoints, one parameterized reference)",
-        "better-sqlite3 synchronous driver",
-        "Seeded SQLite database (1 admin + 20 fictional student accounts)",
+        "Browser: login, registration, profile, and student search",
+        "Next.js 16 route handlers",
+        "better-sqlite3 driver",
+        "SQLite file seeded with 21 test accounts",
       ],
       layers: [
         {
-          layer: "Vulnerable routes",
+          layer: "Vulnerable branch",
           component: "/api/login, /api/search, /api/profile",
           purpose:
-            "Expose string-interpolated SQL queries and missing session ownership checks for controlled exploit walkthroughs.",
+            "Builds SQL from raw input on login and search, and returns any profile by ID without an ownership check.",
         },
         {
-          layer: "Reference safe route",
-          component: "/api/register",
+          layer: "Patched branch",
+          component: "Bound parameters, signed sessions",
           purpose:
-            "Uses parameterized SQL queries so reviewers can compare the fix directly beside the vulnerable code.",
+            "Binds user input as values, signs the session cookie with HMAC, and rejects requests for another account's profile.",
         },
         {
           layer: "Lab database",
           component: "SQLite, better-sqlite3",
           purpose:
-            "Seeds 21 fictional accounts automatically on startup so every demo run starts from identical records.",
+            "Seeds the same 21 accounts on first run, so every demonstration starts from identical data.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Embedded SQLite with automatic seeding instead of a remote database",
+        choice: "SQLite over a managed database server",
         tradeoff:
-          "Removes database provisioning overhead and guarantees identical starting accounts on every run. On serverless hosting the filesystem resets across cold starts, so newly registered test accounts are ephemeral.",
+          "The vulnerable dataset stays deterministic, lightweight, and easy to reset between demonstrations. On serverless hosting the file also resets on a cold start, so newly registered accounts disappear.",
       },
       {
-        choice: "Displaying the executed query and raw database error on the login lab",
+        choice: "Vulnerable and patched code on separate branches",
         tradeoff:
-          "Makes SQL syntax manipulation and error-based leaks immediately visible during classroom walkthroughs. Production applications must strip both query echo and raw engine errors.",
+          "Each flaw can be demonstrated first and then compared with its fix. A change that both versions need has to be made twice.",
       },
       {
-        choice: "One parameterized handler placed next to three vulnerable endpoints",
+        choice: "Scope limited to seeded test accounts",
         tradeoff:
-          "Allows direct code comparison between vulnerable concatenation and prepared statements in one repository. The portal as a whole remains intentionally insecure and restricted to lab demonstrations.",
+          "The portal has no connection to a real academic system. The walkthroughs run only against accounts created for the lab.",
       },
     ],
     outcome:
-      "Live on Vercel with public source code. Reproducibly demonstrates login-bypass, error-based, and UNION-based SQL injection alongside horizontal and vertical IDOR across 21 seeded fictional accounts.",
+      "Deployed for academic demonstration with documented vulnerable and remediated code paths: SQL injection on /api/login and /api/search, and IDOR on /api/profile.",
     nextSteps: [
-      "Add a toggleable patched mode so reviewers can test each exploit payload against its fixed handler in the browser.",
-      "Add automated security regression tests verifying both exploit behavior on vulnerable routes and rejection on patched equivalents.",
+      "Publish a side-by-side diff of each vulnerable handler and its patched version.",
+      "Add automated tests that replay every payload against both branches.",
     ],
-    stack: ["Next.js 16", "TypeScript", "SQLite", "SQL injection", "IDOR"],
+    stack: ["Next.js 16", "TypeScript", "SQLite", "Vercel"],
     liveUrl: "https://finpro-kemjar.vercel.app/",
     repoUrl: "https://github.com/zakialkhairi/finpro-kemjar",
   },
   {
     slug: "esp32-smart-solar-tracker",
     title: "ESP32 Smart Solar Tracker & BMS",
-    year: null,
-    role: null,
-    status: null,
+    year: 2026,
+    type: "Team Project · Real-Time Systems & IoT",
+    status: "COMPLETED",
     category: "Systems & IoT",
     summary:
-      "Dual-core FreeRTOS firmware that turns a solar panel toward light, monitors the battery, and reports over MQTT.",
+      "Dual-core FreeRTOS solar tracking and battery management prototype separating real-time sensor control from Wi-Fi, MQTT, and HTTP alerting.",
     problem:
-      "A fixed solar panel loses incident light as the sun moves across the sky, while the battery behind it needs continuous voltage and current monitoring to detect low-charge or load issues early. One ESP32 handles both roles in a single firmware build (main.cpp): steering the panel, displaying readings locally, and pushing telemetry remotely.",
+      "Combining servo actuation, current/voltage sensing, LCD updates, and blocking network calls on a single microcontroller loop causes jitter, missed readings, and sluggish safety responses.",
     architecture: {
       overview:
-        "Hardware sensing and actuation are isolated from Wi-Fi networking across the ESP32's two cores under FreeRTOS. Local control loops read the LDR array and INA219 sensor, drive the SG90 servo, and refresh the 16x2 I2C LCD, while a dedicated network task handles MQTT publishing and chat webhooks.",
+        "Built on an ESP32 DevKit V1 using FreeRTOS Symmetric Multiprocessing (SMP). Core 1 isolates deterministic hardware tasks (TaskBMS, TaskSolarTracker, TaskDisplay) reading INA219 power sensors and LDRs to drive an SG90 servo and 16x2 I2C LCD. Core 0 handles Wi-Fi connectivity, MQTT telemetry publishing, and outbound HTTPS alerts to Discord and Telegram. Shared state is synchronized via FreeRTOS queues, mutexes, and a binary semaphore.",
       flow: [
-        "LDR light array and INA219 voltage/current sensor",
-        "ESP32 dual-core FreeRTOS tasks (control task separated from Wi-Fi/network task)",
-        "Local actuators & readout: SG90 servo and 16x2 I2C LCD",
-        "Remote telemetry: MQTT broker plus Discord and Telegram HTTP webhooks",
+        "LDRs and INA219 power sensors",
+        "Core 1: battery, tracker, and display tasks",
+        "FreeRTOS queues, mutexes, and a semaphore",
+        "Core 0: Wi-Fi, MQTT telemetry, HTTPS alerts",
       ],
       layers: [
         {
-          layer: "Sensing",
-          component: "LDR array, INA219",
-          purpose:
-            "Measures differential light direction for tracking alongside battery bus voltage and load current.",
+          layer: "Core 1",
+          component: "TaskBMS, TaskSolarTracker, TaskDisplay",
+          purpose: "Reads the sensors, turns the SG90 servo, and refreshes the 16x2 LCD.",
         },
         {
-          layer: "Real-time control",
-          component: "ESP32, FreeRTOS, C++ (main.cpp)",
-          purpose:
-            "Separates sensor polling and servo adjustments from blocking Wi-Fi and HTTP calls across two CPU cores.",
+          layer: "Core 0",
+          component: "Wi-Fi, MQTT, HTTPS",
+          purpose: "Publishes telemetry and sends alerts to Discord and Telegram.",
         },
         {
-          layer: "On-device interface",
-          component: "SG90 servo, 16x2 I2C LCD",
-          purpose:
-            "Rotates the panel toward the brighter light reading and shows live battery telemetry without network dependency.",
+          layer: "Queues",
+          component: "g_qTelemetry, g_qCommand, g_qAlert",
+          purpose: "Carry readings, commands, and alerts between the two cores.",
         },
         {
-          layer: "Remote telemetry",
-          component: "MQTT, Discord & Telegram HTTP webhooks",
-          purpose: "Streams periodic readings over MQTT and pushes threshold alerts to chat channels.",
+          layer: "Mutexes and semaphore",
+          component: "g_mtxI2C, g_mtxState, g_semEmergency",
+          purpose: "Guard the I2C bus and shared state, and signal an emergency.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Pinning sensing/control and networking to separate FreeRTOS tasks",
+        choice: "One mutex for the I2C bus",
         tradeoff:
-          "Keeps Wi-Fi reconnects and HTTP webhook timeouts from stalling servo motion or LCD updates. Sharing sensor snapshots between tasks requires careful synchronization to avoid torn reads.",
+          "g_mtxI2C prevents bus contention between the INA219 sensors and the 16x2 LCD, which share the same bus. A task that needs the bus waits until the other one releases it.",
       },
       {
-        choice: "Closed-loop LDR sensing instead of clock-and-GPS solar tracking",
+        choice: "Bounded queues instead of shared globals",
         tradeoff:
-          "Eliminates external RTC modules and geographic configuration while responding to real ambient light. Moving shadows or dense clouds can still mislead differential sensor readings.",
-      },
-      {
-        choice: "Pairing a local 16x2 I2C LCD with remote MQTT and webhook alerts",
-        tradeoff:
-          "Battery status stays readable directly at the hardware rig if Wi-Fi drops. Maintaining both local display formatting and remote alert payloads adds firmware surface area.",
+          "Network stalls on Core 0 stay decoupled from the actuation loops on Core 1. Each queue needs a fixed size, so its depth has to be chosen up front.",
       },
     ],
     outcome:
-      "Single dual-core FreeRTOS firmware integrating automated light tracking, INA219 battery sensing, local LCD display, MQTT publishing, and Discord/Telegram alert hooks. Power-gain benchmarks are omitted until side-by-side bench measurements are recorded.",
+      "Completed hardware and firmware prototype for Real-Time Systems & IoT coursework.",
     nextSteps: [
-      "Publish the main.cpp firmware source with wiring schematics and FreeRTOS task allocation notes.",
-      "Log fixed-angle versus tracked energy output with INA219 readings to verify real power gain.",
-      "Add local non-volatile buffering so telemetry readings survive temporary Wi-Fi dropouts.",
+      "Publish the firmware source with wiring notes.",
+      "Document the sampling intervals and alert thresholds.",
+      "Compare tracked and fixed-angle panel output using INA219 logs.",
     ],
-    stack: [
-      "C++",
-      "ESP32",
-      "FreeRTOS",
-      "MQTT",
-      "INA219",
-      "LDR",
-      "SG90 servo",
-      "I2C LCD 16x2",
-      "Discord and Telegram HTTP",
-    ],
+    stack: ["ESP32", "C++", "FreeRTOS SMP", "MQTT", "INA219", "I2C LCD"],
     liveUrl: null,
     repoUrl: null,
   },
   {
     slug: "multimodal-accessibility-route",
     title: "Accessibility-Based Multimodal Route Processing",
-    year: null,
-    role: "Team member, Group 11",
-    status: "ACADEMIC",
+    year: 2026,
+    type: "Group 11 Capstone · AI Engineering & QA",
+    status: "COMPLETED",
     category: "Security & AI",
     summary:
-      "AI-agent route processor that plans multimodal trips around accessibility constraints.",
+      "Multimodal route-processing system using grounded tool-calling agents and end-to-end Playwright testing.",
     problem:
-      "Standard transit routers optimize for shortest travel time or distance, which often produces itineraries with stairs, steep transfers, or unequipped stops. Group 11 built an AI-agent multimodal route processor that treats accessibility constraints as first-class routing inputs rather than optional afterthoughts.",
+      "Free-form LLM route suggestions frequently hallucinate stops, transfer rules, or accessibility details when not constrained to structured tools and verification rules.",
     architecture: {
       overview:
-        "Trip requests and traveler accessibility requirements enter an agent constrained to structured tool calls. The agent retrieves transit segments and stop accessibility metadata through explicit tools, filters outputs through grounding rules, and undergoes end-to-end verification in Playwright across Scrum sprints.",
+        "Collaborative Group 11 software engineering project pairing agentic AI tool-calling flows with explicit grounding rules to constrain route outputs. Managed iteratively under Scrum sprints and verified with automated Playwright browser end-to-end test suites.",
       flow: [
-        "Trip request with traveler accessibility constraints",
-        "AI routing agent (structured tool-calling)",
-        "Transit and station accessibility tool queries",
-        "Explicit grounding rules validating route constraints",
-        "Verified multimodal route recommendation (Playwright E2E tested)",
+        "Trip request with accessibility needs",
+        "Agent calls structured route and station tools",
+        "Grounding rules check the answer against tool results",
+        "Route recommendation",
       ],
       layers: [
         {
-          layer: "Agent orchestration",
-          component: "TypeScript, structured tool-calling",
-          purpose:
-            "Queries transit and accessibility data through typed tools instead of generating routes from model memory.",
+          layer: "Agent",
+          component: "TypeScript, tool-calling",
+          purpose: "Fetches stops, transfers, and accessibility details through structured tools.",
         },
         {
-          layer: "Constraint guardrail",
-          component: "Grounding rules",
-          purpose:
-            "Rejects or constrains route suggestions that lack backing transit or accessibility records.",
+          layer: "Grounding rules",
+          component: "Checks on route output",
+          purpose: "Constrain the answer to facts that the tools returned.",
         },
         {
-          layer: "Release verification",
-          component: "Playwright E2E, Scrum sprints",
-          purpose:
-            "Exercises core routing flows in a real browser across sprint increments before release.",
+          layer: "Quality checks",
+          component: "Playwright, Scrum sprints",
+          purpose: "Run UI and routing flows in a real browser as part of each sprint review.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Structured tool-calling over free-form LLM route generation",
+        choice: "Tool-calling and grounding rules over prompt instructions alone",
         tradeoff:
-          "Binds stop names, transfers, and accessibility attributes to real tool outputs instead of model recall. Adding new transit capabilities requires designing and maintaining explicit tool schemas.",
+          "Factual route details come from tool results instead of model recall. Every new kind of question needs its own tool before the agent can answer it.",
       },
       {
-        choice: "Explicit grounding rules before returning a route",
+        choice: "Playwright end-to-end checks in sprint reviews",
         tradeoff:
-          "Prevents unsupported accessibility promises from reaching travelers. Coverage is strictly limited to routes present in the verified dataset.",
-      },
-      {
-        choice: "Browser-level Playwright tests across Scrum sprints",
-        tradeoff:
-          "Catches broken routing and UI integration issues under realistic user flows. End-to-end browser suites run slower and require tighter fixture upkeep than unit tests.",
+          "UI and routing regressions surface early. Browser tests run slower than unit tests and need upkeep when the interface changes.",
       },
     ],
-    outcome:
-      "Delivered by Group 11 across Scrum sprints, pairing structured AI tool-calling and grounding rules with automated Playwright end-to-end tests on core routing flows.",
+    outcome: "Delivered as a collaborative engineering project in late 2026.",
     nextSteps: [
-      "Incorporate live facility status such as elevator outages or temporary platform barriers into the tool layer.",
-      "Expand Playwright fixtures to cover fallback multimodal transfers when an accessible segment is unavailable.",
+      "Extend the Playwright suite to fallback routes for trips where an accessible segment is unavailable.",
     ],
-    stack: ["TypeScript", "AI tool-calling", "Grounding rules", "Playwright", "Scrum"],
+    stack: [
+      "TypeScript",
+      "Agentic AI Tool-Calling",
+      "Grounding Rules",
+      "Playwright",
+      "Scrum",
+    ],
     liveUrl: null,
     repoUrl: null,
   },
@@ -359,82 +336,57 @@ export const projects: Project[] = [
     slug: "applytics",
     title: "Applytics",
     year: 2026,
-    role: "Frontend development",
+    type: "Team Project · Full-Stack Web",
     status: null,
     category: "Full-Stack",
     summary:
-      "Job application tracker with multi-stage status history, interview reminders, notes, and a response analytics dashboard.",
+      "Full-stack job application tracker separating a Next.js client from an Express.js API backed by PostgreSQL and Redis.",
     problem:
-      "Tracking dozens of internship or job applications across spreadsheets and email threads makes it easy to miss interview follow-ups or lose context on past rounds. Applytics keeps every stage change, reminder, and company note in one record and summarizes response rates in a dashboard.",
+      "Tracking application stages, roles, and follow-up dates across spreadsheets breaks down quickly as volume grows and status updates overlap.",
     architecture: {
       overview:
-        "Incoming web traffic routes through Cloudflare Tunnel to an Nginx reverse proxy on a Linux VPS, separating frontend traffic for Next.js from API calls to Express.js. PostgreSQL holds primary application records and auth state, while Redis caches aggregated response analytics.",
+        "Decoupled architecture combining a TypeScript Next.js frontend with an Express.js REST API, relational persistence in PostgreSQL, and Redis as a cache for dashboard analytics.",
       flow: [
-        "Browser client",
-        "Cloudflare Tunnel -> Nginx reverse proxy on Linux VPS",
+        "Browser",
         "Next.js + TypeScript frontend",
-        "Express.js REST API (JWT auth + email verification)",
-        "PostgreSQL primary storage + Redis analytics cache",
+        "Express.js REST API",
+        "PostgreSQL for records, Redis for the analytics cache",
       ],
       layers: [
         {
-          layer: "Edge & proxy",
-          component: "Cloudflare Tunnel, Nginx, Linux VPS",
-          purpose:
-            "Exposes the web app and API over an outbound tunnel without opening inbound HTTP/HTTPS ports on the VPS.",
-        },
-        {
           layer: "Frontend",
           component: "Next.js, TypeScript",
-          purpose:
-            "Implements the multi-stage status timeline, interview reminders, notes editor, and analytics views.",
+          purpose: "Shows the application table, filters, and analytics dashboard.",
         },
         {
           layer: "REST API",
-          component: "Express.js, JWT",
+          component: "Express.js",
           purpose:
-            "Handles authenticated CRUD endpoints, JWT session tokens, and email verification flows.",
+            "Handles accounts, companies, applications, status history, reminders, and notes.",
         },
         {
-          layer: "Persistence & cache",
+          layer: "Persistence and cache",
           component: "PostgreSQL, Redis",
-          purpose:
-            "Stores application histories reliably in PostgreSQL and caches response-rate aggregates in Redis.",
+          purpose: "PostgreSQL stores every record. Redis caches the dashboard statistics.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Dedicated Express.js REST API separate from the Next.js frontend",
+        choice: "Express.js API instead of Next.js route handlers",
         tradeoff:
-          "Lets UI architecture and backend auth or persistence evolve and deploy independently. Keeping request and response contracts aligned requires explicit coordination across both services.",
+          "Service boundaries stay explicit between the client and the API. The two sides have to agree on every request and response format.",
       },
       {
-        choice: "Redis cache in front of PostgreSQL for dashboard analytics",
+        choice: "Redis in front of the dashboard statistics",
         tradeoff:
-          "Avoids recomputing stage conversion counts on every dashboard load. Cached metrics can lag briefly until cache invalidation runs after status writes.",
-      },
-      {
-        choice: "Self-managed Linux VPS behind Nginx and Cloudflare Tunnel",
-        tradeoff:
-          "Avoids exposing inbound ports directly on the server while keeping full control over Nginx routing and runtime processes. OS updates, process supervision, and uptime stay the team's responsibility.",
+          "Repeated dashboard queries skip PostgreSQL. Cached figures expire after five minutes, and every change to an application has to clear them.",
       },
     ],
     outcome:
-      "Deployed on a Linux VPS behind Nginx and Cloudflare Tunnel. My part covered frontend UI architecture, client routing, and REST API integration for timelines, notes, and analytics views.",
-    nextSteps: [
-      "Verify long-term VPS hosting status and publish sanitized repository documentation.",
-      "Add CSV application exports and standard .ics calendar feeds for upcoming interview reminders.",
-    ],
-    stack: [
-      "Next.js",
-      "Express.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Redis",
-      "Nginx",
-      "Cloudflare Tunnel",
-    ],
+      "Built by a team of four for a database systems course. I worked on the frontend. The app covers status history, reminders, notes, filtering, and an analytics dashboard.",
+    nextSteps: ["Add CSV export and calendar files for interview reminders."],
+    stack: ["TypeScript", "Next.js", "Express.js", "PostgreSQL", "Redis"],
     liveUrl: null,
     repoUrl: null,
   },
@@ -442,34 +394,43 @@ export const projects: Project[] = [
 
 export const labs: LabItem[] = [
   {
-    title: "OS Linux C Suite",
+    title: "Linux Systems C Suite",
+    period: "Feb to Mar 2026",
+    focus: "Operating Systems",
     category: "Systems & IoT",
     summary:
-      "Custom command shell, inter-process communication over named pipes, and a CLI text editor with POSIX signal handling.",
-    stack: ["C", "Linux", "POSIX"],
+      "Custom Linux shell, named-pipe IPC client-server, CLI text editor with auto-save and signal handling, and fork()/exec() multi-process orchestrators.",
+    stack: ["C", "POSIX", "Linux"],
     repoUrl: null,
   },
   {
-    title: "AVR Assembly ATmega328P",
+    title: "AVR Assembly Hardware Modules",
+    period: "Apr to May 2026",
+    focus: "Embedded Systems",
     category: "Systems & IoT",
     summary:
-      "Register-level firmware without abstraction libraries: a multi-mode smart door lock with timer lockout, plus I2C/TWI, ADC, and UART drivers.",
-    stack: ["AVR Assembly", "ATmega328P"],
+      "Bare-metal ATmega328P programs covering an Arduino-based Smart Door Lock (group project), I2C/TWI master-slave sensor communication, ADC photoresistor control, buzzer output, and UART serial telemetry.",
+    stack: ["AVR Assembly", "ATmega328P", "I2C/TWI", "UART"],
     repoUrl: null,
   },
   {
-    title: "16-Channel Bitonic Sort FPGA",
+    title: "16-Channel Bitonic Sorting Network",
+    period: "Dec 2025",
+    focus: "Digital Systems",
     category: "Systems & IoT",
     summary:
-      "Team-built hardware sorter that orders 16 integers in parallel with fixed latency, verified in simulation first.",
-    stack: ["VHDL", "FPGA"],
+      "Team-built parallel hardware sorting network using Bitonic Sort in VHDL, simulated in ModelSim and synthesized in Quartus for Intel FPGA.",
+    stack: ["VHDL", "Intel FPGA", "ModelSim / Quartus"],
     repoUrl: "https://github.com/Hadar15/Kelompok10_FINPRO_PSD",
   },
   {
-    title: "Jetpack Joyride Backend",
+    title: "Jetpack Joyride REST Backend",
+    period: "Oct 2025",
+    focus: "Backend / OOP",
     category: "Full-Stack",
-    summary: "Java Spring Boot backend for a game, handling session state and persistence.",
-    stack: ["Java", "Spring Boot"],
+    summary:
+      "Spring Boot REST API with controller, service, and repository layers for player and score management (Maven, Tomcat).",
+    stack: ["Java", "Spring Boot", "REST API", "Maven"],
     repoUrl: null,
   },
 ];
@@ -477,11 +438,11 @@ export const labs: LabItem[] = [
 export const stack: StackCategory[] = [
   {
     name: "Languages",
-    items: ["C", "C++", "Python", "TypeScript", "JavaScript", "Java", "SQL", "AVR Assembly", "VHDL"],
+    items: ["TypeScript", "JavaScript", "Python", "C", "C++", "Java", "SQL", "AVR Assembly", "VHDL"],
   },
   {
     name: "Frontend & UI",
-    items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "MapLibre GL JS", "Motion"],
+    items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "MapLibre GL JS", "Motion", "Figma"],
   },
   {
     name: "Backend & Data",
@@ -489,28 +450,24 @@ export const stack: StackCategory[] = [
       "Node.js",
       "Express.js",
       "Spring Boot",
-      "PostgreSQL",
-      "Neon",
-      "Supabase",
+      "PostgreSQL (Neon)",
+      "MySQL",
       "SQLite",
+      "Redis (Upstash)",
       "Drizzle ORM",
-      "Redis",
-      "Upstash",
     ],
   },
   {
     name: "Systems, Network & IoT",
     items: [
-      "Linux (Ubuntu / RHEL)",
-      "Nginx",
-      "Cloudflare Tunnel",
-      "Cisco IOS / Packet Tracer",
-      "MQTT",
+      "Linux (Ubuntu, Kali, Arch)",
+      "Docker",
       "ESP32",
       "FreeRTOS",
-      "ATmega328P / Arduino",
-      "Proteus",
-      "FPGA (VHDL)",
+      "MQTT",
+      "Arduino (ATmega328P)",
+      "Cisco Packet Tracer",
+      "Vercel",
     ],
   },
   {
@@ -518,22 +475,21 @@ export const stack: StackCategory[] = [
     items: [
       "Git",
       "GitHub",
+      "Nmap",
+      "Wireshark",
       "Playwright",
-      "Postman",
-      "Protomaps PMTiles",
-      "SQLi / IDOR testing",
-      "VS Code",
-      "IntelliJ IDEA",
+      "Protomaps (PMTiles)",
+      "Cloudinary",
     ],
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Teaching Assistant (Asisten Dosen), Matematika Lanjut",
+    role: "Teaching Assistant, Advanced Mathematics (Matematika Lanjut)",
     organization: "Universitas Indonesia",
-    period: "Current",
-    highlights: ["Assists the Advanced Mathematics course at FTUI."],
+    period: null,
+    highlights: ["Completed the course with an A- grade."],
   },
   {
     role: "Staff of Strategy Research and Action",
@@ -549,13 +505,10 @@ export const experience: ExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    program: "S1 Computer Engineering",
+    program: "Bachelor of Engineering, Computer Engineering (Teknik Komputer)",
     institution: "Universitas Indonesia, Faculty of Engineering (FTUI)",
-    period: "2024 to Present",
-    highlights: [
-      "Semester 6, Department of Electrical Engineering.",
-      "Internship (Kerja Praktik) target: July 2027. Expected graduation: around August 2027.",
-    ],
+    period: "Expected Aug 2027",
+    highlights: ["Undergraduate. Mandatory Kerja Praktik (KP) scheduled for July 2027."],
   },
   {
     program: "Senior high school",
@@ -566,11 +519,19 @@ export const education: EducationItem[] = [
 ];
 
 export const certifications: Certification[] = [
-  { name: "CCNA: Introduction to Networks", issuer: "Cisco", year: 2026 },
-  { name: "CCNA: Switching, Routing, and Wireless Essentials", issuer: "Cisco", year: 2026 },
+  {
+    name: "CCNA: Switching, Routing, and Wireless Essentials",
+    issuer: "Cisco Networking Academy",
+    date: "May 28, 2026",
+  },
+  {
+    name: "CCNA: Introduction to Networks",
+    issuer: "Cisco Networking Academy",
+    date: "2026",
+  },
   {
     name: "Getting Started with Linux Fundamentals (RH104 - RHA, v9.1)",
     issuer: "Red Hat",
-    year: 2026,
+    date: "2026",
   },
 ];

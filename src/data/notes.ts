@@ -58,8 +58,8 @@ export const notes: EngineeringNote[] = [
       {
         heading: "Keeping a security demo reproducible",
         body: [
-          "Live security walkthroughs break quickly when test accounts disappear or an external database falls out of sync. For our Network Security (Keamanan Jaringan) final project, we backed Next.js 16 route handlers with better-sqlite3 and seeded 21 fictional accounts (one admin and 20 students) automatically on first access.",
-          "On serverless hosting, the local SQLite file resets across cold starts. What would be a drawback for a production portal becomes useful for a classroom target: every demo run returns to a known set of fictional records with zero manual cleanup.",
+          "Live security walkthroughs break quickly when test accounts disappear or an external database falls out of sync. For our Network Security (Keamanan Jaringan) final project, we backed Next.js 16 route handlers with better-sqlite3 and seeded 21 test accounts (one admin and 20 students) automatically on first access.",
+          "On serverless hosting, the local SQLite file resets across cold starts. What would be a drawback for a production portal becomes useful for a classroom target: every demo run returns to a known set of test records with zero manual cleanup.",
         ],
       },
       {
@@ -73,7 +73,8 @@ export const notes: EngineeringNote[] = [
         heading: "Reading the fix beside the flaw",
         body: [
           "We kept /api/register parameterized inside the same codebase so anyone reading the repository can compare prepared statements directly against string-interpolated queries. Parameterization binds user input strictly as values so SQL parsers cannot treat input as commands.",
-          "Stopping IDOR takes a separate check: derive the actor from a verified server-side session and enforce ownership or role checks before returning or mutating a record. Diagnostic aids in Finpro Kemjar, such as printing executed queries and raw SQLite errors on login, belong strictly inside an isolated lab and must never ship in production.",
+          "Stopping IDOR takes a separate check: derive the actor from a verified server-side session and enforce ownership or role checks before returning or mutating a record. The patched branch does both. Login and search bind their input, the session cookie carries an HMAC signature, and /api/profile answers 403 when the requested ID belongs to another account.",
+          "Diagnostic aids in Finpro Kemjar, such as printing executed queries and raw SQLite errors on login, belong strictly inside an isolated lab and must never ship in production.",
         ],
       },
     ],

@@ -7,7 +7,7 @@ import {
   projects,
   stack,
 } from "@/data/projects";
-import { siteConfig } from "@/data/site-config";
+import { about, siteConfig } from "@/data/site-config";
 import { pad } from "@/lib/pad";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -23,7 +23,8 @@ function buildIndexMarkdown(): string {
   const experienceSection = experience
     .map((item) => {
       const bullets = item.highlights.map((line) => `  - ${line}`).join("\n");
-      return `- **${item.role}** (${item.organization}, ${item.period})\n${bullets}`;
+      const place = [item.organization, item.period].filter(Boolean).join(", ");
+      return `- **${item.role}** (${place})\n${bullets}`;
     })
     .join("\n");
 
@@ -38,16 +39,15 @@ function buildIndexMarkdown(): string {
     .join("\n");
 
   const certificationSection = certifications
-    .map((item) => `- ${item.name} (${item.issuer}, ${item.year})`)
+    .map((item) => `- ${item.name} (${item.issuer}, ${item.date})`)
     .join("\n");
 
   const projectsSection = projects
     .map((project, index) => {
       const meta = [
         `PRJ-${pad(index + 1)}`,
-        project.category,
-        project.year ? String(project.year) : null,
-        project.role,
+        project.type,
+        project.year,
         project.status,
       ]
         .filter(Boolean)
@@ -78,7 +78,7 @@ ${project.summary}
   const labsSection = labs
     .map((lab, index) => {
       const source = lab.repoUrl ? ` ([Source](${lab.repoUrl}))` : "";
-      return `- **LAB-${pad(index + 1)} · ${lab.title}** (${lab.stack.join(", ")}): ${lab.summary}${source}`;
+      return `- **LAB-${pad(index + 1)} · ${lab.title}** (${lab.focus}, ${lab.period}): ${lab.summary} Stack: ${lab.stack.join(", ")}.${source}`;
     })
     .join("\n");
 
@@ -93,9 +93,10 @@ ${project.summary}
 
 > ${siteConfig.description}
 
+- **Role:** ${siteConfig.role}
 - **Status:** ${siteConfig.availability}
 - **Location:** ${siteConfig.location} (WIB, UTC+7)
-- **Graduation:** Expected around August 2027
+- **Graduation:** ${siteConfig.graduation}
 - **Email:** [${siteConfig.email}](mailto:${siteConfig.email})
 - **GitHub:** [${siteConfig.social.github}](${siteConfig.social.github})
 - **LinkedIn:** [${siteConfig.social.linkedin}](${siteConfig.social.linkedin})
@@ -104,9 +105,9 @@ ${project.summary}
 
 ## About
 
-I am a sixth-semester Computer Engineering student at the Department of Electrical Engineering, Faculty of Engineering, Universitas Indonesia (FTUI). My work spans full-stack web applications, Linux server administration, computer networking, embedded C++ and AVR firmware, and practical network security labs.
+${about.paragraphs.join("\n\n")}
 
-Outside classes, I am a teaching assistant (Asisten Dosen) for Advanced Mathematics (Matematika Lanjut) at UI. Before that I ran policy research and discussion forums at IME FTUI.
+${about.highlights.map(({ term, detail }) => `- **${term}:** ${detail}`).join("\n")}
 
 ## Stack
 
