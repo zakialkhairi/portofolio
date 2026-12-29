@@ -2,7 +2,7 @@
 
 Undergraduate Computer Engineering 
 
-[phone withdrawn] | zakialkhairi16@gmail.com | https://www.linkedin.com/in/zakialkhairi/ | https://github.com/zakialkhairi | Jakarta Selatan 
+zakialkhairi16@gmail.com | https://www.linkedin.com/in/zakialkhairi/ | https://github.com/zakialkhairi | Jakarta Selatan 
 
 ## **Profile** 
 
