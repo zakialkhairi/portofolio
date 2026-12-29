@@ -16,7 +16,7 @@ export function BlueprintFooter() {
       <div className="mx-auto max-w-3xl">
         <dl className="grid grid-cols-2 gap-px border-b border-edge bg-edge md:grid-cols-6">
           {cells.map(({ term, value, span }) => (
-            <div key={term} className={`bg-bg px-4 py-3 md:px-6 xl:px-8 ${span}`}>
+            <div key={term} className={`bg-bg gutter py-3 ${span}`}>
               <dt className="cad-label">{term}</dt>
               <dd className="mt-1 font-mono text-[0.8125rem] text-fg-secondary">{value}</dd>
             </div>
@@ -24,7 +24,7 @@ export function BlueprintFooter() {
         </dl>
         <a
           href="/llms.txt"
-          className="inline-flex min-h-11 items-center px-4 font-mono text-[0.8125rem] text-fg-muted underline decoration-edge-interactive underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-current active:text-fg-subtle md:px-6 xl:px-8"
+          className="text-link gutter font-mono"
         >
           llms.txt
         </a>

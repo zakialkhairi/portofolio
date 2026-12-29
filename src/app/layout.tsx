@@ -21,15 +21,9 @@ const chillax = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: siteConfig.name,
+  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: siteConfig.name,
-    description: siteConfig.description,
-  },
+  openGraph: { type: "website", siteName: siteConfig.name },
 };
 
 // Runs before first paint so a saved light theme never flashes dark.

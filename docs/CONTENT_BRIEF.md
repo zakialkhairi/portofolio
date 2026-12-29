@@ -79,9 +79,10 @@ Five flagship builds with intentional visual hierarchy: **Lintara** spans full w
 - **Slug:** `lintara`
 - **Domain Tag:** `FULL-STACK / TRANSIT DATA`
 - **Live URL:** `https://lintara-sage.vercel.app/` (verified)
-- **Repo URL:** `https://github.com/zakialkhairi/Lintara` (verified)
+- **Repo URL:** None shown. `zakialkhairi/Lintara` is private as of 2026-12-29, so a public link returns 404 (`[TODO-17]`).
 - **Preview Asset:** `[TODO-12]` (`16:10` dark-mode screenshot of Jabodetabek transit heatmap & schedule view)
-- **Summary:** Public transit crowd-density heatmap and schedule explorer for Greater Jakarta (Jabodetabek), covering KRL Commuter Line, MRT Jakarta, LRT Jabodebek, LRT Jakarta, and TransJakarta corridors.
+- **Summary:** Crowd-density map and schedule explorer for Greater Jakarta (Jabodetabek) rail, covering KRL Commuter Line, MRT Jakarta, and LRT Jabodebek.
+- **Coverage (read from the live site on 2026-12-29):** 84 KRL, 13 MRT Jakarta, and 18 LRT Jabodebek stations. TransJakarta is marked "Segera Hadir" (coming soon) and LRT Jakarta is not listed, so neither is claimed as covered.
 - **Technical scope:**
   - Renders interactive vector maps with MapLibre GL JS and Protomaps PMTiles for quick pan and zoom across Jabodetabek transit lines.
   - Stores and queries schedule records in Neon PostgreSQL through Drizzle ORM, paired with Upstash Redis caching.
@@ -92,7 +93,7 @@ Five flagship builds with intentional visual hierarchy: **Lintara** spans full w
 - **Slug:** `finpro-kemjar`
 - **Domain Tag:** `CYBER SECURITY / LAB`
 - **Live URL:** `https://finpro-kemjar.vercel.app/` (verified)
-- **Repo URL:** `[TODO-05]`
+- **Repo URL:** `https://github.com/zakialkhairi/finpro-kemjar` (public, verified 2026-12-29; 2026, team of two)
 - **Preview Asset:** `[TODO-12]` (`16:10` screenshot framed with clear educational lab context)
 - **Summary:** Intentionally vulnerable academic portal built for Network Security (Keamanan Jaringan) coursework to demonstrate SQL Injection and Insecure Direct Object Reference (IDOR) vulnerabilities alongside remediation patterns.
 - **Technical scope:**
@@ -254,7 +255,7 @@ Served at `GET /llms.txt` (`Content-Type: text/plain; charset=utf-8`), generated
 - Email: zakialkhairi16@gmail.com [confirm public inclusion via TODO-03]
 
 ## Flagship Projects
-1. Lintara (https://lintara-sage.vercel.app/ | https://github.com/zakialkhairi/Lintara): Jabodetabek public transit crowd-density heatmap and schedule explorer (KRL Commuter Line, MRT Jakarta, LRT Jabodebek, LRT Jakarta, TransJakarta) built with Next.js, TypeScript, MapLibre GL JS, Protomaps PMTiles, Neon PostgreSQL, Drizzle ORM, and Upstash Redis.
+1. Lintara (https://lintara-sage.vercel.app/): Jabodetabek rail crowd-density map and schedule explorer (KRL Commuter Line, MRT Jakarta, LRT Jabodebek) built with Next.js, TypeScript, MapLibre GL JS, Protomaps PMTiles, Neon PostgreSQL, Drizzle ORM, and Upstash Redis.
 2. Finpro Kemjar (https://finpro-kemjar.vercel.app/): Intentionally vulnerable academic portal (Next.js 16, SQLite, 21 test accounts) for Network Security SQL Injection and IDOR coursework demonstrations.
 3. ESP32 Smart Solar Tracker & BMS: Dual-core FreeRTOS C++ firmware integrating INA219, LDR sensors, SG90 servo, 16x2 I2C LCD, MQTT telemetry, and Discord/Telegram HTTP alerts.
 4. Accessibility-Based Multimodal Route Processing (Group 11): AI-agent multimodal route processor using tool-calling, grounding rules, Scrum sprints, and Playwright E2E testing.
