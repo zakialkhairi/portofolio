@@ -44,3 +44,6 @@ next-env.d.ts
 .AGENTS.md
 .CLAUDE.md
 .GEMINI.md
+
+# Chillax: fetched by scripts/fetch-fonts.mjs, its license forbids redistribution
+/public/fonts/chillax/

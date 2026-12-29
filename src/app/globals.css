@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #09090b;                 /* Zinc 950: primary drafting canvas */
+  --surface: #111113;            /* Subtle secondary module fill */
+  --surface-elevated: #18181b;   /* Zinc 900: interactive cards, dialogs, chips */
+  --surface-hover: #202024;      /* Hover / pressed surface step */
+
+  /* Typography */
+  --fg: #fafafa;                 /* Zinc 50: headings & primary emphasis */
+  --fg-secondary: #d4d4d8;       /* Zinc 300: body paragraphs */
+  --fg-muted: #a1a1aa;           /* Zinc 400: summaries & secondary labels */
+  --fg-subtle: #8a8a94;          /* Calibrated CAD metadata, dates, coordinates (>= 5.18:1 AA) */
+
+  /* Hairlines & Interactive Boundaries */
+  --border-edge: #27272a;        /* Zinc 800: 1px structural framing & dividers (non-interactive) */
+  --border-subtle: #1f1f23;      /* Inner tabular row separators */
+  --border-interactive: #6b6b76; /* Control outlines, inputs, buttons (>= 3.37:1 WCAG 1.4.11) */
+  --focus-ring: #e4e4e7;         /* High-contrast keyboard focus outline (15.68:1) */
+
+  /* 45-Degree Diagonal Hatch */
+  --hatch-line: rgba(255, 255, 255, 0.065);
+  --hatch-bg: #09090b;
+
+  /* Single Functional Accent (Status Only) */
+  --accent-status: #34d399;      /* Availability & live state (10.35:1 on --bg; 9.05:1 on badge bg) */
+  --accent-status-bg: rgba(52, 211, 153, 0.10);
+  --accent-warn: #f59e0b;        /* Security lab tag only (9.26:1 on --bg) */
+  --accent-danger: #f87171;      /* Error state text only (7.19:1 on --bg) */
+
+  /* Solid Inverted Primary CTA */
+  --btn-primary-bg: #fafafa;
+  --btn-primary-fg: #09090b;
+  --btn-primary-hover: #e4e4e7;
+
+  /* Sticky Nav Frosted Surface (Single Allowed Glass Element, R-10) */
+  --nav-backdrop: rgba(9, 9, 11, 0.86);
+
+  /* Z-Index Scale */
+  --z-fx: 0;
+  --z-content: 10;
+  --z-ruler: 20;
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-command: 50;
+  --z-intro: 60;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-elevated: #f4f4f5;
+  --surface-hover: #e4e4e7;
+
+  /* Typography */
+  --fg: #09090b;
+  --fg-secondary: #3f3f46;
+  --fg-muted: #52525b;
+  --fg-subtle: #63636e;          /* Calibrated CAD metadata (>= 5.40:1 AA) */
+
+  /* Hairlines & Interactive Boundaries */
+  --border-edge: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --border-interactive: #71717a; /* Control outlines (>= 4.40:1 WCAG 1.4.11) */
+  --focus-ring: #18181b;
+
+  /* 45-Degree Diagonal Hatch */
+  --hatch-line: rgba(9, 9, 11, 0.07);
+  --hatch-bg: #ffffff;
+
+  /* Single Functional Accent (Status Only) */
+  --accent-status: #047857;      /* Availability & live state (5.48:1 on --bg; 4.83:1 on badge bg) */
+  --accent-status-bg: rgba(4, 120, 87, 0.09);
+  --accent-warn: #b45309;        /* Security lab tag only (5.02:1 on --bg) */
+  --accent-danger: #b91c1c;      /* Error state text only (6.47:1 on --bg) */
+
+  /* Solid Inverted Primary CTA */
+  --btn-primary-bg: #09090b;
+  --btn-primary-fg: #fafafa;
+  --btn-primary-hover: #27272a;
+
+  /* Sticky Nav Frosted Surface */
+  --nav-backdrop: rgba(255, 255, 255, 0.86);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-edge: var(--border-edge);
+  --color-edge-subtle: var(--border-subtle);
+  --color-edge-interactive: var(--border-interactive);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-status: var(--accent-status);
+  --color-status-bg: var(--accent-status-bg);
+  --color-warn: var(--accent-warn);
+  --color-danger: var(--accent-danger);
+
+  --color-btn-primary-bg: var(--btn-primary-bg);
+  --color-btn-primary-fg: var(--btn-primary-fg);
+  --color-btn-primary-hover: var(--btn-primary-hover);
+
+  --font-display: var(--font-chillax), var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem; /* sticky nav height */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-interactive) var(--bg);
+  }
+
+  ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+
+  /* Antislop R-39: explicit pointer affordance on all enabled controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Antislop R-32: high-contrast visible focus indicator across both themes */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* 45-degree section cut between modules. Height includes both 1px rules. */
+  .hatch-divider {
+    height: 1.5rem;
+    border-block: 1px solid var(--border-edge);
+    background-color: var(--hatch-bg);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--hatch-line) 0 1px,
+      transparent 1px 8px
+    );
+
+    @media (width >= 48rem) {
+      height: 2rem;
+    }
+  }
+
+  /* 7px "+" mark, placed only where a divider crosses the content rail. */
+  .crosshair {
+    width: 7px;
+    height: 7px;
+    background:
+      linear-gradient(var(--fg-subtle) 0 0) center / 7px 1px no-repeat,
+      linear-gradient(var(--fg-subtle) 0 0) center / 1px 7px no-repeat;
+  }
+
+  .cad-label {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-subtle);
+  }
+}
