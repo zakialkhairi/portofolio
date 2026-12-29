@@ -23,7 +23,7 @@
 
 | Reference | Role | Adopted Structural / Motion DNA | Deliberately Excluded |
 |---|---|---|---|
-| `chanhdai.com` | Primary visual grammar | 1px hairline framing on a `768px` central rail, 45-degree diagonal hatch dividers, monochrome dark-first palette, tabular overview block, `Cmd+K` command palette, `/llms.txt` route, numbered stack rows. | Personal content, blog/component store scope, pure stock Geist-only display lock. |
+| `chanhdai.com` | Primary visual grammar | 1px hairline framing on a `768px` central rail, 45-degree diagonal hatch dividers, monochrome dark-first palette, tabular overview block, `Cmd+K` command palette, `/llms.txt` route, numbered stack rows, `Geist` + `Geist Mono` typeface pair. | Personal content, blog/component store scope. |
 | `parminder.pro` | Primary dynamic motion | `FIG_001 DRAFTING // SKIP [ESC]` one-time intro, `SYS_NAV // REV_01` header label, desktop `SCALE 1:1` micro-ruler margin, CAD pencil-hatching GitHub matrix, blueprint title block, opt-in particle FX toolbar (`OFF` default). | Auto-running ambient effects on initial paint, any personal work/metrics. |
 | `iamengineer.vercel.app` | Secondary measured touch | Lightweight SVG stroke reveals (`pathLength: 0 -> 1`) and strict separation of **Flagship Projects** vs. **Labs & Coursework**. | Heavy multi-route narrative pages. |
 | `rhythmdoshi.xyz` | Secondary measured touch | Functional availability status badge plus compact **Highlights / Education / Notes** cadence (Notes omitted until real posts exist per R-38). | Verified blue checkmark icon, personal bio, unverified stats. |
@@ -33,7 +33,7 @@
 
 | Dial | Value | Concrete Implementation Contract |
 |---|---|---|
-| **ENERGY** | `2` (Balanced) | High-contrast monochrome drafting sheet (`#09090B` / `#FAFAFA`), crisp 1px architectural rails, geometric `Chillax` display headings, and one functional emerald status accent (`#34D399` dark / `#047857` light) reserved exclusively for availability and live state. Zero neon glows, zero purple-blue gradients. |
+| **ENERGY** | `2` (Balanced) | High-contrast monochrome drafting sheet (`#09090B` / `#FAFAFA`), crisp 1px architectural rails, tight-tracked `Geist` display headings paired with `Geist Mono` CAD telemetry, and one functional emerald status accent (`#34D399` dark / `#047857` light) reserved exclusively for availability and live state. Zero neon glows, zero purple-blue gradients. |
 | **RHYTHM** | `2` (Structured with deliberate breaks) | Continuous `768px` central column interrupted by full-bleed 45-degree diagonal hatch bands (`SEC_XX`), alternating between a 2-column hairline Tabular Overview, a compact Engineering Highlights strip, an asymmetric Flagship layout (1 full-width lead card + 2-column grid), a dense tabular Labs archive, numbered Tech Stack rows, and a blueprint footer title block. |
 | **MOTION** | `2` (Purposeful choreography) | One skippable CAD boot frame (`FIG_001 DRAFTING // SKIP [ESC]`, once per browser session), desktop scroll-linked `SCALE 1:1` micro-ruler (`translateY`), one-shot SVG `pathLength` draws (`650ms`), and short UI transitions (`150ms` to `320ms`). Ambient FX (`SNOW / RAIN / SAND` + click SFX) default strictly to `OFF` and suspend automatically under `prefers-reduced-motion: reduce`. |
 
@@ -42,7 +42,7 @@
 - **Dark-mode default with full light-mode parity (R-21, R-34):** Zaki works in Linux administration, networking, embedded firmware, and full-stack web engineering; a dark zinc drafting canvas (`#09090B`) reflects terminal/CAD workbenches while reducing glare during technical scanning, and an accessible light blueprint theme (`#FFFFFF`) serves daylight reading without losing any border or contrast guarantee.
 - **Single functional accent hue (R-01, R-29):** Monochrome neutrals plus one emerald status hue (`#34D399` dark / `#047857` light) make availability and live-deployment cues unmistakable without diluting project visuals.
 - **1px hairline rail + 45-degree hatch bands (R-07):** Full-width horizontal hairlines and diagonal section-cut bands define section boundaries structurally like an engineering drawing, eliminating nested card-in-card borders and floating shadows.
-- **Locked typography: `Chillax` + `Geist` + `Geist Mono` (R-06, R-30):** `Chillax` on H1/H2 gives geometric distinction from default Next.js/Vercel templates; `Geist` keeps body reading fast and neutral; `Geist Mono` aligns coordinates, timestamps, stack chips, and ruler ticks via `tabular-nums`.
+- **Locked typography: `Geist` + `Geist Mono` (owner-confirmed in Phase 5 to match `chanhdai.com` and `parminder.pro`, R-06, R-31):** Tight-tracked `Geist` (`600`/`500`) on `h1`/`h2` and `400`/`500` on body/UI keeps technical reading crisp across headings and prose without external CDN build dependencies, while `Geist Mono` aligns coordinates, timestamps, stack chips, and ruler ticks via `tabular-nums`.
 - **Asymmetric Flagship layout + separate Labs archive (R-14, C-3):** Giving `Lintara` full width reflects its broader multi-service transit architecture while separating 5 Flagship builds from 4 compact Coursework/Labs entries prevents copy-paste card fatigue.
 - **Iconography split (R-04):** Custom inline 1px CAD SVGs carry signature blueprint geometry (crosshairs, corner brackets, hatch patterns), while `lucide-react` is restricted to minimal functional controls (`Search`, `Sun/Moon`, `Copy/Check`, `ArrowUpRight`, `Menu/X`) at uniform `15px` to `16px`, `strokeWidth={1.65}` (zero AI sparkles, rockets, stars, or emojis).
 - **Ambient FX & SFX strictly `OFF` by default (R-19, R-39):** Keeps initial load calm, fast, and vestibular-safe while rewarding visitors who explicitly toggle `SNOW`, `RAIN`, or `SAND` from the blueprint toolbar.
@@ -169,7 +169,7 @@ All design tokens live directly in `src/app/globals.css` using Tailwind CSS v4 `
   --color-btn-primary-fg: var(--btn-primary-fg);
   --color-btn-primary-hover: var(--btn-primary-hover);
 
-  --font-display: var(--font-chillax), var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
@@ -237,7 +237,7 @@ All design tokens live directly in `src/app/globals.css` using Tailwind CSS v4 `
 - Structural hairlines vs. control borders: `border-edge` / `border-edge-subtle` for layout lines; `border-edge-interactive` for buttons, inputs, and toggle controls
 - Functional signals: `text-status`, `bg-status-bg`, `text-warn`, `text-danger`
 - Primary solid action: `bg-btn-primary-bg text-btn-primary-fg hover:bg-btn-primary-hover`
-- Fonts: `font-display` (`Chillax`), `font-sans` (`Geist`), `font-mono` (`Geist Mono`)
+- Fonts: `font-display` (`Geist`), `font-sans` (`Geist`), `font-mono` (`Geist Mono`)
 
 ### 2.3 Script-Verified WCAG 2.1 AA Contrast Matrix
 
@@ -327,7 +327,9 @@ Module boundaries use full-bleed horizontal bands framed by 1px `--border-edge` 
 
 ### 4.1 Locked Font Pair & Loading Strategy
 
-- **Display (`--font-display`):** **Chillax** (Fontshare / Indian Type Foundry Free Font License), weights `500` (Medium) and `600` (Semibold), self-hosted as WOFF2 in `public/fonts/chillax/` via `next/font/local` (`display: "swap"`, `fallback: ["var(--font-geist-sans)", "system-ui", "sans-serif"]`). Used strictly for Hero `<h1>` and Section `<h2>`.
+Updated in Phase 5 per owner confirmation (`samakan fontnya dengan referensi`) to match the `chanhdai.com` and `parminder.pro` references directly via `next/font/google` (self-hosted by Next.js at build time, removing external Fontshare downloads and paid Eixample Villa assets):
+
+- **Display (`--font-display`):** **Geist** via `next/font/google`, weights `600` (Semibold) on Hero `<h1>` and `500` (Medium) on Section `<h2>` with tight negative tracking (`-0.03em` / `-0.02em`).
 - **Body & UI (`--font-sans`):** **Geist** via `next/font/google`, weights `400` (Regular) and `500` (Medium). Used for body copy, card titles (`<h3>`), nav links, and buttons.
 - **Code & CAD Labels (`--font-mono`):** **Geist Mono** via `next/font/google`, weights `400` (Regular) and `500` (Medium) with `font-variant-numeric: tabular-nums`. Used for `SYS_NAV // REV_01`, `FIG_001`, `SCALE 1:1`, `SEC_XX`, WIB live clock, dates, and stack chips.
 
@@ -337,8 +339,8 @@ Base body size is `16px` (`1rem`) on desktop, compressing smoothly via `clamp()`
 
 | Role | Element | Family / Weight | Size (`clamp()`) | Mobile (390px) | Desktop (1440px) | Ratio vs Base | Line Height | Tracking | Color Token |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| Hero Display | `h1` | Chillax `600` | `clamp(2rem, 4.5vw, 3rem)` | `32px` | `48px` | `3.00x` | `1.08` | `-0.03em` | `--fg` |
-| Section Heading | `h2` | Chillax `500` | `clamp(1.375rem, 2.2vw, 1.75rem)` | `22px` | `28px` | `1.75x` | `1.18` | `-0.02em` | `--fg` |
+| Hero Display | `h1` | Geist `600` | `clamp(2rem, 4.5vw, 3rem)` | `32px` | `48px` | `3.00x` | `1.08` | `-0.03em` | `--fg` |
+| Section Heading | `h2` | Geist `500` | `clamp(1.375rem, 2.2vw, 1.75rem)` | `22px` | `28px` | `1.75x` | `1.18` | `-0.02em` | `--fg` |
 | Card / Role Title | `h3` | Geist `500` | `clamp(1.0625rem, 1.3vw, 1.1875rem)` | `17px` | `19px` | `1.19x` | `1.30` | `-0.015em` | `--fg` |
 | Body Copy | `p`, `li` | Geist `400` | `0.9375rem` to `1rem` | `15px` | `16px` | `1.00x` | `1.65` | `0` | `--fg-secondary` |
 | Secondary Summary | `p.muted` | Geist `400` | `0.875rem` to `0.9375rem` | `14px` | `15px` | `0.94x` | `1.60` | `0` | `--fg-muted` |

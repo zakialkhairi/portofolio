@@ -9,6 +9,7 @@ import { LabList, ProjectGrid } from "@/components/sections/projects-section";
 import { StackMatrix } from "@/components/sections/stack-matrix";
 import { HatchDivider } from "@/components/shell/hatch-divider";
 import { Section } from "@/components/shell/section";
+import { notes } from "@/data/notes";
 import { labs, projects } from "@/data/projects";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -35,7 +36,7 @@ export default function Home() {
       <Section id="labs" sheet={7} title="Labs & systems" count={labs.length}>
         <LabList items={labs} />
       </Section>
-      <Section id="notes" sheet={8} title="Notes">
+      <Section id="notes" sheet={8} title="Notes" count={notes.length}>
         <NotesPreview />
       </Section>
       <Section id="contact" sheet={9} title="Contact">

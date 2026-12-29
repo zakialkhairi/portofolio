@@ -13,7 +13,7 @@ const SPEEDS = [0.5, 1, 1.5, 2];
 const PANEL_ID = "fx-panel";
 
 const control =
-  "btn justify-center bg-bg px-3 font-mono disabled:border-edge disabled:text-fg-subtle aria-pressed:border-transparent aria-pressed:bg-btn-primary-bg aria-pressed:text-btn-primary-fg";
+  "btn justify-center bg-bg px-3 font-mono hover:bg-surface-hover active:bg-surface-elevated disabled:border-edge disabled:text-fg-subtle aria-pressed:border-transparent aria-pressed:bg-btn-primary-bg aria-pressed:text-btn-primary-fg aria-pressed:hover:bg-btn-primary-hover";
 
 /** A 12ms tick on every link or button click while SFX is on. */
 function useClickSound(enabled: boolean) {
@@ -65,7 +65,7 @@ export function AmbientFxBar() {
   }
 
   return (
-    <>
+    <aside aria-label="Ambient effects">
       {active !== "off" && <ParticleCanvas key={`${active}-${wipes}`} mode={active} speed={speed} />}
 
       <div className="fixed right-4 bottom-4 z-(--z-overlay) flex gap-2 print:hidden">
@@ -82,8 +82,9 @@ export function AmbientFxBar() {
       {/* Native popover: Escape, outside click and focus return come from the browser. */}
       <div
         id={PANEL_ID}
+        role="region"
         popover="auto"
-        aria-label="Ambient effects"
+        aria-label="Ambient effect controls"
         className="fixed inset-auto right-4 bottom-18 m-0 max-w-[calc(100vw-2rem)] border border-edge bg-bg p-3 text-fg"
       >
         <div className="grid grid-cols-4 gap-2">
@@ -126,6 +127,6 @@ export function AmbientFxBar() {
 
         {reduced && <p className="cad-label mt-2">Paused: Reduced Motion active</p>}
       </div>
-    </>
+    </aside>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { AmbientFxBar } from "@/components/motion/ambient-fx-bar";
 import { DraftingIntro } from "@/components/motion/drafting-intro";
@@ -10,24 +9,60 @@ import { BlueprintFooter } from "@/components/shell/blueprint-footer";
 import { SiteFrame } from "@/components/shell/site-frame";
 import { SysNav } from "@/components/shell/sys-nav";
 import { siteConfig } from "@/data/site-config";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-const chillax = localFont({
-  src: [
-    { path: "../../public/fonts/chillax/Chillax-Medium.woff2", weight: "500" },
-    { path: "../../public/fonts/chillax/Chillax-Semibold.woff2", weight: "600" },
-  ],
-  variable: "--font-chillax",
-  display: "swap",
-});
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(siteUrl),
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
-  openGraph: { type: "website", siteName: siteConfig.name },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  alternateName: siteConfig.shortName,
+  url: siteUrl,
+  email: `mailto:${siteConfig.email}`,
+  description: siteConfig.description,
+  jobTitle: "Computer Engineering Student & Teaching Assistant",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Universitas Indonesia",
+    department: {
+      "@type": "Organization",
+      name: "Department of Electrical Engineering, Faculty of Engineering (FTUI)",
+    },
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jakarta Selatan",
+    addressRegion: "DKI Jakarta",
+    addressCountry: "ID",
+  },
+  sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
+  knowsAbout: [
+    "Computer Networking",
+    "Linux Server Administration",
+    "Embedded Systems",
+    "IoT",
+    "Cyber Security",
+    "Full-Stack Web Development",
+  ],
 };
 
 // Runs before first paint so a saved light theme never flashes dark.
@@ -43,11 +78,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${chillax.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body className="font-sans antialiased">
         <a

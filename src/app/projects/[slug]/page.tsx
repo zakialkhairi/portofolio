@@ -106,6 +106,7 @@ export default async function ProjectPage({ params }: Props) {
         </Block>
 
         <Block title="Architecture">
+          <p className="prose-body mb-6">{architecture.overview}</p>
           <FlowDiagram steps={architecture.flow} />
           <table className="mt-8 w-full text-left text-sm">
             <thead>
@@ -145,6 +146,14 @@ export default async function ProjectPage({ params }: Props) {
 
         <Block title="Outcome">
           <p className="prose-body">{project.outcome}</p>
+        </Block>
+
+        <Block title="Next steps">
+          <ul className="prose-body list-disc space-y-2 pl-4 marker:text-edge-interactive">
+            {project.nextSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
         </Block>
 
         <Block title="Stack">

@@ -5,7 +5,7 @@ const cells = [
   { term: "PROJECT", value: "PORTFOLIO ARCH", span: "col-span-2 md:col-span-3" },
   { term: "DRAWN BY", value: "M. ZAKI AL KHAIRI", span: "col-span-2 md:col-span-3" },
   { term: "REV", value: "01", span: "" },
-  { term: "STATUS", value: "DEV", span: "" },
+  { term: "STATUS", value: "LIVE", span: "" },
   { term: "SHEET", value: "1 OF 1", span: "md:col-span-2" },
   { term: "BUILD", value: `${commit} / ${buildDate}`, span: "md:col-span-2" },
 ];
@@ -22,12 +22,14 @@ export function BlueprintFooter() {
             </div>
           ))}
         </dl>
-        <a
-          href="/llms.txt"
-          className="text-link gutter font-mono"
-        >
-          llms.txt
-        </a>
+        <div className="gutter flex flex-wrap gap-x-6">
+          <a href="/llms.txt" className="text-link font-mono">
+            llms.txt
+          </a>
+          <a href="/index.md" className="text-link font-mono">
+            index.md
+          </a>
+        </div>
       </div>
     </footer>
   );

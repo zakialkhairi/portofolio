@@ -38,7 +38,7 @@ export function SysNav() {
         <Link
           href="/"
           onNavigate={(event) => scrollInPage("/") && event.preventDefault()}
-          aria-label={`${siteConfig.name}, home`}
+          aria-label={`${siteConfig.monogram}, ${siteConfig.name}, home`}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm font-display text-lg font-semibold text-fg transition-colors duration-150 hover:bg-surface-hover active:bg-surface-elevated"
         >
           {siteConfig.monogram}

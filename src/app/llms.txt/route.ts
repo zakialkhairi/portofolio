@@ -1,44 +1,96 @@
-import { certifications, experience, labs, projects } from "@/data/projects";
+import { notes } from "@/data/notes";
+import {
+  certifications,
+  education,
+  experience,
+  labs,
+  projects,
+  stack,
+} from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
 const list = (lines: string[]) => lines.map((line) => `- ${line}`).join("\n");
 
-const body = `# ${siteConfig.name} (${siteConfig.shortName})
+function buildLlmsTxt(): string {
+  const siteUrl = getSiteUrl();
+
+  const projectLines = projects.map((item) => {
+    const extras: string[] = [];
+    if (item.liveUrl) extras.push(`[Live](${item.liveUrl})`);
+    if (item.repoUrl) extras.push(`[Source](${item.repoUrl})`);
+    const links = extras.length > 0 ? ` ${extras.join(" · ")}.` : "";
+    return `[${item.title}](${siteUrl}/projects/${item.slug}): ${item.summary} Stack: ${item.stack.join(", ")}.${links}`;
+  });
+
+  const noteLines = notes.map(
+    (note) => `[${note.title}](${siteUrl}/notes/${note.slug}): ${note.summary}`,
+  );
+
+  const labLines = labs.map((lab) => {
+    const title = lab.repoUrl ? `[${lab.title}](${lab.repoUrl})` : lab.title;
+    return `${title}: ${lab.summary} Stack: ${lab.stack.join(", ")}.`;
+  });
+
+  const stackLines = stack.map((group) => `${group.name}: ${group.items.join(", ")}`);
+
+  const educationLines = education.map((item) => {
+    const extra = item.highlights.length > 0 ? ` ${item.highlights.join(" ")}` : "";
+    return `${item.program}, ${item.institution} (${item.period}).${extra}`;
+  });
+
+  return `# ${siteConfig.name} (${siteConfig.shortName})
 
 > ${siteConfig.description} ${siteConfig.availability}.
 
 ## Profile
 ${list([
   `Location: ${siteConfig.location} (WIB, UTC+7)`,
-  "Education: S1 Computer Engineering, Universitas Indonesia (FTUI), expected graduation around August 2027",
+  "Focus: Network Engineering, IoT, Linux Server Administration, Cloud/Infra, Cyber Security, Full-Stack Web Development",
+  "Target role: Kerja Praktik (internship) starting July 2027, expected graduation around August 2027",
   ...experience.map((item) => `${item.role}, ${item.organization} (${item.period})`),
 ])}
 
-## Links
+## Site pages
 ${list([
-  `Portfolio: ${siteConfig.url}`,
-  `GitHub: ${siteConfig.social.github}`,
-  `LinkedIn: ${siteConfig.social.linkedin}`,
-  `Email: ${siteConfig.email}`,
+  `[Portfolio home](${siteUrl}/): Single-page engineering portfolio overview`,
+  `[Home in Markdown](${siteUrl}/index.md): Plain Markdown mirror of the homepage`,
+  `[Projects index](${siteUrl}/projects): Filterable archive of all flagship projects and labs`,
+  `[Curriculum Vitae (PDF)](${siteUrl}${siteConfig.cv}): Downloadable resume`,
 ])}
 
 ## Flagship projects
-${list(
-  projects.map(
-    (item) =>
-      `${item.title} (${siteConfig.url}/projects/${item.slug}): ${item.summary} Stack: ${item.stack.join(", ")}.`,
-  ),
-)}
+${list(projectLines)}
+
+## Engineering notes
+${list(noteLines)}
 
 ## Labs and coursework
-${list(labs.map((item) => `${item.title}: ${item.summary}`))}
+${list(labLines)}
+
+## Stack
+${list(stackLines)}
+
+## Education
+${list(educationLines)}
 
 ## Certifications
 ${list(certifications.map((item) => `${item.name} (${item.issuer}, ${item.year})`))}
+
+## Public contact
+${list([
+  `[Portfolio](${siteUrl})`,
+  `[GitHub](${siteConfig.social.github})`,
+  `[LinkedIn](${siteConfig.social.linkedin})`,
+  `[Email (${siteConfig.email})](mailto:${siteConfig.email})`,
+])}
 `;
+}
 
 export function GET() {
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(buildLlmsTxt(), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }
