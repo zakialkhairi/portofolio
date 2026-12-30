@@ -49,9 +49,7 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 
 - I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.
 - I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.
-- I care about software that stays fast, legible, and straightforward to debug.
-- I have been a teaching assistant for Advanced Mathematics (Matematika Lanjut) and led Diskusi Elektro, a student discussion forum with 50+ participants per session.
-- I rely on public transit every day.
+- I follow new technology closely, and I'm most excited by tools that can learn, reason, and build alongside the people using them.
 
 ### Quick Highlights (3 concise bullets)
 - **Coursework focus:** Operating Systems, Computer Networks, Network Security, Real-Time Systems & IoT, Embedded Systems, Database Systems, and Modern Computer Architecture.

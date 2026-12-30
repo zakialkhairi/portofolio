@@ -13,11 +13,10 @@
   --surface-elevated: #18181b;
   --window: #0c0c0e; /* file explorer and command palette */
 
-  --fg: #f4f4f5;
-  --fg-secondary: #d4d4d8;
+  --fg: #fafafa;
+  --fg-secondary: #e4e4e7;
   --fg-muted: #a1a1aa;
-  /* zinc-500 is only 4.12:1 on --bg. This is the closest step that passes AA on all surfaces. */
-  --fg-subtle: #82828c;
+  --fg-subtle: #9f9fa9;
 
   /* rgba(255, 255, 255, 0.08) flattened on --bg, so crossing lines do not add up to brighter dots. */
   --edge: #1c1c1f;
@@ -43,8 +42,8 @@
   --surface-elevated: #f4f4f5;
   --window: #ffffff;
 
-  --fg: #18181b;
-  --fg-secondary: #3f3f46;
+  --fg: #09090b;
+  --fg-secondary: #27272a;
   --fg-muted: #52525b;
   --fg-subtle: #6a6a73;
 
@@ -399,28 +398,34 @@
   }
 
   .title-item {
-    @apply font-display text-base leading-6 font-medium text-pretty text-fg;
+    @apply font-display text-[1.0625rem] leading-6 font-medium text-pretty text-fg;
   }
 
+  /* Funnel Sans looks 6% smaller than Geist, so 17px here reads like the 16px of chanhdai.com. */
   .body {
-    @apply max-w-[68ch] text-[0.9375rem] leading-relaxed text-pretty text-fg-muted;
+    @apply max-w-[68ch] text-[1.0625rem] leading-7 text-pretty text-fg;
+  }
+
+  /* Summaries and details, one step down from .body. */
+  .body-sm {
+    @apply max-w-[68ch] text-base leading-6 text-pretty text-fg-secondary;
   }
 
   .meta {
-    @apply text-xs leading-5 text-fg-subtle sm:text-[0.8125rem];
+    @apply text-[0.8125rem] leading-5 text-fg-subtle sm:text-sm;
   }
 
   /* Dates and short codes only. */
   .meta-mono {
-    @apply font-mono text-xs leading-5 font-normal tracking-[-0.04em] text-fg-subtle tabular-nums;
+    @apply font-mono text-[0.8125rem] leading-5 font-normal tracking-[-0.04em] text-fg-subtle tabular-nums;
   }
 
   .chip {
-    @apply rounded-md border border-edge bg-surface px-2.5 py-1 text-[0.8125rem] leading-[1.125rem] text-fg-secondary transition-colors duration-150 hover:border-edge-strong hover:bg-surface-elevated hover:text-fg;
+    @apply rounded-md border border-edge-strong bg-surface px-2.5 py-1 text-sm leading-[1.125rem] text-fg-secondary transition-colors duration-150 hover:border-fg-subtle hover:bg-surface-elevated hover:text-fg;
   }
 
   .tag {
-    @apply rounded-md border border-edge px-2 py-0.5 text-xs leading-4 text-fg-muted;
+    @apply rounded-md border border-edge-strong px-2 py-0.5 text-[0.8125rem] leading-4 text-fg-secondary;
   }
 
   .btn {

@@ -1,28 +1,21 @@
 import Image from "next/image";
 import { MagneticHeroStatus } from "@/components/motion/magnetic-hero-status";
 import { siteConfig } from "@/data/site-config";
+import portrait from "@/images/profile/zakialkhairi.jpeg";
 
 function Avatar() {
-  const shape = "size-full rounded-full";
   return (
-    <div className="size-24 rounded-full border border-edge p-1 sm:size-28">
-      {siteConfig.avatar ? (
+    <div className="size-24 rounded-full border border-edge-strong p-1 sm:size-28">
+      {/* The photo shows the whole upper body. The zoom crops it to head and shoulders. */}
+      <div className="size-full overflow-hidden rounded-full">
         <Image
-          src={siteConfig.avatar}
+          src={portrait}
           alt={`Portrait of ${siteConfig.name}`}
-          width={112}
-          height={112}
+          sizes="214px"
           preload
-          className={`${shape} object-cover grayscale`}
+          className="origin-[50%_26%] scale-190"
         />
-      ) : (
-        <span
-          aria-hidden="true"
-          className={`${shape} flex items-center justify-center border border-edge bg-surface text-2xl font-medium tracking-[-0.03em] text-fg-muted sm:text-[1.75rem]`}
-        >
-          {siteConfig.monogram}
-        </span>
-      )}
+      </div>
     </div>
   );
 }
@@ -41,7 +34,7 @@ export function HeroSection() {
             {siteConfig.name}
           </h1>
         </div>
-        <p className="border-t border-edge px-4 py-3 text-sm text-pretty text-fg-muted max-sm:col-span-2">
+        <p className="border-t border-edge px-4 py-3 text-[0.9375rem] text-pretty text-fg-muted max-sm:col-span-2">
           {siteConfig.role}
         </p>
       </div>

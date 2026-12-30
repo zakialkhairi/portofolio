@@ -32,7 +32,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
 
 ## 3. Visual Assets (`public/images/`)
 
-- [ ] **Primary avatar (monochrome):** Square headshot (`>= 512x512`, dark-neutral background) saved to `public/images/avatar-mono.webp` (for hero panel). `TODO-01`
+- [x] **Portrait:** `src/images/profile/zakialkhairi.jpeg`, in colour, cropped to head and shoulders in `hero-section.tsx`. `TODO-01`
 - [ ] **Outline / alternate avatar (optional):** Stylistic outline or high-contrast variant if keeping the dual-style avatar hover from `chanhdai.com`.
 - [ ] **Project previews:** The file explorer shows placeholder drawings. Replace them with 16:10 WebP screenshots, under 200 KB, as described in `src/images/README.md`: `TODO-12`
   - [x] Lintara (logo)

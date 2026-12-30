@@ -28,8 +28,8 @@ export function Facts({ items }: { items: { term: string; value: ReactNode }[] }
         .filter(({ value }) => value !== null)
         .map(({ term, value }) => (
           <div key={term}>
-            <dt className="text-xs leading-5 text-fg-subtle">{term}</dt>
-            <dd className="text-sm leading-6 text-fg-secondary">{value}</dd>
+            <dt className="text-sm leading-5 text-fg-subtle">{term}</dt>
+            <dd className="text-base leading-6 text-fg-secondary">{value}</dd>
           </div>
         ))}
     </dl>
@@ -55,7 +55,7 @@ function PagerLink({ item, label }: { item?: PagerItem; label: string }) {
       href={item.href}
       className="block px-4 py-4 -outline-offset-2 transition-colors duration-150 hover:bg-surface active:bg-surface-elevated"
     >
-      <span className="block text-xs leading-5 text-fg-subtle">{label}</span>
+      <span className="block text-sm leading-5 text-fg-subtle">{label}</span>
       <span className="title-item">{item.title}</span>
     </Link>
   );

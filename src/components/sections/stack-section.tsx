@@ -42,7 +42,7 @@ function StackIcon({ name }: { name: string }) {
   const logo = STACK_ICONS[name];
   if (!logo) {
     const Icon = FALLBACK_ICONS[name] ?? Box;
-    return <Icon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" strokeWidth={1.5} />;
+    return <Icon aria-hidden="true" className="size-4 shrink-0 text-fg" strokeWidth={1.5} />;
   }
   return (
     <Image
@@ -61,7 +61,7 @@ export function StackSection() {
       <dl className="space-y-5 px-4 py-5">
         {stack.map(({ name, items }) => (
           <div key={name} className="grid gap-x-4 gap-y-2 sm:grid-cols-[10.5rem_1fr]">
-            <dt className="text-xs leading-8 font-medium text-fg-subtle max-sm:leading-5">{name}</dt>
+            <dt className="text-sm leading-8 font-medium text-fg-subtle max-sm:leading-5">{name}</dt>
             <dd>
               <ul className="flex flex-wrap gap-1.5">
                 {items.map((item, index) => (

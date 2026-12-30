@@ -142,13 +142,13 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-keyshortcuts="Control+K Meta+K"
-        className="tap inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md text-[0.8125rem] text-fg-subtle transition-colors duration-150 hover:bg-surface-elevated hover:text-fg max-md:w-8 md:border md:border-edge md:bg-surface md:pr-1.5 md:pl-2.5"
+        className="tap inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md text-[0.8125rem] text-fg-subtle transition-colors duration-150 hover:bg-surface-elevated hover:text-fg max-md:w-8 md:border md:border-edge-strong md:bg-surface md:pr-1.5 md:pl-2.5"
       >
         <Search aria-hidden="true" className="size-3.5 max-md:size-4" strokeWidth={1.75} />
         <span className="max-md:sr-only">Search…</span>
         <kbd
           aria-hidden="true"
-          className="rounded-sm border border-edge px-1 font-mono text-[0.6875rem] leading-4 max-md:hidden"
+          className="rounded-sm border border-edge-strong px-1 font-mono text-[0.6875rem] leading-4 max-md:hidden"
         >
           ⌘K
         </kbd>
@@ -176,7 +176,7 @@ export function CommandPalette() {
         label="Search and commands"
         filter={matches}
         overlayClassName="cmdk-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]"
-        contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-window text-fg"
+        contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge-strong bg-window text-fg"
       >
         <Command.Input
           placeholder="Search pages, folders, and actions"

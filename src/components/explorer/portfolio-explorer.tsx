@@ -58,7 +58,7 @@ function ViewSwitch({ view, onChange, label, compact }: ViewSwitchProps) {
   return (
     // Both switches are on screen at once, so each needs its own indicator namespace.
     <LayoutGroup id={label}>
-      <div role="group" aria-label={label} className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge">
+      <div role="group" aria-label={label} className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge-strong">
         {VIEWS.map(({ id, label: name, Icon }) => (
           <button
             key={id}
@@ -190,7 +190,7 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
             onChange={(event) => setQuery(event.target.value)}
             aria-label={`Search ${folder}`}
             placeholder={`Search ${folder}…`}
-            className="h-8 w-full rounded-md border border-edge bg-surface pr-2 pl-8 text-[0.8125rem] text-fg placeholder:text-fg-subtle max-sm:text-base pointer-coarse:h-11"
+            className="h-8 w-full rounded-md border border-edge-strong bg-surface pr-2 pl-8 text-[0.8125rem] text-fg placeholder:text-fg-subtle max-sm:text-base pointer-coarse:h-11"
           />
         </div>
         <button type="button" onClick={onClose} aria-label="Close explorer" className="icon-btn -mr-1.5 max-sm:ml-auto">
@@ -204,7 +204,7 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
           <select
             value={sort?.key ?? ""}
             onChange={({ target }) => (target.value ? startSort(target.value as SortKey) : setSort(null))}
-            className="h-8 cursor-pointer rounded-md border border-edge bg-window px-2 text-[0.8125rem] text-fg-secondary transition-colors duration-150 hover:border-edge-strong pointer-coarse:h-11"
+            className="h-8 cursor-pointer rounded-md border border-edge-strong bg-window px-2 text-[0.8125rem] text-fg-secondary transition-colors duration-150 hover:border-edge-strong pointer-coarse:h-11"
           >
             <option value="">Default</option>
             {columns(folder).map(({ key, label }) => (
@@ -215,7 +215,7 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
           </select>
         </label>
         {folder === "projects" && (
-          <div role="group" aria-label="Filter by kind" className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge">
+          <div role="group" aria-label="Filter by kind" className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge-strong">
             {KINDS.map(({ id, label }) => (
               <button
                 key={label}
@@ -322,7 +322,7 @@ export function PortfolioExplorer({ folders }: { folders: Record<FolderId, Explo
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={WINDOW_HIDDEN}
             transition={{ duration: 0.22, ease: EASE }}
-            className="explorer-window h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-4xl overflow-hidden rounded-lg border border-edge bg-window max-sm:h-dvh max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+            className="explorer-window h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-4xl overflow-hidden rounded-lg border border-edge-strong bg-window max-sm:h-dvh max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
           >
             <FolderWindow
               key={folder}

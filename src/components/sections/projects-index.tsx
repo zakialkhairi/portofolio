@@ -22,7 +22,7 @@ export function ProjectsIndex() {
             type="button"
             aria-pressed={filter === name}
             onClick={() => setFilter(name)}
-            className="btn border-edge text-fg-muted aria-pressed:border-edge-strong aria-pressed:bg-surface-elevated aria-pressed:text-fg"
+            className="btn text-fg-muted aria-pressed:border-fg-subtle aria-pressed:bg-surface-elevated aria-pressed:text-fg"
           >
             {name}
           </button>

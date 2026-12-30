@@ -19,10 +19,10 @@ export function LiveClockWib() {
 
   return (
     <span className="flex flex-wrap items-baseline gap-x-2.5">
-      <span className="font-mono text-[0.8125rem] tabular-nums">
+      <span className="font-mono text-sm tabular-nums">
         {minute === null ? "--:--" : formatWib(minute * 60)} WIB
       </span>
-      <span className="text-[0.8125rem] text-fg-subtle">
+      <span className="text-sm text-fg-subtle">
         {minute === null ? "UTC+7" : describeWibOffset(new Date(minute * 60_000).getTimezoneOffset())}
       </span>
     </span>

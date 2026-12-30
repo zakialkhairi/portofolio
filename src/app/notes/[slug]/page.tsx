@@ -72,7 +72,7 @@ export default async function NotePage({ params }: Props) {
         <Facts
           items={[
             { term: "Topic", value: note.topic },
-            { term: "Date", value: <span className="font-mono text-xs">{note.publishedAt}</span> },
+            { term: "Date", value: <span className="font-mono text-sm">{note.publishedAt}</span> },
             {
               term: "Related project",
               value: related ? (
@@ -95,11 +95,11 @@ export default async function NotePage({ params }: Props) {
               ))}
             </div>
             {specs && specs.length > 0 && (
-              <dl className="mt-6 divide-y divide-edge rounded-md border border-edge bg-surface text-sm">
+              <dl className="mt-6 divide-y divide-edge rounded-md border border-edge-strong bg-surface text-base">
                 {specs.map(({ label, detail }) => (
                   <div key={label} className="grid gap-1 px-3.5 py-2.5 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                    <dt className="font-mono text-xs leading-5 text-fg-subtle">{label}</dt>
-                    <dd className="leading-relaxed text-fg-secondary">{detail}</dd>
+                    <dt className="font-mono text-[0.8125rem] leading-6 text-fg-subtle">{label}</dt>
+                    <dd className="leading-6 text-fg-secondary">{detail}</dd>
                   </div>
                 ))}
               </dl>

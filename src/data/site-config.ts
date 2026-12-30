@@ -1,7 +1,6 @@
 export const siteConfig = {
   name: "Muhammad Zaki Al Khairi",
   shortName: "Zaki",
-  monogram: "ZK",
   role: "Computer Engineering Student · Systems, Networking & Web",
   studies: "Computer Engineering, Universitas Indonesia",
   url: "https://zakialkhairi.vercel.app",
@@ -15,8 +14,6 @@ export const siteConfig = {
     "Looking for Teams and New Challenges",
   ],
   graduation: "August 2028 (target)",
-  /** Set to a file in public/, such as "/images/avatar-mono.webp", to replace the placeholder. */
-  avatar: null as string | null,
   cv: "/Muhammad_Zaki_Al_Khairi_CV_EN.pdf",
   githubLogin: "zakialkhairi",
   location: "DKI Jakarta, Indonesia",
@@ -31,9 +28,7 @@ export const siteConfig = {
 export const about = [
   "I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.",
   "I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.",
-  "I care about software that stays fast, legible, and straightforward to debug.",
-  "I have been a teaching assistant for Advanced Mathematics (Matematika Lanjut) and led Diskusi Elektro, a student discussion forum with 50+ participants per session.",
-  "I rely on public transit every day.",
+  "I follow new technology closely, and I'm most excited by tools that can learn, reason, and build alongside the people using them.",
 ];
 
 /** The sections of the home page are in the command palette instead. */

@@ -97,7 +97,7 @@ export function ProjectList({ items }: { items: Project[] }) {
               />
             </div>
           </div>
-          <p className="mt-1 mb-3 max-w-[68ch] text-sm leading-relaxed text-pretty text-fg-muted">
+          <p className="body-sm mt-1 mb-3">
             {summary}
           </p>
           <Tags items={stack} />
@@ -118,15 +118,15 @@ export function LabList({ items }: { items: LabItem[] }) {
         >
           <div className="flex flex-wrap items-baseline gap-x-3">
             <span className="meta-mono">LAB-{pad(labs.indexOf(lab) + 1)}</span>
-            <h3 className="text-sm leading-6 font-medium text-fg">
+            <h3 className="text-base leading-6 font-medium text-fg">
               <span className={SLIDE}>{lab.title}</span>
             </h3>
             <span className="meta-mono max-sm:w-full sm:ml-auto">{lab.period}</span>
           </div>
-          <p className="mt-0.5 max-w-[76ch] text-[0.8125rem] leading-5 text-pretty text-fg-muted">
+          <p className="body-sm mt-0.5">
             {lab.summary}
           </p>
-          <p className="mt-1 text-xs leading-5 text-fg-subtle">
+          <p className="mt-1 text-sm leading-5 text-fg-subtle">
             {lab.focus} · {lab.stack.join(", ")}
             {lab.repoUrl && (
               <>

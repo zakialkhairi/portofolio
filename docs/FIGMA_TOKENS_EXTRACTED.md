@@ -116,12 +116,12 @@ Three limits of the import:
 | `--surface` | `#111113` | `#fafafa` | brief |
 | `--surface-elevated` | `#18181b` | `#f4f4f5` | Figma chip fill |
 | `--window` | `#0c0c0e` | `#ffffff` | brief, file explorer and command palette |
-| `--fg` | `#f4f4f5` | `#18181b` | brief, softer than the reference |
-| `--fg-secondary` | `#d4d4d8` | `#3f3f46` | brief (chips) |
+| `--fg` | `#fafafa` | `#09090b` | chanhdai.com |
+| `--fg-secondary` | `#e4e4e7` | `#27272a` | summaries, details, chips |
 | `--fg-muted` | `#a1a1aa` | `#52525b` | brief, next to Figma `#9f9fa9` |
-| `--fg-subtle` | `#82828c` | `#6a6a73` | adjusted, see below |
+| `--fg-subtle` | `#9f9fa9` | `#6a6a73` | chanhdai.com, metadata and the frames of icon boxes |
 | `--edge` | `#1c1c1f` | `#ebebeb` | Figma, equal to 8% white or black |
-| `--edge-strong` | `#3f3f46` | `#d4d4d8` | zinc-700 / zinc-300, hover and button borders |
+| `--edge-strong` | `#3f3f46` | `#d4d4d8` | zinc-700 / zinc-300, every box: chips, tags, buttons, fields. Page rules stay on `--edge` |
 | `--pattern-fg` | `rgba(255, 255, 255, 0.045)` | `rgba(0, 0, 0, 0.045)` | brief |
 | `--status` | `#34d399` | `#047857` | existing token |
 | `--level-0` to `--level-4` | `#161618` `#2c2c31` `#4a4a52` `#73737d` `#a9a9b3` | `#f1f1f3` `#d9d9de` `#b0b0b9` `#7f7f89` `#4a4a52` | Figma ramp, steps evened out |
@@ -149,10 +149,11 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 | `.title-page` | 24 px, 30/36 px from `sm` | Funnel Display 400, 0 |
 | `.title-section` | 24/32 px, 30/36 px from `sm` | Funnel Display 400, 0 |
 | `.title-item` | 16 px | Funnel Display 500, 0 |
-| `.body` | 15 px, line height 1.625, max 68ch | Funnel Sans 400 |
-| `.meta` | 12 px, 13 px from `sm` | Funnel Sans 400 |
+| `.body` | 17 px, line height 28 px, max 68ch, `--fg`. Funnel Sans has a lower x-height (0.50) than Geist (0.53), so 17 px reads like the 16 px of chanhdai.com | Funnel Sans 400 |
+| `.body-sm` | 16 px, line height 24 px, max 68ch, `--fg-secondary` | Funnel Sans 400 |
+| `.meta` | 13 px, 14 px from `sm` | Funnel Sans 400 |
 | `.meta-mono` | 12 px | Geist Mono 400, -0.04em. Dates, counts, and codes |
-| overview facts, periods | 13 px | Geist Mono 400, -0.05em and -0.04em |
+| overview facts, periods | 14 px | Geist Mono 400, -0.05em and -0.04em |
 
 ### Shape and space
 
@@ -189,7 +190,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 
 | Difference | Reason |
 |---|---|
-| Metadata is `#82828c`, not zinc-500 `#71717a` | zinc-500 is 4.12:1 on `--bg`, below WCAG AA |
+| Metadata is `#9f9fa9`, not zinc-500 `#71717a` | zinc-500 is 4.12:1 on `--bg`, below WCAG AA. `#9f9fa9` is the muted text of chanhdai.com |
 | `--edge` is solid, not `rgba()` | translucent lines add up to brighter dots where they cross |
 | No numbers in the stack, stack chips in the text font | mono stays with the clock, key caps, dates, coursework chips, and small metadata |
 | The hero tagline is in the text font | same rule. Both references set it in mono |

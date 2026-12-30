@@ -1,8 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
-import { FolderLink } from "@/components/explorer/folder-link";
 import { Entry } from "@/components/shell/entry";
 import { Section } from "@/components/shell/section";
-import { certifications, experience } from "@/data/projects";
+import { experience } from "@/data/projects";
 
 export function ExperienceSection() {
   return (
@@ -21,13 +19,6 @@ export function ExperienceSection() {
           />
         ))}
       </ul>
-      {/* The id keeps old links to the former certifications list working. */}
-      <p id="certifications" className="screen-line-before px-4 py-3 text-sm">
-        <FolderLink folder="certificates" className="text-link inline-flex items-center gap-1.5">
-          View {certifications.length} verified credentials in Certificates folder
-          <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.75} />
-        </FolderLink>
-      </p>
     </Section>
   );
 }

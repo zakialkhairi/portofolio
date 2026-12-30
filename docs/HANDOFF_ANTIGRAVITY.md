@@ -125,7 +125,7 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 - Konfirmasi email publik; `GITHUB_TOKEN` di Vercel (opsional).
 - Lintara: jadikan repo publik, lalu isi `repoUrl`.
 - Repo atau demo untuk ESP32 Solar Tracker, NTD, dan LAB-01.
-- Avatar, gambar preview proyek, dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar, dan masih memuat Applytics).
+- Gambar preview proyek dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar, dan masih memuat Applytics).
 - Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
 - Tahun masuk UI, periode TA.
 - Metrik nyata: first paint Lintara di jaringan lambat, angka dari `main.cpp` ESP32.

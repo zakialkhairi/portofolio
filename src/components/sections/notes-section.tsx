@@ -22,7 +22,7 @@ export function NotesSection() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs leading-5 text-fg-subtle">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-sm leading-5 text-fg-subtle">
                     <span className="meta-mono">NOTE-{pad(index + 1)}</span>
                     <span>{topic}</span>
                     <span className="font-mono tabular-nums">{publishedAt}</span>
@@ -37,7 +37,7 @@ export function NotesSection() {
                   strokeWidth={1.75}
                 />
               </div>
-              <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-pretty text-fg-muted">
+              <p className="body-sm mt-1.5">
                 {summary}
               </p>
             </Link>

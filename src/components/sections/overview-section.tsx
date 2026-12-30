@@ -16,11 +16,11 @@ const links = [
 function Fact({ term, Icon, children }: { term: string; Icon: LucideIcon; children: ReactNode }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <dt className="flex size-7 shrink-0 items-center justify-center rounded-md border border-edge bg-surface text-fg-muted">
+      <dt className="flex size-7 shrink-0 items-center justify-center rounded-md border border-fg-subtle bg-surface text-fg">
         <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
         <span className="sr-only">{term}</span>
       </dt>
-      <dd className="min-w-0 font-mono text-[0.8125rem] leading-5 tracking-[-0.05em] text-fg-secondary">{children}</dd>
+      <dd className="min-w-0 font-mono text-sm leading-5 tracking-[-0.05em] text-fg">{children}</dd>
     </div>
   );
 }
@@ -31,7 +31,7 @@ export function OverviewSection() {
       <PanelSeparator />
       <div className="bg-bg">
         <SectionReveal>
-          <dl className="grid grid-cols-1 gap-x-4 gap-y-2.5 px-4 py-4 sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-x-4 gap-y-2.5 px-4 py-4 sm:grid-cols-[3fr_2fr]">
             <Fact term="Studies" Icon={GraduationCap}>
               {siteConfig.studies}
             </Fact>
@@ -51,7 +51,7 @@ export function OverviewSection() {
                 <a
                   href={href}
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2.5 px-4 py-3 text-sm text-fg-secondary -outline-offset-2 transition-colors duration-150 hover:bg-surface hover:text-fg active:bg-surface-elevated"
+                  className="group flex items-center gap-2.5 px-4 py-3 text-[0.9375rem] text-fg-secondary -outline-offset-2 transition-colors duration-150 hover:bg-surface hover:text-fg active:bg-surface-elevated"
                 >
                   <Icon className="size-4 text-fg" />
                   {label}

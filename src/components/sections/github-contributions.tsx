@@ -37,7 +37,7 @@ export async function GithubContributions() {
             {weeks.map((week, index) => (
               <WaveColumn key={week[0].date} index={index}>
                 {/* A month label sits over the first full week of that month. */}
-                <span className="h-4 w-0 text-[10px] leading-3 whitespace-nowrap text-fg-subtle">
+                <span className="h-4 w-0 text-xs leading-3 whitespace-nowrap text-fg-subtle">
                   {Number(week[0].date.slice(8)) <= 7 && index < WEEKS - 1 && monthOf(week[0].date)}
                 </span>
                 {week.map((day) => (

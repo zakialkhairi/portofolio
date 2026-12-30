@@ -83,9 +83,9 @@ export function ExplorerPreview({ item, onClose }: { item: ExplorerItem; onClose
           )}
         </div>
         {item.summary && (
-          <p className="mt-3 text-sm leading-relaxed text-pretty text-fg-muted">{item.summary}</p>
+          <p className="body-sm mt-3">{item.summary}</p>
         )}
-        <p className="mt-3 text-[0.8125rem] leading-5 text-fg-subtle">
+        <p className="mt-3 text-sm leading-5 text-fg-subtle">
           {isCertificate ? "Issued by " : ""}
           {item.detail}
         </p>

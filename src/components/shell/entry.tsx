@@ -55,9 +55,9 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
       <div className="relative pl-10">
         <span
           aria-hidden="true"
-          className="absolute top-1 left-0 flex size-7 items-center justify-center rounded-md border border-edge bg-surface"
+          className="absolute top-1 left-0 flex size-7 items-center justify-center rounded-md border border-fg-subtle bg-surface"
         >
-          <Icon className="size-4 text-fg-muted" strokeWidth={1.5} />
+          <Icon className="size-4 text-fg" strokeWidth={1.5} />
         </span>
         {chips.length > 0 && (
           <motion.span
@@ -65,7 +65,7 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
             aria-hidden="true"
             variants={LINE}
             style={{ originY: 0 }}
-            className="absolute top-8 bottom-0 left-3.5 w-px bg-edge"
+            className="absolute top-8 bottom-0 left-3.5 w-px bg-edge-strong"
           />
         )}
 
@@ -97,8 +97,8 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
           </h3>
           {/* Each fact has a rule on its left. The clip hides it for the first one of every line. */}
           <div className="overflow-hidden">
-            <ul className="-ml-2 flex flex-wrap items-baseline text-sm leading-5 text-fg-muted *:relative *:px-2 *:before:absolute *:before:inset-y-[3px] *:before:left-0 *:before:w-px *:before:bg-edge-strong">
-              {period && <li className="font-mono text-[0.8125rem] tracking-[-0.04em]">{period}</li>}
+            <ul className="-ml-2 flex flex-wrap items-baseline text-[0.9375rem] leading-5 text-fg-muted *:relative *:px-2 *:before:absolute *:before:inset-y-[3px] *:before:left-0 *:before:w-px *:before:bg-edge-strong">
+              {period && <li className="font-mono text-sm tracking-[-0.04em]">{period}</li>}
               {facts.map((fact) => (
                 <li key={fact}>{fact}</li>
               ))}
@@ -108,7 +108,7 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
 
         {details.length > 0 && (
           <div id={panelId} data-open={open} className="entry-panel">
-            <ul className="max-w-[68ch] list-disc space-y-1 pl-4 text-sm leading-relaxed text-fg-muted marker:text-edge-strong">
+            <ul className="body-sm list-disc space-y-1 pl-4 marker:text-fg-subtle">
               {details.map((detail) => (
                 <li key={detail} className="first:mt-1.5">
                   {detail}
@@ -126,7 +126,7 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
             data-reveal
             aria-hidden="true"
             variants={ELBOW}
-            className="absolute top-0 left-3.5 h-[1.1875rem] w-4.5 rounded-bl-[6px] border-b border-l border-edge"
+            className="absolute top-0 left-3.5 h-[1.1875rem] w-4.5 rounded-bl-[6px] border-b border-l border-edge-strong"
           />
           <ul className="flex flex-wrap gap-1.5">
             {chips.map((chip, index) => (
@@ -135,7 +135,7 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
                 data-reveal
                 custom={index}
                 variants={CHIP}
-                className="rounded-[5px] border border-edge bg-surface px-2 py-0.5 font-mono text-[11px] leading-4 text-fg-muted sm:text-xs sm:leading-4"
+                className="rounded-[5px] border border-edge-strong bg-surface px-2 py-0.5 font-mono text-xs leading-4 text-fg-secondary"
               >
                 {chip}
               </motion.li>
