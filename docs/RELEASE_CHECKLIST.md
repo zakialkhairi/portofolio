@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST.md
 
-> **Target Release:** `v2.2.0` (usulan nama untuk fase P3; tag `v2.0.0` dan `v2.1.0` sudah dipublikasikan di `origin`, jangan ditimpa)
+> **Target Release:** `v2.2.0` (tag `v2.0.0` dan `v2.1.0` sudah dipublikasikan di `origin` untuk rilis lama, jangan ditimpa)
 > **Owner:** Muhammad Zaki Al Khairi (`zakialkhairi`)
 > **Production URL:** `https://zakialkhairi.vercel.app`
 
@@ -14,7 +14,7 @@ Saat ini 3 preview proyek di `src/images/projects/` masih berupa gambar skematis
 - **Proyek (`src/images/projects/`):**
   - `finpro-kemjar.svg` -> tampilan portal atau perbandingan handler vulnerable vs patched
   - `esp32-solar-bms.svg` -> foto rakitan hardware ESP32 + servo/LCD atau diagram blok sistem
-  - `multimodal-route.svg` -> screenshot alur rute aksesibilitas atau hasil Playwright test
+  - `multimodal-route.svg` -> screenshot hasil pencarian rute dengan skor aksesibilitas
 
 ### Langkah penggantian (lihat juga [`src/images/README.md`](../src/images/README.md))
 1. Siapkan gambar asli berformat `.webp` (disarankan, ukuran `< 200 KB`) atau `.png`, rasio **16:10**, resolusi minimal **1280 x 800**.
@@ -69,34 +69,31 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 ---
 
-## 4. Smoke Test Pasca-Deploy (`https://zakialkhairi.vercel.app`)
+## 4. Smoke Test 10 Poin (`https://zakialkhairi.vercel.app`)
 
-Lakukan pengecekan berikut segera setelah deployment aktif di Vercel:
+Jalankan setelah status deployment di Vercel menjadi `Ready`.
 
-### A. HTTP Status, Header & Endpoint Agen AI
-- [ ] `GET https://zakialkhairi.vercel.app/` -> HTTP `200`, side diagonal gutters, tipografi `Funnel Display` / `Funnel Sans`, Interactive Folders (`Projects` & `Certificates`), akordeon `Experience` & `Education` (UI + SMA Negeri 8 Jakarta), dan seluruh seksi tampil bersih di mode gelap dan terang.
-- [ ] `GET https://zakialkhairi.vercel.app/projects` -> HTTP `200`, filter kategori (`All`, `Full-Stack`, `Systems & IoT`, `Security & AI`) bekerja.
-- [ ] Seluruh 4 case study (`/projects/lintara`, `/projects/finpro-kemjar`, `/projects/esp32-smart-solar-tracker`, `/projects/ntd`) -> HTTP `200`, menampilkan cover image 16:10 dalam bingkai hairline, Metadata Bar, Context & Constraint, System Architecture, Key Decisions & Trade-offs, Current Status & Next Steps, serta navigasi Previous / Next Project.
-- [ ] Kedua technical notes (`/notes/pmtiles-maplibre-transit-maps` dan `/notes/esp32-dual-core-freertos-solar-bms`) -> HTTP `200`, terhubung dari seksi Notes homepage dan kembali ke proyek terkait.
-- [ ] `GET https://zakialkhairi.vercel.app/llms.txt` -> HTTP `200`, `Content-Type: text/plain; charset=utf-8`, memuat profil, fokus KP Juli 2027, 4 flagship projects + URL, 2 technical notes, labs, 3 sertifikasi (CCNA SRWE, CCNA ITN, Red Hat RH104), pendidikan (UI & SMA Negeri 8 Jakarta), stack, dan kontak publik tanpa nomor telepon atau NPM.
-- [ ] `GET https://zakialkhairi.vercel.app/index.md` -> HTTP `200`, `Content-Type: text/markdown; charset=utf-8`, sinkron dengan halaman utama tanpa nomor telepon atau NPM.
-- [ ] `GET https://zakialkhairi.vercel.app/sitemap.xml` -> HTTP `200`, XML valid memuat `/`, `/projects`, 4 `/projects/*`, dan 2 `/notes/*`.
-- [ ] `GET https://zakialkhairi.vercel.app/robots.txt` -> HTTP `200`, `Allow: /` dan `Sitemap: https://zakialkhairi.vercel.app/sitemap.xml`.
-- [ ] `GET https://zakialkhairi.vercel.app/opengraph-image` -> HTTP `200`, PNG `1200x630`, latar `#09090b`, garis diagonal halus di tepi kiri-kanan, bingkai hairline tengah, logo `ZK`, nama, dan tagline terbaca tajam tanpa terpotong.
-- [ ] Rute tidak valid (`/does-not-exist`) -> HTTP `404`.
+1. [ ] **Favicon di tab browser.** Tema browser gelap: logo putih. Tema terang: logo hitam. Bila yang lama masih muncul, buka jendela privat.
+2. [ ] **Hero magnetic.** Di desktop, teks status condong mengikuti mouse dan kembali ke tengah saat mouse keluar. Di HP teksnya diam.
+3. [ ] **Ikon stack.** Semua logo tampil dan terbaca di tema gelap dan terang.
+4. [ ] **Folder dan File Explorer.** Hover membuka kipas gambar. Klik membuka jendela. `Details` dan `Icons` sama-sama berisi 6 proyek dan 3 sertifikat. `Esc` dan tombol Back menutupnya tanpa keluar dari halaman utama.
+5. [ ] **`⌘K` / `Ctrl+K`.** Cari `ntd`, tekan `Enter`, halaman NTD terbuka. Saat explorer terbuka, `⌘K` menutup explorer lebih dulu.
+6. [ ] **Case study.** `/projects/ntd`, `/projects/lintara`, `/projects/finpro-kemjar`, dan `/projects/esp32-smart-solar-tracker` tampil lengkap dari cover sampai Prev / Next Project.
+7. [ ] **Mobile 390px.** Tidak ada scroll mendatar di `/`, `/projects`, dan `/projects/ntd`. `Home` dan `Projects` tetap di tengah.
+8. [ ] **Contact.** Email, GitHub, dan LinkedIn membuka tujuan yang benar. Tidak ada footer kredit maupun tautan di pojok kanan bawah.
+9. [ ] **Pratinjau tautan.** `/opengraph-image` menampilkan logo heksagon, nama, dan `Computer Engineering, Universitas Indonesia`. Uji `/` dan `/projects/ntd` di LinkedIn Post Inspector.
+10. [ ] **Keluaran mesin.** Perintah di bawah mencetak `200` untuk semua alamat, `308` untuk alamat lama NTD, dan `404` untuk `/nope`.
 
-### B. SEO, Schema & Social Preview
-- [ ] View source `/` -> `<script type="application/ld+json">` valid `Person` schema (tanpa `telephone` atau NPM), `<meta property="og:image">` dan `<meta name="twitter:card" content="summary_large_image">` terpasang.
-- [ ] View source `/projects/[slug]` & `/notes/[slug]` -> JSON-LD `CreativeWork` / `TechArticle` valid dan `<link rel="canonical">` mengarah ke `https://zakialkhairi.vercel.app/...`.
-- [ ] Uji URL `https://zakialkhairi.vercel.app` di OpenGraph debugger (LinkedIn Post Inspector / OpenGraph.xyz) untuk memverifikasi kartu pratinjau `1200x630`.
+```bash
+for p in / /projects /projects/lintara /projects/finpro-kemjar /projects/esp32-smart-solar-tracker /projects/ntd \
+  /notes/pmtiles-maplibre-transit-maps /notes/esp32-dual-core-freertos-solar-bms \
+  /llms.txt /index.md /sitemap.xml /robots.txt /opengraph-image \
+  /projects/multimodal-accessibility-route /nope; do
+  curl -s -o /dev/null -w "%{http_code} $p\n" "https://zakialkhairi.vercel.app$p"
+done
+```
 
-### C. Interaksi, Viewport & Performa Live
-- [ ] **Interactive Folders & File Explorer:** fan-out hover/focus bekerja, klik membuka modal `Details` / `Icons`, pencarian, sort, filter, preview, `Esc`, dan Back/Forward kembali ke `/` tanpa melempar keluar situs.
-- [ ] **Education & Experience Accordion:** klik atau `Enter`/`Space` membuka/menutup detail sambil menjaga garis pohon dan coursework chips tetap sejajar (termasuk saat ukuran font browser diperbesar).
-- [ ] **GitHub Heatmap Tooltip:** hover/tap menampilkan tooltip jumlah kontribusi harian; menekan `Esc`, scroll, atau tap di luar menutup tooltip.
-- [ ] **Mobile `360px`–`390px` & Desktop `1440px`:** nol horizontal overflow, cover image dan tabel arsitektur di case study responsif, grafik GitHub tampil penuh, target sentuh `>= 44px`.
-- [ ] **Command Palette (`⌘K` / `Ctrl+K`):** membuka Folders, Navigation (termasuk `Projects` & `Contact`), 4 Projects, 2 Notes, dan Actions; menutup explorer lebih dulu bila sedang terbuka.
-- [ ] **Lighthouse pada URL live Vercel (Mobile & Desktop):** verifikasi Performance, Accessibility, Best Practices, dan SEO (target >= 95 di semua kategori, CLS = 0).
+Bila salah satu poin gagal, buka **Vercel Dashboard -> Deployments**, pilih deployment sebelumnya, lalu **Instant Rollback**.
 
 ---
 

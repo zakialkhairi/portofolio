@@ -1,8 +1,8 @@
-# Handoff ke Antigravity CLI: release candidate v2.1-rc
+# Handoff ke Antigravity CLI: v2.2.0
 
-Diperbarui 2026-12-30 oleh Claude Code setelah fase P1 dan P2. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
+Diperbarui 2026-12-30 oleh Claude Code setelah fase P1, P2, dan P3. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
 
-Kandidat ini bertag `v2.1-rc`. Walau namanya mirip, ia lebih baru dari `v2.1.0` (`1107d36`), yang rilis sebelum P1. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2.0.0`, `v2.1.0-rc`, `v2.1.0`. Untuk rilis final pakai nama baru, misalnya `v2.2.0`.
+Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2.0.0`, `v2.1.0-rc`, `v2.1.0` (`1107d36`, rilis sebelum P1), dan `v2.1-rc` (`ada0bac`, lebih baru dari `v2.1.0` walau namanya mirip).
 
 **Terkunci sejak P1, jangan diubah tanpa permintaan Zaki:** daftar stack, daftar proyek, lokasi, jurusan, navbar (`Home` dan `Projects` saja), dan susunan Contact. Footer memang sudah dihapus.
 
@@ -66,7 +66,7 @@ Kandidat ini bertag `v2.1-rc`. Walau namanya mirip, ia lebih baru dari `v2.1.0` 
 | Lokasi | Berkas |
 |---|---|
 | Favicon, `public/` | `favicon-light.png` (tab terang), `favicon-dark.png` (tab gelap dan ikon Apple). Diatur di `metadata.icons`, jangan taruh `favicon.ico` atau `icon.png` di `src/app/` karena akan menang |
-| Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap dan OG image), `zk-light.png` (hitam, header terang). Keduanya transparan |
+| Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap), `zk-light.png` (hitam, header terang). Keduanya transparan |
 | Logo asli, `src/images/logo/` | `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
 | `src/images/certificates/` | `CCNASRWE.png`, `CCNAITN.png`, `RH-LINUX-FUNDAMENTAL.png` |
 | `src/images/projects/` | `lntara.png` (asli, ejaan nama berkas memang begitu). Placeholder: `finpro-kemjar.svg`, `esp32-solar-bms.svg`, `multimodal-route.svg` (NTD) |
@@ -99,35 +99,23 @@ Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Play
 - Cahaya banner sengaja diam di opacity 1%, bukan 0. Dari 0, hover pertama tersendat sekitar 170 ms saat gradien pertama kali digambar.
 - Offset scroll banner memakai `56px` (tinggi header). Dengan `start start`, browser menghitung opacity dan `transform` dari titik mulai yang berbeda.
 
-## 3. Fase P3: audit adversarial
+## 3. Hasil fase P3
 
-Anggap semua klaim di file ini belum terbukti. Fase P1 dan P2 diperiksa oleh agen yang juga menulisnya, jadi pemeriksaan pihak kedua tetap berguna. Temuan lama ada di `docs/AUDIT_REPORT_V2.md` dan nomornya dipakai di bawah.
+- Audit akhir: `docs/AUDIT_REPORT_FINAL.md`. Tidak ada CRITICAL atau HIGH yang terbuka di kode situs.
+- Case study Lintara, Finpro Kemjar, dan NTD ditulis ulang dari kode dan laporan proyek. Angkanya terukur, jangan diubah tanpa mengukur lagi. ESP32 tidak diubah karena kode sumbernya tidak ditemukan.
+- Logo di OG image adalah `path` SVG di `src/app/opengraph-image.tsx` (`LOGO_PATH`). Bila logo diganti, telusuri ulang bentuknya, karena PNG tidak lagi dibaca di sana.
+- `openGraph.url` di `layout.tsx` sengaja `"./"`, supaya tiap halaman memakai alamatnya sendiri.
+- Smoke test 10 poin dan perintah deploy: `docs/RELEASE_CHECKLIST.md`.
 
-- [ ] 1. `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`.
-- [ ] 2. Setiap rute di 390, 768, dan 1440 px, tema gelap dan terang: tanpa scroll mendatar, navbar tetap di tengah, Contact di tengah.
-- [ ] 3. HP asli dan Safari (iOS, macOS): folder, explorer layar penuh, target sentuh, tooltip heatmap, palette dengan keyboard layar. Belum pernah diuji.
-- [ ] 4. Screen reader: nama folder, `aria-expanded` akordeon, jumlah item, toast, label heatmap. Belum pernah diuji.
-- [ ] 5. Kelancaran di perangkat lambat (M-2). Dengan CPU 4x lebih lambat, scroll dan buka tutup explorer masih melewatkan frame. Pada CPU penuh semuanya di atas 60 fps.
-- [ ] 6. Butuh keputusan Zaki: M-1 (gangguan API GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa tautan bukti), L-4 (CSP).
-- [ ] 7. **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
+## 4. Pekerjaan berikutnya
 
-Sudah beres, jangan dikerjakan ulang: M-6, L-9, L-14, L-15.
-
-## 4. Fase P3: konten, SEO, dan rilis
-
-Urutannya penting: konten dulu, lalu SEO, lalu deploy.
-
-| Tugas | File | Yang perlu dikerjakan |
-|---|---|---|
-| Case study Lintara, Finpro Kemjar, ESP32 | `src/data/projects.ts` | cocokkan klaim dan trade-off dengan repo, isi angka hanya bila ada buktinya |
-| Case study NTD (`/projects/ntd`) | `src/data/projects.ts`, slug `ntd` | minta ke Zaki: framework backend, modul yang Zaki kerjakan sendiri, jumlah test Playwright. Jangan pasang tautan repo atau demo sebelum Zaki setuju. Alamat lama sudah dialihkan di `next.config.ts` |
-| Technical notes (2) | `src/data/notes.ts` | periksa akurasi teknis |
-| Kalimat Kerja Praktik | `src/data/site-config.ts` (`about`) | About hanya menyebut Kerja Praktik, banner menawarkan magang, freelance, dan full-time. Tanyakan mana yang benar |
-| Gambar proyek (3 placeholder) dan 6 logo stack | `src/images/`, `src/data/media.ts` | ikuti `src/images/README.md` |
-| OG image | `src/app/opengraph-image.tsx` | sudah memakai logo heksagon baru (`zk-dark.png`). Cek PNG 1200x630 dan pratinjau di LinkedIn |
-| SEO | `src/app/layout.tsx`, `sitemap.ts`, `robots.ts`, `llms.txt/`, `index.md/` | cek title, description, dan canonical tiap rute, JSON-LD tanpa `telephone`, dan keluaran mesin sinkron dengan konten akhir |
-| `AGENTS.md` | root | tulis ulang sesuai desain ini atau arsipkan (M-4) |
-| Deploy | Vercel, git | minta izin Zaki, push ke `main`, lalu smoke test URL live: 13 rute 200, `/projects/multimodal-accessibility-route` 308, `/nope` 404, Lighthouse minimal 95. Terakhir beri tag baru |
+- [ ] HP asli, Safari (iOS, macOS), dan screen reader. Belum pernah diuji.
+- [ ] Butuh keputusan Zaki: M-1 (gangguan API GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa tautan bukti), L-4 (CSP).
+- [ ] M-2: kelancaran scroll di perangkat lambat.
+- [ ] M-4: tulis ulang `AGENTS.md` sesuai desain ini, atau arsipkan.
+- [ ] **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
+- [ ] About hanya menyebut Kerja Praktik, sedangkan banner menawarkan magang, freelance, dan full-time. Tanyakan mana yang benar.
+- [ ] Tiga gambar proyek placeholder dan enam logo stack: ikuti `src/images/README.md`.
 
 ## 5. Menunggu input manual Zaki
 
@@ -138,9 +126,10 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 - Konfirmasi email publik; `GITHUB_TOKEN` di Vercel (opsional).
 - Lintara: jadikan repo publik, lalu isi `repoUrl`.
 - Repo atau demo untuk ESP32 Solar Tracker, NTD, dan LAB-01.
-- Avatar, gambar preview proyek, dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar).
+- Avatar, gambar preview proyek, dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar, dan masih memuat Applytics).
 - Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
 - Tahun masuk UI, periode TA.
-- Metrik nyata: ukuran PMTiles dan first paint Lintara, angka dari `main.cpp` ESP32, detail Group 11.
+- Metrik nyata: first paint Lintara di jaringan lambat, angka dari `main.cpp` ESP32.
+- Peran di NTD (`AI/Data Engineer & QA Lead`) diambil dari laporan proyek. Konfirmasi ke Zaki.
 - Simpan atau hapus: IME FTUI, SMA Negeri 8, CCNA ITN, Red Hat RH104.
 - Logo untuk SQL, Motion, Drizzle ORM, ESP32, Playwright, dan T3 Code. Sekarang memakai ikon garis pengganti.

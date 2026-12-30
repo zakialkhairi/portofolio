@@ -66,6 +66,7 @@ function buildLlmsTxt(): string {
 ## Profile
 ${list([
   `Role: ${siteConfig.role}`,
+  `Studies: ${siteConfig.studies}`,
   `Location: ${siteConfig.location} (WIB, UTC+7)`,
   "Institution: Universitas Indonesia, Department of Electrical Engineering, Faculty of Engineering (FTUI)",
   "Focus: Linux systems, computer networks, cybersecurity, embedded hardware, full-stack web development",

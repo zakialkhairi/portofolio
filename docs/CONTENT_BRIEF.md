@@ -187,7 +187,6 @@
 
 ### Experience
 - **Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*)** · Universitas Indonesia `[VERIFY_DATES: e.g., Semester / Year]`
-  - Coursework grade achieved: `A-`.
   - Graded assignments, quizzes, and exams, and assisted with evaluation problem variations `[VERIFY_EXACT_RESPONSIBILITIES]`.
   - *(Note: Do NOT list pending internship applications as completed experience.)*
 

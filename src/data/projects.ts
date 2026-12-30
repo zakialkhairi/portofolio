@@ -83,72 +83,75 @@ export const projects: Project[] = [
     summary:
       "Public-transit crowd-density heatmap and schedule web app for Greater Jakarta's rail lines.",
     problem: [
-      "Commuters across Greater Jakarta switch between separate apps and static tables to check KRL Commuter Line, MRT Jakarta, and LRT Jabodebek schedules, with no quick view of station crowding along a route.",
-      "Building an interactive regional transit map typically pulls in either metered commercial map APIs or a self-hosted PostGIS tile server. Both options add recurring cost or server maintenance that a solo commuter tool does not need when the underlying Jabodetabek rail geography changes slowly.",
+      "Commuters across Greater Jakarta switch between separate apps and static tables to check KRL Commuter Line, MRT Jakarta, and LRT Jabodebek schedules, with no quick view of how crowded a station is likely to be.",
+      "An interactive regional map usually means a metered commercial map API or a self-hosted PostGIS tile server. A solo, zero-budget commuter tool can carry neither, and the rail geography of Jabodetabek changes slowly. Crowd data has the opposite problem: it is only useful for minutes, and it must not reveal where one person is.",
     ],
     architecture: {
       overview:
-        "Lintara splits static map geometry from dynamic application data. The browser renders vector corridors and stations via MapLibre GL JS directly from a single Protomaps (PMTiles) static archive over HTTP Range requests. Next.js App Router (TypeScript) serves per-network rail views and API endpoints backed by Neon PostgreSQL with Drizzle ORM for structured line and station records, and Upstash Redis for short-lived crowd state.",
+        "Lintara keeps map geometry, timetables, and crowd signals in separate stores because each one changes at its own pace. MapLibre GL JS draws the basemap straight from a single Protomaps (PMTiles) archive over HTTP Range requests. The Next.js App Router serves a mode hub, one map route per rail network, and the API. Neon PostgreSQL with Drizzle ORM holds stations and schedules, and Upstash Redis holds crowd counts that expire on their own.",
       flow: [
-        "Browser: MapLibre GL JS requests vector byte ranges from one Protomaps (PMTiles) static archive",
-        "Next.js App Router (TypeScript): per-network rail views and API route handlers",
-        "Neon PostgreSQL + Drizzle ORM: 115 stations, five KRL routes, MRT Jakarta, LRT Jabodebek, and schedules",
-        "Upstash Redis: TTL-expiring crowd-density state merged onto station overlays",
+        "Browser: MapLibre GL JS draws the basemap from byte ranges of one PMTiles archive",
+        "Rider (optional): shares a location or taps a crowd report on the KRL map",
+        "Next.js API: matches the nearest station, discards the coordinates, and counts each device once",
+        "Upstash Redis: short-lived contributor counts per station",
+        "Score from 0 to 100: the schedule pattern, adjusted once a station has three contributors",
+        "Map and station panel: crowd level next to departures from Neon PostgreSQL",
       ],
       layers: [
         {
           layer: "Vector basemap",
           component: "MapLibre GL JS, Protomaps (PMTiles)",
           purpose:
-            "Streams Hilbert-ordered vector tiles via HTTP Range requests from one static archive with no live tile server.",
+            "Reads only the tiles in view from one 25 MB static file. There is no tile server and no map API key.",
         },
         {
           layer: "Application & API",
           component: "Next.js App Router, TypeScript",
           purpose:
-            "Serves mode-specific rail views, collapsible station sidebars, and endpoints for schedules and crowd reports.",
+            "Serves the mode hub, the KRL, MRT, and LRT maps, and the endpoints for schedules, crowd levels, and rider reports.",
         },
         {
           layer: "Relational store",
           component: "Neon PostgreSQL, Drizzle ORM",
           purpose:
-            "Stores typed schemas for five KRL Commuter Line routes (84 stations), MRT Jakarta (13), LRT Jabodebek (18), and timetables.",
+            "Holds stations, departure schedules, and baseline crowd patterns for KRL Commuter Line (84 stations), MRT Jakarta (13), and LRT Jabodebek (18).",
         },
         {
           layer: "Ephemeral state",
           component: "Upstash Redis",
           purpose:
-            "Stores short-lived crowd signals with automatic expiration so volatile rider reports stay off the relational database.",
+            "Holds contributor counts in five-minute windows with automatic expiry, which keeps volatile rider data out of the relational database in production.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Protomaps (PMTiles) + MapLibre GL JS over hosted map APIs or a live tile server",
+        choice: "One PMTiles archive over a hosted map API or a live tile server",
         tradeoff:
-          "Eliminates per-load API billing and avoids maintaining a PostGIS tile renderer for a fixed Greater Jakarta bounding box. In exchange, geometry updates require rebuilding and republishing the static archive rather than editing a live tile database.",
+          "Opening the KRL map reads about 390 KB of the 25 MB archive in five range requests on a desktop screen (measured on the live site in December 2026). Nothing has to render tiles, and no map vendor meters the views. In exchange, a change in geography means rebuilding and uploading the archive by hand.",
       },
       {
-        choice: "Separating static geometry, relational timetables, and TTL crowd cache",
+        choice: "Schedule pattern first, rider signals only from three contributors",
         tradeoff:
-          "Each layer matches its own update cadence: static files for roads and tracks, Neon PostgreSQL for structured station relations, and Upstash Redis for expiring crowd signals. The trade-off is coordinating three distinct storage layers across schema updates and deployments.",
+          "One or two riders never move a score, so the map is useful before anyone shares and a lone rider does not show up in it. The cost is that live adjustments stay rare while few people take part.",
       },
       {
-        choice: "Architecture Decision Records across v2.1 to v2.3 UI revisions",
+        choice: "No automatic failover for live crowd data",
         tradeoff:
-          "Documented mode hub routing, the collapsible map sidebar, and light/dark theme switching so layout choices stay traceable in a solo codebase. The cost is writing and maintaining short decision notes alongside code changes.",
+          "When the live store is down, the API refuses new reports with a 503 and the map falls back to schedule patterns. Switching to a second store mid-flight would split the counts and could count one rider twice. The price is a single point of failure for the live feature.",
       },
       {
-        choice: "Dark-first minimal basemap with an optional light theme (since v2.3)",
+        choice: "A static mode hub with one map route per network",
         tradeoff:
-          "Muted street layers keep colored rail corridors and station crowd indicators readable at a glance. Supporting both themes requires maintaining paired map styles and contrast checks.",
+          "Someone checking MRT Jakarta does not download the KRL map, its track geometry, or its live controls. It adds one tap before the first map, and shared behavior has to be checked on three routes.",
       },
     ],
     outcome:
-      "Live on Vercel and actively maintained as a solo project. Coverage currently spans 115 rail stations: 84 on KRL Commuter Line across five routes, 13 on MRT Jakarta, and 18 on LRT Jabodebek. TransJakarta BRT is listed as coming soon. Crowd levels are estimates derived from schedule patterns and voluntary rider reports rather than live turnstile counts.",
+      "Live on Vercel and actively maintained as a solo project, with the reasoning behind each larger choice kept in 15 architecture decision records. Coverage is 115 rail stations: 84 on KRL Commuter Line across five routes, 13 on MRT Jakarta, and 18 on LRT Jabodebek. Rider input works on KRL only, and TransJakarta is listed as coming soon. Crowd levels are estimates from schedule patterns and voluntary reports, not passenger counts.",
     nextSteps: [
+      "Compare the crowd estimates with counts taken at real stations.",
       "Add TransJakarta corridor and shelter data, currently marked as coming soon on the live site.",
-      "Measure production PMTiles transfer size and first-paint latency on throttled mobile networks.",
+      "Measure first-paint time on slow mobile networks.",
       "Open the GitHub repository once remaining cleanup is complete.",
     ],
     stack: [
@@ -175,41 +178,41 @@ export const projects: Project[] = [
       "Controlled academic portal seeded with 21 test accounts to demonstrate SQL injection and IDOR exploitation alongside patched fixes.",
     problem: [
       "Security lecture slides rarely show how string-concatenated SQL queries and missing ownership checks behave under real HTTP requests, cookies, and database drivers.",
-      "For our Network Security (Keamanan Jaringan) capstone, we needed a self-contained target portal that evaluators could exploit safely for SQL injection and IDOR, then compare directly against patched handlers without touching real student records or external databases.",
+      "For our Network Security (Keamanan Jaringan) capstone, we needed a self-contained target portal that evaluators could attack with SQL injection and IDOR payloads, then compare with patched handlers. It had to reset by itself and run without an external database.",
     ],
     architecture: {
       overview:
-        "A Next.js 16 and TypeScript portal backed by an embedded SQLite database through better-sqlite3, seeded on first access with 21 synthetic test accounts (1 admin and 20 students). Separate Git branches isolate intentionally vulnerable route handlers from their remediated counterparts, while /api/register stays parameterized in the vulnerable branch as an inline reference.",
+        "A Next.js 16 and TypeScript portal backed by an embedded SQLite database through better-sqlite3, seeded on first access with 21 test accounts (1 admin and 20 students). Separate Git branches hold the intentionally vulnerable route handlers and their patched counterparts, while /api/register stays parameterized in the vulnerable branch as an inline reference.",
       flow: [
-        "Browser client: login, registration, student search, and profile lookup flows",
-        "Next.js 16 route handlers (/api/login, /api/search, /api/profile, /api/register)",
-        "better-sqlite3 driver executing raw interpolated SQL (vulnerable branch) or bound prepared statements (patched branch)",
-        "Embedded SQLite file auto-seeded with 21 synthetic accounts (1 admin, 20 students)",
+        "Browser client: login, registration, student search, and profile lookup",
+        "Next.js 16 route handlers: /api/login, /api/search, /api/profile, /api/register",
+        "better-sqlite3 driver: interpolated SQL (vulnerable branch) or bound prepared statements (patched branch)",
+        "Embedded SQLite file, seeded with the same 21 accounts",
       ],
       layers: [
         {
           layer: "Vulnerable handlers",
           component: "POST /api/login, GET /api/search, GET /api/profile",
           purpose:
-            "Interpolates raw user input into SQL on login (auth bypass, error leaks) and search (UNION extraction), and returns profiles by client-supplied ID without ownership checks (horizontal and vertical IDOR).",
+            "Build SQL from raw input on login (authentication bypass, error leaks) and search (UNION extraction), and return any profile by client-supplied ID without an ownership check (horizontal and vertical IDOR).",
         },
         {
           layer: "Reference handler",
           component: "POST /api/register",
           purpose:
-            "Remains parameterized inside the vulnerable codebase so reviewers can compare prepared statements directly beside string-interpolated queries.",
+            "Stays parameterized inside the vulnerable branch so reviewers can read a prepared statement beside the interpolated queries.",
         },
         {
-          layer: "Patched branch",
-          component: "Prepared statements, HMAC session cookies, 403 ownership guard",
+          layer: "Patched handlers",
+          component: "Prepared statements, scrypt, HMAC-SHA256 session, ownership check",
           purpose:
-            "Binds all SQL parameters strictly as values, signs session cookies with HMAC, and returns HTTP 403 on /api/profile when the requested record belongs to another account.",
+            "Bind every SQL parameter, store salted password hashes, sign an httpOnly session cookie, limit directory search to the admin role, and return 403 when a profile belongs to another account.",
         },
         {
-          layer: "Deterministic lab store",
+          layer: "Lab database",
           component: "SQLite, better-sqlite3",
           purpose:
-            "Seeds the exact same 21 synthetic accounts on first boot so demonstrations never drift or expose real credentials.",
+            "Restores the 21 seed accounts whenever the file is missing or incomplete, so each demonstration starts from a known state.",
         },
       ],
     },
@@ -217,24 +220,29 @@ export const projects: Project[] = [
       {
         choice: "Embedded SQLite (better-sqlite3) over a managed remote SQL database",
         tradeoff:
-          "Keeps the lab self-contained and deterministic; serverless cold starts reset the file cleanly between demonstrations without manual teardown. The trade-off is that newly registered test accounts do not persist across instance restarts.",
+          "The lab ships as one app, and a serverless cold start returns it to the seed data without manual teardown. The trade-off is that newly registered accounts disappear when the instance restarts.",
       },
       {
         choice: "Separate vulnerable and patched Git branches instead of a runtime toggle",
         tradeoff:
-          "Eliminates the risk of a broken feature flag masking a vulnerability and lets reviewers inspect clean diffs per handler. The cost is porting shared UI or layout fixes across both branches manually.",
+          "No feature flag can hide a vulnerability by accident, and reviewers can read a clean diff per handler. The cost is porting shared UI and layout fixes to both branches by hand.",
       },
       {
-        choice: "Synthetic 21-account seed with diagnostic query output confined to the lab",
+        choice: "Return the executed query and the raw SQLite error on login",
         tradeoff:
-          "Printing executed queries and raw SQLite errors makes SQL injection payloads observable during grading while zero real user data is at risk. Those diagnostic outputs must never be copied into a production app.",
+          "Evaluators see at once how a payload changed the statement. That output is an information leak in its own right, so the patched branch replaces it with one generic message.",
+      },
+      {
+        choice: "Patch sessions and password storage together with the SQL",
+        tradeoff:
+          "Prepared statements alone would have left script-readable role cookies and plain-text passwords in place. The patched login also checks a dummy hash when a username does not exist, so response time reveals less. The diff is longer as a result, and harder to read as a pure SQL injection lesson.",
       },
     ],
     outcome:
       "Deployed on Vercel for academic demonstration with documented vulnerable and patched code paths covering SQL injection on POST /api/login and GET /api/search, plus horizontal and vertical IDOR on GET /api/profile.",
     nextSteps: [
-      "Publish a side-by-side code diff comparing each vulnerable route handler against its patched branch counterpart.",
-      "Add an automated verification script that replays every SQLi and IDOR test payload against both branches.",
+      "Publish a side-by-side write-up of each vulnerable handler and its patched version.",
+      "Add a script that replays every SQL injection and IDOR payload against both branches.",
     ],
     stack: ["Next.js 16", "TypeScript", "SQLite", "Vercel"],
     liveUrl: "https://finpro-kemjar.vercel.app/",
@@ -321,77 +329,95 @@ export const projects: Project[] = [
   {
     slug: "ntd",
     title: "NTD (Navigation of Transportation for Disabled)",
-    role: "Software & QA Engineer (Group 11)",
+    role: "AI/Data Engineer & QA Lead (Group 11)",
     year: 2026,
-    type: "Group 11 Capstone · AI Engineering & QA",
+    type: "Software Engineering Project · Team of Three",
     status: "COMPLETED",
     category: "Security & AI",
     summary:
-      "Multimodal route-processing system using grounded tool-calling agents and end-to-end Playwright testing.",
+      "Accessible route planner for Greater Jakarta transit that scores station facilities and rejects generated text its data cannot support.",
     problem: [
-      "Unconstrained LLM prompts frequently invent station names, transfer paths, or step-free access details when answering multimodal transit queries. For travelers relying on accessibility constraints, a plausible-sounding hallucination breaks the entire trip.",
-      "The Group 11 capstone required a route-processing architecture where every stop, transfer, and accessibility claim comes from verifiable tool outputs, backed by automated browser verification across iterative Scrum sprints.",
+      "Travelers who use a wheelchair, push a stroller, or cannot manage stairs often learn only on arrival that a transfer station lacks the lift or ramp they need. The information is spread across separate operator apps, and none of the apps we compared weighed facilities when suggesting a route.",
+      "The data has gaps of its own. The transit API behind the project has no record type for ramps, for example. A language model tends to fill such gaps with confident guesses, and a wrong claim about step-free access can end a trip halfway. Every station, number, and facility claim therefore had to trace back to stored data.",
     ],
     architecture: {
       overview:
-        "Built in TypeScript as a collaborative Group 11 software engineering capstone. The system pairs an agentic AI tool-calling layer with explicit grounding rules that constrain generated route recommendations strictly to tool outputs. Delivery followed Scrum sprints with automated Playwright end-to-end browser suites validating UI and routing flows before sprint sign-off.",
+        "An Express.js and TypeScript API plans the route, scores each station, and writes the trip summary, and a Next.js frontend shows the result. The default pipeline is rule-based and runs without a language model. An optional LLM mode lets an agent choose among routes the planner has already computed, through tool calls, and then write the summary. If the model fails or its text does not pass validation, the default result is used.",
       flow: [
-        "User trip query specifying origin, destination, and accessibility requirements",
-        "TypeScript agentic layer invokes structured route, station, and accessibility tools",
-        "Grounding validation layer checks every stop and transfer against returned tool data",
-        "Verified multimodal route recommendation rendered in the UI and tested via Playwright E2E",
+        "Trip request: origin, destination, departure time, modes to avoid, and required facilities",
+        "Route planner: builds candidates across KRL, MRT, LRT, and TransJakarta from cached transit data",
+        "Facility scoring: rates each station and looks for up to three alternatives in the same hub when a transfer falls short",
+        "Grounding guard: checks the summary against the tool results, or replaces it with a fixed template",
+        "Next.js frontend: routes, facility status, and a data-source disclaimer",
       ],
       layers: [
         {
-          layer: "Agentic tool layer",
-          component: "TypeScript, structured tool-calling",
+          layer: "Route planner",
+          component: "Express.js, TypeScript, zod",
           purpose:
-            "Translates natural-language trip requests into deterministic calls for stops, transfers, and accessibility metadata.",
+            "Validates the request, builds route candidates, and exposes stations, routes, facilities, and alternatives as tools with fixed input schemas.",
         },
         {
-          layer: "Grounding rules",
-          component: "Output verification constraints",
+          layer: "Facility scoring",
+          component: "Weighted rules, 0 to 100",
           purpose:
-            "Restricts route responses to entities returned by tools so fabricated stops or unsupported accessibility claims are rejected.",
+            "Weighs lifts (40), accessible toilets (25), escalators (20), and ramps (15), and treats 70 as adequate. A lift can stand in for an escalator, but not the other way around.",
         },
         {
-          layer: "Automated QA",
-          component: "Playwright E2E, Scrum sprint reviews",
+          layer: "Grounding guard",
+          component: "Output validation",
           purpose:
-            "Exercises real browser routing and UI flows automatically to catch regressions before each sprint delivery.",
+            "Rejects text that names a station outside the result, cites a number missing from the tool data, contradicts a facility status, or contains a link.",
+        },
+        {
+          layer: "Data access",
+          component: "PostgreSQL cache, Commute Data API",
+          purpose:
+            "Answers from the cache first, merges duplicate requests, and serves a stale copy for up to seven days while it refreshes.",
+        },
+        {
+          layer: "Automated tests",
+          component: "Jest, Supertest",
+          purpose:
+            "Cover the API, domain rules, stores, and adapters against fixture data, so the suite runs offline.",
         },
       ],
     },
     decisions: [
       {
-        choice: "Structured tool-calling and explicit grounding rules over prompt-only instructions",
+        choice: "Rules plan the route, and the language model is optional",
         tradeoff:
-          "Forces stops, transfers, and accessibility attributes to come from structured tool responses rather than model memory. The trade-off is upfront tool schema maintenance: every new query type needs a corresponding tool contract before the agent can answer it.",
+          "The same request gives the same answer, which makes results testable and removes a model bill per search. The price is that each new travel preference needs its own rule, and the default summaries all follow one template.",
       },
       {
-        choice: "Playwright browser E2E suites inside Scrum reviews over manual QA scripts",
+        choice: "Validate the generated text as well as the prompt",
         tradeoff:
-          "Catches broken UI controls, form validation issues, and routing regressions in a real browser environment before merging. Browser tests run slower than unit tests and require updating selectors when interface markup changes.",
+          "Prompt instructions alone cannot stop a model from inventing a platform or a travel time, so the guard compares each claim with the tool data. Strict matching also rejects some harmless sentences, and those trips show the template instead.",
       },
       {
-        choice: "Iterative Scrum sprints with clear module boundaries across Group 11",
+        choice: "Label missing facility data as unknown",
         tradeoff:
-          "Allowed tool integration, grounding checks, and Playwright test coverage to advance in parallel. The cost was tighter coordination around API payloads whenever sprint requirements shifted.",
+          "Unknown and unavailable are different answers for someone planning a step-free trip, so the planner reports them separately. Some routes end without a clear yes, and closing those gaps takes manual entry in the admin panel.",
+      },
+      {
+        choice: "Cached transit data over live calls on every search",
+        tradeoff:
+          "Searches keep working when the source API is slow or rate-limited. Facility data can lag behind reality, so every answer says that it is not real time.",
+      },
+      {
+        choice: "Human approval for service advisories",
+        tradeoff:
+          "A second agent drafts advisories from operator posts, and none of them affects routing until an admin approves it. A misread post cannot close a station, but a real disruption reaches travelers later.",
       },
     ],
     outcome:
-      "Delivered on schedule as the Group 11 software engineering capstone in late 2026 with grounded multimodal routing flows and automated Playwright E2E verification.",
+      "Working prototype completed in November 2026 by a team of three. My part was the agent design, tool calling, grounding rules, and test strategy. The backend suite passes with 322 Jest tests in 27 files and 92.5% line coverage. The source data has no live lift status, so the planner cannot know about a lift that failed this morning unless an admin records it.",
     nextSteps: [
-      "Confirm public repository and live deployment visibility with Group 11 before publishing external links.",
-      "Expand Playwright coverage to fallback routing flows when an accessible station segment is temporarily unavailable.",
+      "Run usability tests with wheelchair users, older travelers, and parents with strollers.",
+      "Fill in missing ramp and entrance data through the admin panel, starting with the main interchange stations.",
+      "Add browser end-to-end tests for route search and the admin publishing flow.",
     ],
-    stack: [
-      "TypeScript",
-      "Agentic AI Tool-Calling",
-      "Grounding Rules",
-      "Playwright",
-      "Scrum",
-    ],
+    stack: ["TypeScript", "Node.js", "Express.js", "Next.js", "PostgreSQL", "Agentic Tool Calling", "Jest"],
     liveUrl: null,
     repoUrl: null,
   },

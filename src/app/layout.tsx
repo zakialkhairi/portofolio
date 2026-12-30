@@ -30,7 +30,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    url: siteUrl,
+    // "./" resolves to the path of each page. A fixed URL makes every shared link count as the home page.
+    url: "./",
   },
   twitter: {
     card: "summary_large_image",

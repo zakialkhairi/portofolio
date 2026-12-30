@@ -39,7 +39,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
   - [ ] Finpro Kemjar (portal UI / patched diff snippet)
   - [ ] ESP32 Smart Solar Tracker (hardware wiring photo or CAD block diagram)
   - [ ] NTD (architecture flow / test report)
-- [ ] **Resume PDF (`public/resume-zaki.pdf`):** Upload current ATS-friendly CV (strip personal phone number if undesired on a public site, or link to LinkedIn/email request). `TODO-13` **Checked:** the site links to `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf`. That file does not mention the TA role, Lintara, or Finpro Kemjar yet.
+- [ ] **Resume PDF (`public/resume-zaki.pdf`):** Upload current ATS-friendly CV (strip personal phone number if undesired on a public site, or link to LinkedIn/email request). `TODO-13` **Checked:** the site links to `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf`. That file does not mention the TA role, Lintara, or Finpro Kemjar yet, and it still lists Applytics, which is no longer on the site.
 
 ---
 
@@ -50,10 +50,10 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [x] **Bitonic Sorting Network year:** Confirm semester/year completed. **Checked:** December 2025, from the commit dates.
 - [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public. Set `credentialUrl` in `src/data/projects.ts`. The explorer already labels all three certificates `Verified`, so each one should get a link.
 - [ ] **`[TODO_METRIC]` values (only add real, verifiable figures):**
-  - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). Bundle size and first paint are still open. `TODO_METRIC-01`
+  - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). The map archive is 25 MB, and opening the KRL map on a desktop screen reads about 390 KB in five requests. First paint on slow networks is still open. `TODO_METRIC-01`
   - [x] Finpro Kemjar: exact number/list of SQLi & IDOR endpoints demonstrated and patched. **Checked:** SQL injection on `POST /api/login` and `GET /api/search`, IDOR on `GET /api/profile`. All three are fixed on the patched branch.
   - [ ] ESP32 Solar Tracker: sensor sampling rate, queue sizes, or alert thresholds from `main.cpp`. `TODO_METRIC-02`
-  - [ ] NTD (Group 11): backend framework name, Zaki's owned module(s), and Playwright test count. `TODO_METRIC-03`
+  - [x] NTD (Group 11): backend framework, Zaki's part, and test count. **Checked:** Express.js with TypeScript. The project report lists Zaki as AI/Data Engineer & QA Lead. The backend has 322 Jest tests in 27 files, and there are no Playwright tests, so the site no longer mentions them. `TODO_METRIC-03`
 - [ ] **Optional extra projects to decide on:** Keep out of the 4-item Labs strip, or swap in *Is There Anyone?* (2D Java indie horror game) / *SusunJadwal* only if repos are public and polished.
 
 ---
@@ -76,7 +76,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
 
 ## 7. Carried Over From the Previous List
 
-- [ ] **Trade-off wording:** Read the decisions on the five project pages and both notes. Parts of the reasoning were derived from the code and this brief, so confirm that they match what you decided at the time.
+- [ ] **Trade-off wording:** Read the decisions on the four project pages and both notes. Parts of the reasoning were derived from the code and this brief, so confirm that they match what you decided at the time.
 - [ ] **Entries the brief leaves out:** IME FTUI, SMA Negeri 8 Jakarta, CCNA: Introduction to Networks, and Red Hat RH104 are still on the site. Keep or remove?
 - [ ] **`AGENTS.md`:** It still describes the old light design and contradicts `docs/DESIGN_SPEC.md`. Rewrite or archive? `TODO-04`
 - [ ] **Stack logos:** SQL, Motion, Drizzle ORM, ESP32, Playwright, and T3 Code have no file in `src/images/stacks/` yet and show a plain line icon.

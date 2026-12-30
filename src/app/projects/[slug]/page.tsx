@@ -209,7 +209,7 @@ export default async function ProjectPage({ params }: Props) {
         </ul>
       </Block>
 
-      <Block title="Current Status & Next Steps">
+      <Block title="Status & Next Steps">
         <p className="body">{project.outcome}</p>
         <ul className="body mt-4 list-disc space-y-2 pl-4 marker:text-edge-strong">
           {project.nextSteps.map((step) => (

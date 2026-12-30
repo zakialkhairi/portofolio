@@ -52,6 +52,10 @@ export const notes: EngineeringNote[] = [
             detail: "MapLibre GL JS + PMTiles protocol handler issuing HTTP Range requests per viewport tile.",
           },
           {
+            label: "Transfer",
+            detail: "Opening the KRL map on a desktop screen reads about 390 KB of the 25 MB archive in five requests (live site, December 2026).",
+          },
+          {
             label: "Rail coverage",
             detail: "115 stations across five KRL Commuter Line routes (84), MRT Jakarta (13), and LRT Jabodebek (18).",
           },

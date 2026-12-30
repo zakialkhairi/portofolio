@@ -1,15 +1,16 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
 
-export const alt = `${siteConfig.name} · Computer Engineering · Systems, Networking & Web`;
+export const alt = `${siteConfig.name} · ${siteConfig.studies}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const logoFile = await readFile(join(process.cwd(), "src/images/logo/zk-dark.png"), "base64");
-const logo = `data:image/png;base64,${logoFile}`;
+// The ZK hexagon, traced from src/images/logo/personal-logo-lightMode.png at its original 1024px scale.
+const LOGO_WIDTH = 537;
+const LOGO_HEIGHT = 606;
+const LOGO_PATH =
+  "M0 149L260 0V155L90.5 418.5L260 516V606L0 457V415L178 138L0 239ZM278 0L356.5 45V297.5L469.5 110L537 148.5L436.5 303L537 457.5L469.5 496.5L356.5 324V561L278 606Z";
 
 const EDGE = "1px solid rgba(255, 255, 255, 0.10)";
 const GUTTER = 112;
@@ -106,13 +107,16 @@ export default function OpenGraphImage() {
               padding: "0 48px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
               borderBottom: EDGE,
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} alt="" width={60} height={60} />
-            <span style={{ fontSize: 22, color: "#82828c" }}>Universitas Indonesia</span>
+            <svg
+              width={(64 * LOGO_WIDTH) / LOGO_HEIGHT}
+              height={64}
+              viewBox={`0 0 ${LOGO_WIDTH} ${LOGO_HEIGHT}`}
+            >
+              <path d={LOGO_PATH} fill="#ffffff" />
+            </svg>
           </div>
 
           <div
@@ -128,7 +132,7 @@ export default function OpenGraphImage() {
               {siteConfig.name}
             </div>
             <div style={{ marginTop: 22, fontSize: 28, lineHeight: 1.35, color: "#a1a1aa" }}>
-              Computer Engineering · Systems, Networking &amp; Web
+              {siteConfig.studies}
             </div>
           </div>
 
