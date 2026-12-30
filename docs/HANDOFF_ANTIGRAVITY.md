@@ -1,8 +1,8 @@
-# Handoff ke Antigravity CLI: release candidate v2.0 (desain folder explorer)
+# Handoff ke Antigravity CLI: release candidate v2.1.0-rc
 
-Ditulis 2026-12-31 oleh Claude Code setelah fase R1 sampai R3 putaran kedua. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
+Ditulis ulang 2026-12-30 oleh Claude Code setelah fase R1 sampai R3 putaran ketiga. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
 
-Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan sesudahnya ada di `main`.
+Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0` (`4929c1a`). Keduanya lebih lama dari Education akordeon dan motion baru. Karena nama `v2.0-rc` sudah terpakai, kandidat ini diberi tag `v2.1.0-rc`.
 
 ## 0. Sebelum menulis kode
 
@@ -79,18 +79,21 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 
 ## 3. Fase R4A: audit adversarial ulang
 
-Sudah diulang untuk tampilan ini: `docs/AUDIT_REPORT_V2.md`, putaran 2. Empat temuan HIGH sudah diperbaiki. Daftar di bawah berisi yang masih terbuka.
+Laporan terakhir: `docs/AUDIT_REPORT_V2.md`, putaran 2 (dibuat sebelum Education akordeon dan motion baru).
 
-Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang. Halaman utama, `/projects`, `/projects/lintara`, satu note, 404, serta explorer (Details, Icons, preview). Tidak ada overflow horizontal, tabrakan header, atau teks di bawah 4.5:1.
+Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang. `Esc` dan `⌘K` terhadap explorer, palette dan toast, tidak ada overflow horizontal, tidak ada garis dobel, explorer di HP menyembunyikan `Type` dan `Stack` lalu menampilkannya sebagai subline.
 
-- [ ] **C-1 di `AUDIT_REPORT_V2.md` (privasi, di luar kode) tercatat terbuka.** Tanyakan statusnya ke Zaki.
-- [ ] CLS dan 60fps di perangkat asli. M-2 mencatat frame lambat pada CPU 4x lebih lambat; ukur ulang dengan fan-out dan explorer.
-- [ ] Safari (iOS dan macOS) dan Firefox: `<dialog>`, `::backdrop`, `popover`, flap 3D folder, `dir="rtl"` heatmap, `@media (scripting: none)`.
-- [ ] HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, palette dengan keyboard layar.
-- [ ] Screen reader: nama folder, pengumuman jumlah item dan toast, label heatmap.
-- [ ] Keamanan: header di `next.config.ts` belum punya CSP; `GITHUB_TOKEN` tidak boleh sampai ke client.
-- [ ] M-5 (label `Verified` tanpa bukti) dan L-9 (palette tanpa Contact) dari putaran 2.
-- [ ] M-1 (fallback GitHub menimpa grafik bagus) dan M-3 (isi lambat di 3G) masih terbuka.
+Kerjakan berurutan, catat hasil di `docs/AUDIT_REPORT_V3.md`:
+
+- [ ] 1. Jalankan `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`. Semua harus hijau.
+- [ ] 2. Lighthouse mobile dan desktop di URL live. Belum diukur sejak akordeon dan motion baru.
+- [ ] 3. Safari (iOS dan macOS) dan Firefox: `<dialog>`, `::backdrop`, `popover` tooltip heatmap, akordeon `grid-template-rows`, garis pohon Education, flap 3D folder, `dir="rtl"` heatmap.
+- [ ] 4. HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, tooltip heatmap saat di-tap, palette dengan keyboard layar.
+- [ ] 5. Screen reader: nama folder, `aria-expanded` akordeon, pengumuman jumlah item dan toast, label heatmap.
+- [ ] 6. 60fps di perangkat asli. Di CPU 4x lebih lambat (headless) frame scroll sudah berat (M-2), dan motion R2 menambah sekitar 1 sampai 2 ms per frame. Di kecepatan penuh tidak berubah.
+- [ ] 7. Keamanan: `next.config.ts` belum punya CSP; `GITHUB_TOKEN` tidak boleh sampai ke client.
+- [ ] 8. Temuan lama yang masih terbuka: M-1 (fallback GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa bukti), L-9 (palette tanpa Contact).
+- [ ] 9. **C-1 di `AUDIT_REPORT_V2.md` (privasi, di luar kode) tercatat terbuka.** Tanyakan statusnya ke Zaki.
 
 ## 4. Fase R4B: konten dan rilis
 
@@ -105,9 +108,11 @@ Semua sudah ada. Tugasnya memeriksa dan memperbaiki.
 | OG image | `src/app/opengraph-image.tsx` | samakan dengan font dan warna desain ini, cek PNG 1200x630 |
 | JSON-LD | `src/app/layout.tsx` | `Person` sudah ada; tanpa `telephone` |
 | `AGENTS.md` | root | tulis ulang sesuai desain ini atau arsipkan (M-4) |
-| Deploy dan tag rilis | Vercel, git | ikuti `docs/RELEASE_CHECKLIST.md`, smoke test semua rute di URL live, lalu beri tag versi baru |
+| Deploy dan tag rilis | Vercel, git | ikuti `docs/RELEASE_CHECKLIST.md`, smoke test semua rute di URL live (13 rute 200, `/nope` 404), lalu beri tag `v2.1.0`; jangan pindahkan tag lama |
 
 ## 5. Menunggu input manual Zaki
+
+- **Sudah tampil publik, belum dikonfirmasi:** chip SMA `Mathematics & Natural Sciences` (`src/data/projects.ts`, `education`). Berasal dari contoh di brief, bukan data lama.
 
 Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 
