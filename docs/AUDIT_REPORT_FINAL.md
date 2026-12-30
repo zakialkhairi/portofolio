@@ -9,7 +9,7 @@ Fase P3, 30 Desember 2026. Yang diuji: `v2.1-rc` (`ada0bac`), lalu build produks
 | CRITICAL | 0 | |
 | HIGH | 1 | diperbaiki |
 | MEDIUM | 2 | 1 diperbaiki, 1 menunggu pemilik |
-| LOW | 4 | 3 diperbaiki, 1 dicatat |
+| LOW | 5 | 3 diperbaiki, 2 dicatat |
 
 Temuan lama yang masih terbuka ada di bagian akhir.
 
@@ -46,6 +46,10 @@ Satu baris nilai mata kuliah dihapus. Baris itu tidak pernah tampil di situs.
 ### FL-4 (LOW, diperbaiki). `/favicon.ico` menjawab 404
 
 Chrome kadang meminta `/favicon.ico` saat berpindah halaman, walau ikon lain sudah diatur: 13 dari 36 percobaan. Berkas itu tidak ada sejak favicon gelap dan terang dipasang, sehingga konsol mencatat 404. Sekarang ada `public/favicon.ico` dari ikon gelap, yang terbaca di tab terang maupun gelap.
+
+### FL-5 (LOW, dicatat). Halaman bergeser 16px di belakang File Explorer pada WebKit
+
+Bila folder diklik dalam setengah detik setelah scroll, saat animasi masuknya belum selesai, fokus otomatis ke jendela explorer menggeser halaman di belakangnya 16px. Setelah jendela ditutup, halaman kembali ke posisi semula: 18 dari 18 percobaan. Chrome tidak terpengaruh.
 
 ## Hasil pemeriksaan
 

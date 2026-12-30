@@ -53,7 +53,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
   - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). The map archive is 25 MB, and opening the KRL map on a desktop screen reads about 390 KB in five requests. First paint on slow networks is still open. `TODO_METRIC-01`
   - [x] Finpro Kemjar: exact number/list of SQLi & IDOR endpoints demonstrated and patched. **Checked:** SQL injection on `POST /api/login` and `GET /api/search`, IDOR on `GET /api/profile`. All three are fixed on the patched branch.
   - [ ] ESP32 Solar Tracker: sensor sampling rate, queue sizes, or alert thresholds from `main.cpp`. `TODO_METRIC-02`
-  - [x] NTD (Group 11): backend framework, Zaki's part, and test count. **Checked:** Express.js with TypeScript. The project report lists Zaki as AI/Data Engineer & QA Lead. The backend has 322 Jest tests in 27 files, and there are no Playwright tests, so the site no longer mentions them. `TODO_METRIC-03`
+  - [x] NTD (Group 11): backend framework, Zaki's part, and test count. **Checked:** Express.js with TypeScript. Zaki was AI/Data Engineer & QA Lead (confirmed by Zaki). The backend has 322 Jest tests in 27 files, and there are no Playwright tests, so the site no longer mentions them. `TODO_METRIC-03`
 - [ ] **Optional extra projects to decide on:** Keep out of the 4-item Labs strip, or swap in *Is There Anyone?* (2D Java indie horror game) / *SusunJadwal* only if repos are public and polished.
 
 ---

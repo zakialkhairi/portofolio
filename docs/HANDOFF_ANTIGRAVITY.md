@@ -130,6 +130,5 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 - Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
 - Tahun masuk UI, periode TA.
 - Metrik nyata: first paint Lintara di jaringan lambat, angka dari `main.cpp` ESP32.
-- Peran di NTD (`AI/Data Engineer & QA Lead`) diambil dari laporan proyek. Konfirmasi ke Zaki.
 - Simpan atau hapus: IME FTUI, SMA Negeri 8, CCNA ITN, Red Hat RH104.
 - Logo untuk SQL, Motion, Drizzle ORM, ESP32, Playwright, dan T3 Code. Sekarang memakai ikon garis pengganti.

@@ -146,7 +146,7 @@ ${notesSection}
 
 ## Contact
 
-${contact.headline} ${contact.detail} [${siteConfig.email}](mailto:${siteConfig.email})
+${contact.headline}. ${contact.detail} [${siteConfig.email}](mailto:${siteConfig.email})
 `;
 }
 

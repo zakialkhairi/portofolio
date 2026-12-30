@@ -45,7 +45,7 @@ export const about = {
 
 /** Closing section, also at the end of /index.md. */
 export const contact = {
-  headline: "Open to internships, freelance, and full-time roles.",
+  headline: siteConfig.availability,
   detail: "From July 2027, remote or in Jakarta. Email is the best way to reach me.",
 };
 
