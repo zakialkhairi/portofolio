@@ -67,7 +67,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 |---|---|
 | Favicon, `public/` | `favicon-light.png` (tab terang), `favicon-dark.png` (tab gelap dan ikon Apple). Diatur di `metadata.icons`, jangan taruh `favicon.ico` atau `icon.png` di `src/app/` karena akan menang |
 | Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap), `zk-light.png` (hitam, header terang). Keduanya transparan |
-| Logo asli, `src/images/logo/` | `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
+| Logo asli, `src/images/logo/` | `zk-dark-new.png`, `zk-light-new.png`. Versi sebelumnya, tidak dipakai: `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
 | `src/images/certificates/` | `CCNASRWE.png`, `CCNAITN.png`, `RH-LINUX-FUNDAMENTAL.png` |
 | `src/images/projects/` | `lntara.png` (asli, ejaan nama berkas memang begitu). Placeholder: `finpro-kemjar.svg`, `esp32-solar-bms.svg`, `multimodal-route.svg` (NTD) |
 | `src/images/stacks/languages/` | `typescript.png`, `javascript.png`, `python.png`, `c.png`, `cpp.png`, `java.png` |
@@ -103,7 +103,7 @@ Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Play
 
 - Audit akhir: `docs/AUDIT_REPORT_FINAL.md`. Tidak ada CRITICAL atau HIGH yang terbuka di kode situs.
 - Case study Lintara, Finpro Kemjar, dan NTD ditulis ulang dari kode dan laporan proyek. Angkanya terukur, jangan diubah tanpa mengukur lagi. ESP32 tidak diubah karena kode sumbernya tidak ditemukan.
-- Logo di OG image adalah `path` SVG di `src/app/opengraph-image.tsx` (`LOGO_PATH`). Bila logo diganti, telusuri ulang bentuknya, karena PNG tidak lagi dibaca di sana.
+- Logo di OG image adalah `path` SVG di `src/app/opengraph-image.tsx` (`LOGO_PATH`). Logo header dan favicon digambar dari `path` yang sama. Bila logo diganti, telusuri ulang bentuknya, lalu buat ulang keempat PNG itu.
 - `openGraph.url` di `layout.tsx` sengaja `"./"`, supaya tiap halaman memakai alamatnya sendiri.
 - Smoke test 10 poin dan perintah deploy: `docs/RELEASE_CHECKLIST.md`.
 

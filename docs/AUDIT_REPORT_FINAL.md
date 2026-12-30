@@ -72,9 +72,9 @@ Sebutan lama masih ada di berkas yang tidak ikut situs: `AGENTS.md`, `components
 | `/` desktop | 100 | 100 | 100 | 100 | 0 |
 | `/projects/ntd` desktop | 100 | 100 | 100 | 100 | 0 |
 
-### Logo di OG image
+### Logo di OG image, header, dan favicon
 
-Logo digambar sebagai satu `path` SVG, bukan PNG. Bentuknya ditelusuri dari `personal-logo-lightMode.png`. Tumpang tindih dengan PNG asli 99,7% pada 1024px, dan 99,0% dengan `zk-dark.png` pada 128px. Sisanya adalah piksel tepi yang dihaluskan.
+Logo digambar sebagai satu `path` SVG, bukan PNG. Bentuknya ditelusuri dari `zk-light-new.png`, versi heksagon terisi yang dipilih pemilik. Tumpang tindih dengan PNG asli 99,1% pada 1024px. Sisanya adalah piksel tepi yang dihaluskan. Logo header dan kedua favicon digambar dari `path` yang sama.
 
 ## Temuan lama yang masih terbuka
 

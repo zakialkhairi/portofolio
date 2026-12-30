@@ -20,4 +20,4 @@ Item tanpa logo memakai ikon garis. Yang belum ada: SQL, Motion, Drizzle ORM, ES
 
 ## Logo
 
-`logo/personal-logo-*.png` adalah berkas asli. `logo/zk-*.png` dan `public/favicon-*.png` dipotong dari sana tanpa ruang kosong.
+`logo/zk-dark-new.png` dan `logo/zk-light-new.png` adalah berkas asli logo sekarang. `logo/zk-dark.png`, `logo/zk-light.png`, dan `public/favicon-*.png` digambar dari `LOGO_PATH` di `src/app/opengraph-image.tsx`, hasil penelusuran berkas asli itu. `logo/personal-logo-*.png` adalah logo versi sebelumnya dan tidak dipakai.
