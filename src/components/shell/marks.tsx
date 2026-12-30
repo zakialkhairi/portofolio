@@ -1,24 +1,5 @@
 type MarkProps = { className?: string };
 
-const ZK_STROKES = ["M4 6.5H40L8 41.5H44", "M59 4V44", "M98 5L62 27", "M74 20L98 43"];
-
-/** ZK monogram: single strokes on an 8-unit grid. draw traces them on load, in CSS only. */
-export function ZkMark({ className, draw }: MarkProps & { draw?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 104 48"
-      aria-hidden="true"
-      strokeWidth="5"
-      strokeMiterlimit="10"
-      className={`fill-none stroke-current ${className ?? ""}`}
-    >
-      {ZK_STROKES.map((d) => (
-        <path key={d} d={d} pathLength={draw ? 1 : undefined} className={draw ? "stroke-draw" : undefined} />
-      ))}
-    </svg>
-  );
-}
-
 // Lucide ships no brand icons. Both paths come from Simple Icons (CC0).
 export function GitHubMark({ className }: MarkProps) {
   return (

@@ -319,8 +319,8 @@ export const projects: Project[] = [
     repoUrl: null,
   },
   {
-    slug: "multimodal-accessibility-route",
-    title: "Accessibility-Based Multimodal Route Processing",
+    slug: "ntd",
+    title: "NTD (Navigation of Transportation for Disabled)",
     role: "Software & QA Engineer (Group 11)",
     year: 2026,
     type: "Group 11 Capstone · AI Engineering & QA",
@@ -395,96 +395,9 @@ export const projects: Project[] = [
     liveUrl: null,
     repoUrl: null,
   },
-  {
-    slug: "applytics",
-    title: "Applytics",
-    role: "Frontend Engineer (Team of 4)",
-    year: 2026,
-    type: "Team Project · Full-Stack Web",
-    status: null,
-    category: "Full-Stack",
-    summary:
-      "Full-stack job application tracker separating a Next.js client from an Express.js API backed by PostgreSQL and Redis.",
-    problem: [
-      "Managing job and internship applications across spreadsheets breaks down as listings multiply: stage changes overwrite earlier dates, interview reminders get buried, and building conversion summaries requires brittle manual formulas.",
-      "For our database systems course project, a four-person team built a structured tracker that records full status history and reminders while keeping the frontend cleanly separated from the relational backend.",
-    ],
-    architecture: {
-      overview:
-        "A decoupled web application pairing a Next.js and TypeScript frontend (my area of ownership) with an Express.js REST API, PostgreSQL for normalized relational storage, and Redis caching dashboard analytics aggregations.",
-      flow: [
-        "Browser UI: application table, stage filters, reminders, notes, and analytics view",
-        "Next.js + TypeScript frontend client communicating over REST",
-        "Express.js REST API handling accounts, companies, applications, status history, reminders, and notes",
-        "PostgreSQL relational store + Redis analytics cache (5-minute TTL, cleared on write)",
-      ],
-      layers: [
-        {
-          layer: "Frontend client",
-          component: "Next.js, TypeScript",
-          purpose:
-            "Renders filterable application lists, stage transition forms, follow-up reminders, notes, and the analytics dashboard.",
-        },
-        {
-          layer: "REST API service",
-          component: "Express.js",
-          purpose:
-            "Exposes endpoints for user accounts, companies, applications, chronological status history, reminders, and notes.",
-        },
-        {
-          layer: "Primary persistence",
-          component: "PostgreSQL",
-          purpose:
-            "Enforces relational integrity across accounts, companies, applications, and multi-stage status logs.",
-        },
-        {
-          layer: "Analytics cache",
-          component: "Redis",
-          purpose:
-            "Caches aggregated dashboard metrics for five minutes and invalidates entries on application mutations.",
-        },
-      ],
-    },
-    decisions: [
-      {
-        choice: "Standalone Express.js REST API over Next.js Route Handlers",
-        tradeoff:
-          "Kept frontend and database/API work cleanly decoupled across a four-person team with explicit HTTP boundaries. The trade-off is maintaining two runtime processes and agreeing on request/response contracts across repositories or folders.",
-      },
-      {
-        choice: "Normalized PostgreSQL tables for status history instead of a single mutable status column",
-        tradeoff:
-          "Preserves an audit trail of every stage transition and timestamp for funnel analytics. The cost is extra join queries and schema migrations compared with a flat document model.",
-      },
-      {
-        choice: "Redis cache with 5-minute TTL and write invalidation in front of dashboard statistics",
-        tradeoff:
-          "Avoids recalculating aggregate stage counts in PostgreSQL on repeated dashboard loads. In exchange, every mutation endpoint that changes an application's state must invalidate the cached keys to prevent stale numbers.",
-      },
-    ],
-    outcome:
-      "Built by a team of four for a database systems course (May 2026), with my work focused on the Next.js TypeScript frontend. Shipped application tracking, chronological status history, reminders, notes, multi-criteria filtering, and an analytics dashboard.",
-    nextSteps: [
-      "Confirm public repository link and deployment status before attaching external URLs.",
-      "Add CSV export for application records and calendar (.ics) export for interview reminders.",
-    ],
-    stack: ["TypeScript", "Next.js", "Express.js", "PostgreSQL", "Redis"],
-    liveUrl: null,
-    repoUrl: null,
-  },
 ];
 
 export const labs: LabItem[] = [
-  {
-    title: "Linux Systems C Suite",
-    period: "Feb to Mar 2026",
-    focus: "Operating Systems",
-    category: "Systems & IoT",
-    summary:
-      "Custom Linux shell, named-pipe IPC client-server, CLI text editor with auto-save and signal handling, and fork()/exec() multi-process orchestrators.",
-    stack: ["C", "POSIX", "Linux"],
-    repoUrl: null,
-  },
   {
     title: "AVR Assembly Hardware Modules",
     period: "Apr to May 2026",
@@ -505,64 +418,38 @@ export const labs: LabItem[] = [
     stack: ["VHDL", "Intel FPGA", "ModelSim / Quartus"],
     repoUrl: "https://github.com/Hadar15/Kelompok10_FINPRO_PSD",
   },
-  {
-    title: "Jetpack Joyride REST Backend",
-    period: "Oct 2025",
-    focus: "Backend / OOP",
-    category: "Full-Stack",
-    summary:
-      "Spring Boot REST API with controller, service, and repository layers for player and score management (Maven, Tomcat).",
-    stack: ["Java", "Spring Boot", "REST API", "Maven"],
-    repoUrl: null,
-  },
 ];
 
+/** The icon of each item is in media.ts, under the same name. */
 export const stack: StackCategory[] = [
   {
     name: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "C", "C++", "Java", "SQL", "AVR Assembly", "VHDL"],
+    items: ["TypeScript", "JavaScript", "Python", "C", "C++", "Java", "SQL"],
   },
   {
     name: "Frontend & UI",
-    items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "MapLibre GL JS", "Motion", "Figma"],
+    items: ["Next.js", "React", "Tailwind CSS", "MapLibre GL JS", "Motion", "Figma"],
   },
   {
     name: "Backend & Data",
     items: [
       "Node.js",
       "Express.js",
-      "Spring Boot",
-      "PostgreSQL (Neon)",
+      "PostgreSQL",
       "MySQL",
       "SQLite",
       "Redis (Upstash)",
       "Drizzle ORM",
+      "Postman",
     ],
   },
   {
-    name: "Systems, Network & IoT",
-    items: [
-      "Linux (Ubuntu, Kali, Arch)",
-      "Docker",
-      "ESP32",
-      "FreeRTOS",
-      "MQTT",
-      "Arduino (ATmega328P)",
-      "Cisco Packet Tracer",
-      "Vercel",
-    ],
+    name: "Systems, Network, & IoT",
+    items: ["Ubuntu", "Kali Linux", "Docker", "ESP32", "Arduino", "Vercel", "Netlify"],
   },
   {
-    name: "Tooling & Security",
-    items: [
-      "Git",
-      "GitHub",
-      "Nmap",
-      "Wireshark",
-      "Playwright",
-      "Protomaps (PMTiles)",
-      "Cloudinary",
-    ],
+    name: "Worktools",
+    items: ["Git", "GitHub", "Playwright", "ChatGPT", "Claude", "Gemini", "T3 Code"],
   },
 ];
 
@@ -571,7 +458,7 @@ export const experience: ExperienceItem[] = [
     role: "Teaching Assistant, Advanced Mathematics (Matematika Lanjut)",
     organization: "Universitas Indonesia",
     period: null,
-    highlights: ["Completed the course with an A- grade."],
+    highlights: [],
   },
   {
     role: "Staff of Strategy Research and Action",

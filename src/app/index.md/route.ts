@@ -7,7 +7,7 @@ import {
   projects,
   stack,
 } from "@/data/projects";
-import { about, siteConfig } from "@/data/site-config";
+import { about, contact, siteConfig } from "@/data/site-config";
 import { pad } from "@/lib/pad";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -63,9 +63,9 @@ ${project.summary}
 
   const experienceSection = experience
     .map((item) => {
-      const bullets = item.highlights.map((line) => `  - ${line}`).join("\n");
+      const bullets = item.highlights.map((line) => `\n  - ${line}`).join("");
       const place = [item.organization, item.period].filter(Boolean).join(", ");
-      return `- **${item.role}** (${place})\n${bullets}`;
+      return `- **${item.role}** (${place})${bullets}`;
     })
     .join("\n");
 
@@ -100,7 +100,8 @@ ${project.summary}
 > ${siteConfig.description}
 
 - **Role:** ${siteConfig.role}
-- **Status:** ${siteConfig.availability}
+- **Studies:** ${siteConfig.studies}
+- **Status:** ${siteConfig.availability} (${siteConfig.availabilityNote})
 - **Location:** ${siteConfig.location} (WIB, UTC+7)
 - **Graduation:** ${siteConfig.graduation}
 - **Email:** [${siteConfig.email}](mailto:${siteConfig.email})
@@ -145,7 +146,7 @@ ${notesSection}
 
 ## Contact
 
-I am looking for an internship (Kerja Praktik) from July 2027. Email is the best way to reach me: [${siteConfig.email}](mailto:${siteConfig.email}).
+${contact.headline} ${contact.detail} [${siteConfig.email}](mailto:${siteConfig.email})
 `;
 }
 

@@ -158,7 +158,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 
 - Radius: 2 px graph cell, 4 px key cap, 6 px chip, tag, and button, 8 px dialog, full for the avatar.
 - Column: `max-w-3xl` (768 px) with `border-x border-edge`. Side padding is 16 px everywhere, so all text shares one left edge.
-- Header 56 px. Separator 32 px. Cover 144 px, 176 px from `sm`.
+- Header 56 px. Separator 32 px. Cover 160 px, 192 px from `sm`.
 
 ---
 
@@ -167,7 +167,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 1. `src/app/layout.tsx` wraps the page in `hatch overflow-x-clip`. This is the only hatch on the site. `100vw` includes the scrollbar, so without the clip Windows would scroll sideways.
 2. Header, content, and footer sit in the 768 px column with `border-x border-edge`. The column has no background of its own: every panel in it sets `bg-bg`. A new panel without `bg-bg` would put its text on the hatch.
 3. `screen-line-before` and `screen-line-after` draw a solid 1 px rule across the viewport from inside the column.
-4. `<PanelSeparator />` is a 32 px gap with both rules and no background, so the page hatch shows through. One layer means the strokes always line up between the side rails, the separators, and the cover.
+4. `<PanelSeparator />` is a 32 px gap with both rules and no background, so the page hatch shows through. One layer means the strokes always line up between the side rails and the separators.
 5. The tile is 14 x 14 px at 315 degrees with a 1 px stroke. That puts the strokes 9.9 px apart, as in `15:1030`. The 10 px tile of the brief would give 7.1 px. Under 768 px there are no side rails, as in the reference.
 6. Full-width rules mark panels. Rules inside the column (`divide-edge`, `SubSection`) mark parts of one panel. Entries of Experience and Education are the exception: their rules cross the viewport, as in `1:5030`.
 
@@ -197,7 +197,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 | Education chips have a 5 px radius and 8 px side padding | brief. The reference has square chips with 6 px |
 | The hatch also fills the full height of both side rails | brief. The reference only has it in the separator bands |
 | Strokes run at 315 degrees, 1 px | brief. The reference uses 45 degrees, 2 px, at 30% opacity |
-| The cover is a hatch with the ZK mark | the isometric drawing in `1:1258` is that owner's identity |
+| The cover is a solid panel with the availability line | the isometric drawing in `1:1258` is that owner's identity |
 | Project rows use `px-4 py-4 sm:py-5`, not `sm:p-5` | 20 px would break the shared left edge at 16 px |
 
 ---
@@ -225,7 +225,7 @@ Dial: **MOTION 3**. Only `motion/react` and CSS. Components are in `src/componen
 | Motion | Purpose |
 |---|---|
 | Header progress line, `Section · %` pill, sliding underline | where the reader is. From 1100px the pill hangs in the left rail, because the column has no room for it. Below that it shows the percent only |
-| Cover mark draw, parallax, mouse crosshair | the one authored moment, on the cover |
+| Cover text leans toward the mouse (16 px, 10 px), parallax, crosshair | the one authored moment, on the cover |
 | Section rise, rule draw-in, separator crosshairs | marks the start of a panel |
 | Row and chip stagger, hover nudges | a list reads as a list, a row reads as clickable |
 | Entry details fold open, 240 ms, the fold icon swaps | the connector grows with them, so the chips keep their place in the tree |

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HeroCover } from "@/components/motion/hero-motion";
+import { MagneticHeroStatus } from "@/components/motion/magnetic-hero-status";
 import { siteConfig } from "@/data/site-config";
 
 function Avatar() {
@@ -30,7 +30,7 @@ function Avatar() {
 export function HeroSection() {
   return (
     <section id="hero" aria-labelledby="hero-title">
-      <HeroCover />
+      <MagneticHeroStatus />
 
       <div className="grid grid-cols-[auto_1fr] bg-bg">
         <div className="flex items-center border-r border-edge p-1.5 sm:row-span-2">
@@ -41,15 +41,9 @@ export function HeroSection() {
             {siteConfig.name}
           </h1>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-edge px-4 py-3 max-sm:col-span-2">
-          <p className="text-sm text-pretty text-fg-muted">
-            {siteConfig.role}
-          </p>
-          <p className="tag inline-flex items-center gap-2 py-1">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-status" />
-            {siteConfig.availability}
-          </p>
-        </div>
+        <p className="border-t border-edge px-4 py-3 text-sm text-pretty text-fg-muted max-sm:col-span-2">
+          {siteConfig.role}
+        </p>
       </div>
     </section>
   );

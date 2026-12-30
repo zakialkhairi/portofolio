@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
@@ -5,6 +7,9 @@ import { getSiteUrl } from "@/lib/site-url";
 export const alt = `${siteConfig.name} · Computer Engineering · Systems, Networking & Web`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const logoFile = await readFile(join(process.cwd(), "src/images/logo/zk-dark.png"), "base64");
+const logo = `data:image/png;base64,${logoFile}`;
 
 const EDGE = "1px solid rgba(255, 255, 255, 0.10)";
 const GUTTER = 112;
@@ -105,20 +110,8 @@ export default function OpenGraphImage() {
               borderBottom: EDGE,
             }}
           >
-            <svg
-              width="87"
-              height="40"
-              viewBox="0 0 104 48"
-              fill="none"
-              stroke="#d4d4d8"
-              strokeWidth="5"
-              strokeMiterlimit="10"
-            >
-              <path d="M4 6.5H40L8 41.5H44" />
-              <path d="M59 4V44" />
-              <path d="M98 5L62 27" />
-              <path d="M74 20L98 43" />
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} alt="" width={60} height={60} />
             <span style={{ fontSize: 22, color: "#82828c" }}>Universitas Indonesia</span>
           </div>
 

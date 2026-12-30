@@ -37,11 +37,11 @@ test("sortItems sorts both ways and never changes its input", () => {
 test("filterItems matches every word, in any field, within one kind", () => {
   const items = [
     item("Lintara", "2026", { detail: "Next.js, Redis" }),
-    item("Applytics", "2026", { detail: "Express.js, Redis" }),
+    item("Atlas", "2026", { detail: "Express.js, Redis" }),
     item("Linux Suite", "2026", { kind: "lab" }),
   ];
-  assert.equal(names(filterItems(items, null, "redis EXPRESS")), "Applytics");
-  assert.equal(names(filterItems(items, null, "  ")), "Lintara Applytics Linux Suite");
+  assert.equal(names(filterItems(items, null, "redis EXPRESS")), "Atlas");
+  assert.equal(names(filterItems(items, null, "  ")), "Lintara Atlas Linux Suite");
   assert.equal(names(filterItems(items, "lab", "lin")), "Linux Suite");
   assert.equal(names(filterItems(items, "lab", "redis")), "");
 });
@@ -61,7 +61,7 @@ test("every flagship project and certificate has a picture in media.ts", () => {
 });
 
 test("placeholder drawings stay 16:10 and under 5 KB", () => {
-  for (const file of globSync("src/images/**/*.svg")) {
+  for (const file of globSync("src/images/projects/*.svg")) {
     assert.ok(statSync(file).size < 5120, file);
     assert.match(readFileSync(file, "utf8"), /viewBox="0 0 640 400"/, file);
   }

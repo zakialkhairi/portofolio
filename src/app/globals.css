@@ -203,18 +203,6 @@
   transform: scaleX(0);
 }
 
-/* Cover monogram. Needs pathLength="1" on the path. */
-.stroke-draw {
-  stroke-dasharray: 1;
-  animation: stroke-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes stroke-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
 /* Details of an Experience or Education entry. visibility takes the closed ones out of the tab order. */
 .entry-panel {
   display: grid;

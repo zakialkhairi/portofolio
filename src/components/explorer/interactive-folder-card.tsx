@@ -78,7 +78,7 @@ export function InteractiveFolderCard({ folder, name, hint, items }: FolderCardP
           transition={SPRING}
           className={`absolute top-[22%] w-[46%] overflow-hidden rounded-md border border-edge-strong bg-surface ${CARDS[index].className}`}
         >
-          <Image src={image} alt="" sizes="170px" className="aspect-[16/10] w-full object-cover" />
+          <Image src={image} alt="" sizes="170px" className={`aspect-[16/10] w-full ${folder === "certificates" ? "object-contain p-1.5" : "object-cover"}`} />
         </motion.span>
       ))}
 

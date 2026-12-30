@@ -61,7 +61,7 @@ function buildLlmsTxt(): string {
 
   return `# ${siteConfig.name} (${siteConfig.shortName})
 
-> ${siteConfig.description} ${siteConfig.availability}.
+> ${siteConfig.description} ${siteConfig.availability}. ${siteConfig.availabilityNote}.
 
 ## Profile
 ${list([

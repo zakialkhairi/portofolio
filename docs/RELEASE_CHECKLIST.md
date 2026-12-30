@@ -8,24 +8,18 @@
 
 ## 1. Panduan Mengganti Placeholder Gambar (`src/images/`) Sebelum `vercel --prod`
 
-Saat ini 5 preview proyek di `src/images/projects/` dan 3 preview sertifikat di `src/images/certificates/` masih berupa gambar skematis `.svg` (ditampilkan di Interactive Folder, File Explorer preview, dan cover halaman `/projects/[slug]` dengan label `Placeholder drawing`).
+Saat ini 3 preview proyek di `src/images/projects/` masih berupa gambar skematis `.svg` (ditampilkan di Interactive Folder, File Explorer preview, dan cover halaman `/projects/[slug]` dengan label `Placeholder drawing`).
 
 ### Daftar file placeholder
 - **Proyek (`src/images/projects/`):**
-  - `lintara.svg` -> screenshot peta stasiun + layer kepadatan Lintara
   - `finpro-kemjar.svg` -> tampilan portal atau perbandingan handler vulnerable vs patched
   - `esp32-solar-bms.svg` -> foto rakitan hardware ESP32 + servo/LCD atau diagram blok sistem
   - `multimodal-route.svg` -> screenshot alur rute aksesibilitas atau hasil Playwright test
-  - `applytics.svg` -> tampilan tabel lamaran atau dashboard analitik Applytics
-- **Sertifikat (`src/images/certificates/`):**
-  - `ccna-srwe.svg` -> sertifikat *CCNA: Switching, Routing, and Wireless Essentials*
-  - `ccna-itn.svg` -> sertifikat *CCNA: Introduction to Networks*
-  - `redhat-rh104.svg` -> sertifikat *Red Hat RH104 v9.1*
 
 ### Langkah penggantian (lihat juga [`src/images/README.md`](../src/images/README.md))
 1. Siapkan gambar asli berformat `.webp` (disarankan, ukuran `< 200 KB`) atau `.png`, rasio **16:10**, resolusi minimal **1280 x 800**.
 2. **Audit privasi sebelum menyimpan:** sensor/tutup nomor telepon, NPM, email pihak lain, token, dan nomor seri kredensial privat pada screenshot atau scan sertifikat.
-3. Simpan gambar ke folder terkait dengan nama dasar yang sama (misalnya `src/images/projects/lintara.webp` dan `src/images/certificates/ccna-srwe.webp`).
+3. Simpan gambar ke folder terkait dengan nama dasar yang sama (misalnya `src/images/projects/finpro-kemjar.webp`).
 4. Perbarui ekstensi import pada [`src/data/media.ts`](../src/data/media.ts) dari `.svg` ke `.webp` / `.png` (tetap pertahankan key slug/id pada `PROJECT_IMAGES` dan `CERTIFICATE_IMAGES`).
 5. Hapus file `.svg` placeholder lama, lalu jalankan `pnpm test && pnpm build`. Label `"Placeholder drawing"` pada File Explorer preview dan cover halaman case study akan hilang otomatis ketika berkas bukan lagi `.svg`.
 
@@ -38,14 +32,13 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 - [ ] **Konfirmasi chip SMA Negeri 8 Jakarta:** Chip `Mathematics & Natural Sciences` pada seksi `Education` (`src/data/projects.ts`) berasal dari contoh brief. Konfirmasi apakah ingin disimpan, diubah (mis. `IPA`), atau dikosongkan.
 - [ ] **Environment Variable Opsional (`GITHUB_TOKEN`):** Tambahkan fine-grained read-only token (`read:user`) di **Vercel Dashboard -> Settings -> Environment Variables** (server-side saja, jangan pernah memakai prefix `NEXT_PUBLIC_`). Tanpa token, grafik kontribusi memakai mirror publik `github-contributions-api.jogruber.de`.
 - [ ] **Avatar Monokrom (`public/images/avatar-mono.webp`):** Unggah foto headshot persegi (`>= 512x512`, latar gelap-netral) lalu isi `siteConfig.avatar = "/images/avatar-mono.webp"` di `src/data/site-config.ts`.
-- [ ] **Ikon Browser (`icon.png` & `favicon.ico`):** Perbarui `src/app/icon.png` dan `src/app/favicon.ico` agar menampilkan monogram `ZK` (saat ini masih `AZ`).
+- [x] **Ikon Browser:** `public/favicon-light.png` dan `public/favicon-dark.png` menampilkan logo ZK.
 - [ ] **Tautan Kredensial Sertifikat (`credentialUrl`):** Isi `credentialUrl` pada 3 entri sertifikat di `src/data/projects.ts` bila tautan Credly/NetAcad/Red Hat publik sudah tersedia.
 - [ ] **Tautan Repositori & Demo Proyek:**
   - `PRJ-01` Lintara: ubah visibilitas repo menjadi publik lalu isi `repoUrl` di `src/data/projects.ts`.
   - `PRJ-03` ESP32 Smart Solar Tracker & BMS: publikasikan repo firmware + dokumentasi pinout lalu isi `repoUrl`.
-  - `PRJ-04` Multimodal Accessibility Route (Group 11): konfirmasi izin tautan repo & live URL (`NTD`) sebelum dimasukkan.
-  - `PRJ-05` Applytics: konfirmasi izin tautan repo publik dan status deployment (`ACTIVE` / `COMPLETED`).
-  - `LAB-01`, `LAB-02`, `LAB-04`: tambahkan `repoUrl` bila repositori sudah publik.
+  - `PRJ-04` NTD (Group 11): konfirmasi izin tautan repo & live URL sebelum dimasukkan.
+  - `LAB-01`: tambahkan `repoUrl` bila repositori sudah publik.
 - [ ] **Konfirmasi Fakta, Tanggal & CV PDF:**
   - Konfirmasi email publik (`zakialkhairi16@gmail.com`), tahun masuk UI (`2023` vs `2024`), periode Asisten Dosen *Matematika Lanjut*, serta status entri CV (IME FTUI, SMA Negeri 8 Jakarta, CCNA ITN, Red Hat RH104).
   - Perbarui `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` agar memuat peran TA, Lintara, dan Finpro Kemjar (tanpa nomor telepon pribadi atau NPM).
@@ -58,15 +51,14 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 - [x] `pnpm tsc --noEmit` lulus tanpa error.
 - [x] `pnpm lint` lulus tanpa error atau warning.
-- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, catatan pendidikan UI + SMAN 8 Jakarta & 3 sertifikasi, mapping media 5 proyek + 3 sertifikat, 5 project slugs, dan 2 note slugs).
+- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, catatan pendidikan UI + SMAN 8 Jakarta & 3 sertifikasi, mapping media 4 proyek + 3 sertifikat, 4 project slugs, dan 2 note slugs).
 - [x] `pnpm build` lulus dan menghasilkan seluruh rute produksi:
   - `/`
   - `/projects`
   - `/projects/lintara`
   - `/projects/finpro-kemjar`
   - `/projects/esp32-smart-solar-tracker`
-  - `/projects/multimodal-accessibility-route`
-  - `/projects/applytics`
+  - `/projects/ntd`
   - `/notes/pmtiles-maplibre-transit-maps`
   - `/notes/esp32-dual-core-freertos-solar-bms`
   - `/llms.txt`
@@ -84,13 +76,13 @@ Lakukan pengecekan berikut segera setelah deployment aktif di Vercel:
 ### A. HTTP Status, Header & Endpoint Agen AI
 - [ ] `GET https://zakialkhairi.vercel.app/` -> HTTP `200`, side diagonal gutters, tipografi `Funnel Display` / `Funnel Sans`, Interactive Folders (`Projects` & `Certificates`), akordeon `Experience` & `Education` (UI + SMA Negeri 8 Jakarta), dan seluruh seksi tampil bersih di mode gelap dan terang.
 - [ ] `GET https://zakialkhairi.vercel.app/projects` -> HTTP `200`, filter kategori (`All`, `Full-Stack`, `Systems & IoT`, `Security & AI`) bekerja.
-- [ ] Seluruh 5 case study (`/projects/lintara`, `/projects/finpro-kemjar`, `/projects/esp32-smart-solar-tracker`, `/projects/multimodal-accessibility-route`, `/projects/applytics`) -> HTTP `200`, menampilkan cover image 16:10 dalam bingkai hairline, Metadata Bar, Context & Constraint, System Architecture, Key Decisions & Trade-offs, Current Status & Next Steps, serta navigasi Previous / Next Project.
+- [ ] Seluruh 4 case study (`/projects/lintara`, `/projects/finpro-kemjar`, `/projects/esp32-smart-solar-tracker`, `/projects/ntd`) -> HTTP `200`, menampilkan cover image 16:10 dalam bingkai hairline, Metadata Bar, Context & Constraint, System Architecture, Key Decisions & Trade-offs, Current Status & Next Steps, serta navigasi Previous / Next Project.
 - [ ] Kedua technical notes (`/notes/pmtiles-maplibre-transit-maps` dan `/notes/esp32-dual-core-freertos-solar-bms`) -> HTTP `200`, terhubung dari seksi Notes homepage dan kembali ke proyek terkait.
-- [ ] `GET https://zakialkhairi.vercel.app/llms.txt` -> HTTP `200`, `Content-Type: text/plain; charset=utf-8`, memuat profil, fokus KP Juli 2027, 5 flagship projects + URL, 2 technical notes, labs, 3 sertifikasi (CCNA SRWE, CCNA ITN, Red Hat RH104), pendidikan (UI & SMA Negeri 8 Jakarta), stack, dan kontak publik tanpa nomor telepon atau NPM.
+- [ ] `GET https://zakialkhairi.vercel.app/llms.txt` -> HTTP `200`, `Content-Type: text/plain; charset=utf-8`, memuat profil, fokus KP Juli 2027, 4 flagship projects + URL, 2 technical notes, labs, 3 sertifikasi (CCNA SRWE, CCNA ITN, Red Hat RH104), pendidikan (UI & SMA Negeri 8 Jakarta), stack, dan kontak publik tanpa nomor telepon atau NPM.
 - [ ] `GET https://zakialkhairi.vercel.app/index.md` -> HTTP `200`, `Content-Type: text/markdown; charset=utf-8`, sinkron dengan halaman utama tanpa nomor telepon atau NPM.
-- [ ] `GET https://zakialkhairi.vercel.app/sitemap.xml` -> HTTP `200`, XML valid memuat `/`, `/projects`, 5 `/projects/*`, dan 2 `/notes/*`.
+- [ ] `GET https://zakialkhairi.vercel.app/sitemap.xml` -> HTTP `200`, XML valid memuat `/`, `/projects`, 4 `/projects/*`, dan 2 `/notes/*`.
 - [ ] `GET https://zakialkhairi.vercel.app/robots.txt` -> HTTP `200`, `Allow: /` dan `Sitemap: https://zakialkhairi.vercel.app/sitemap.xml`.
-- [ ] `GET https://zakialkhairi.vercel.app/opengraph-image` -> HTTP `200`, PNG `1200x630`, latar `#09090b`, garis diagonal halus di tepi kiri-kanan, bingkai hairline tengah, monogram `ZK`, nama, dan tagline terbaca tajam tanpa terpotong.
+- [ ] `GET https://zakialkhairi.vercel.app/opengraph-image` -> HTTP `200`, PNG `1200x630`, latar `#09090b`, garis diagonal halus di tepi kiri-kanan, bingkai hairline tengah, logo `ZK`, nama, dan tagline terbaca tajam tanpa terpotong.
 - [ ] Rute tidak valid (`/does-not-exist`) -> HTTP `404`.
 
 ### B. SEO, Schema & Social Preview
@@ -103,7 +95,7 @@ Lakukan pengecekan berikut segera setelah deployment aktif di Vercel:
 - [ ] **Education & Experience Accordion:** klik atau `Enter`/`Space` membuka/menutup detail sambil menjaga garis pohon dan coursework chips tetap sejajar (termasuk saat ukuran font browser diperbesar).
 - [ ] **GitHub Heatmap Tooltip:** hover/tap menampilkan tooltip jumlah kontribusi harian; menekan `Esc`, scroll, atau tap di luar menutup tooltip.
 - [ ] **Mobile `360px`–`390px` & Desktop `1440px`:** nol horizontal overflow, cover image dan tabel arsitektur di case study responsif, grafik GitHub tampil penuh, target sentuh `>= 44px`.
-- [ ] **Command Palette (`⌘K` / `Ctrl+K`):** membuka Folders, Navigation (termasuk `Projects` & `Contact`), 5 Projects, 2 Notes, dan Actions; menutup explorer lebih dulu bila sedang terbuka.
+- [ ] **Command Palette (`⌘K` / `Ctrl+K`):** membuka Folders, Navigation (termasuk `Projects` & `Contact`), 4 Projects, 2 Notes, dan Actions; menutup explorer lebih dulu bila sedang terbuka.
 - [ ] **Lighthouse pada URL live Vercel (Mobile & Desktop):** verifikasi Performance, Accessibility, Best Practices, dan SEO (target >= 95 di semua kategori, CLS = 0).
 
 ---

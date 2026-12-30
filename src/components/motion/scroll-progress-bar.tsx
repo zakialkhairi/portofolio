@@ -4,20 +4,20 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, use
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 
-/** label is shown in the header, nav is the data-section-link that gets the underline. */
-const SECTIONS: Record<string, { label: string; nav: string | null }> = {
-  hero: { label: "Home", nav: "hero" },
-  overview: { label: "Overview", nav: "hero" },
-  about: { label: "About", nav: "hero" },
-  github: { label: "GitHub", nav: "hero" },
-  stack: { label: "Stack", nav: "stack" },
-  projects: { label: "Archive", nav: "projects" },
-  flagship: { label: "Projects", nav: "projects" },
-  labs: { label: "Labs", nav: "projects" },
-  experience: { label: "Experience", nav: "experience" },
-  education: { label: "Education", nav: "education" },
-  notes: { label: "Notes", nav: "notes" },
-  contact: { label: "Contact", nav: null },
+/** Section id to the name shown in the header. */
+const SECTIONS: Record<string, string | undefined> = {
+  hero: "Home",
+  overview: "Overview",
+  about: "About",
+  github: "GitHub",
+  stack: "Stack",
+  projects: "Archive",
+  flagship: "Projects",
+  labs: "Labs",
+  experience: "Experience",
+  education: "Education",
+  notes: "Notes",
+  contact: "Contact",
 };
 
 /** Scroll-spy: the section in the band under the header, or the last one at the end of the page. */
@@ -48,7 +48,7 @@ export function useActiveSection(pathname: string) {
     };
   }, [pathname]);
 
-  return spied ? (SECTIONS[atEnd ? spied.last : spied.id] ?? null) : null;
+  return spied ? SECTIONS[atEnd ? spied.last : spied.id] : undefined;
 }
 
 /** 1px reading progress on the bottom edge of the header. */
@@ -66,8 +66,8 @@ export function ScrollProgressBar() {
 }
 
 /**
- * "Projects · 64%", on desktop once the hero is behind. The header column has no room for it next
- * to six links, so from 1100px it hangs in the left rail. Below that only the percent stays inside.
+ * "Projects · 64%", on desktop once the hero is behind. From 1100px it hangs in the left rail.
+ * Below that only the percent stays, next to the logo.
  */
 export function SectionTelemetry({ label }: { label?: string }) {
   const [past, setPast] = useState(false);

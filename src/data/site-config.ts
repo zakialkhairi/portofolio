@@ -3,17 +3,18 @@ export const siteConfig = {
   shortName: "Zaki",
   monogram: "ZK",
   role: "Computer Engineering Student · Systems, Networking & Web",
-  microLabel: "Teknik Komputer · Universitas Indonesia · Available July 2027",
+  studies: "Computer Engineering, Universitas Indonesia",
   url: "https://zakialkhairi.vercel.app",
   description:
     "Computer Engineering student building networked systems, embedded firmware, and web tools.",
-  availability: "Open for KP / Internship · July 2027",
+  availability: "Open for Internships, Freelance & Full-Time Work",
+  availabilityNote: "Available starting July 2027 · Remote or Jakarta",
   graduation: "August 2027 (target)",
   /** Set to a file in public/, such as "/images/avatar-mono.webp", to replace the placeholder. */
   avatar: null as string | null,
   cv: "/Muhammad_Zaki_Al_Khairi_CV_EN.pdf",
   githubLogin: "zakialkhairi",
-  location: "Jakarta Selatan / Depok, Indonesia",
+  location: "DKI Jakarta, Indonesia",
   email: "zakialkhairi16@gmail.com",
   social: {
     github: "https://github.com/zakialkhairi",
@@ -42,12 +43,14 @@ export const about = {
   ],
 };
 
-/** section is the id each link stands for, used by the header as data-section-link. */
+/** Closing section, also at the end of /index.md. */
+export const contact = {
+  headline: "Open to internships, freelance, and full-time roles.",
+  detail: "From July 2027, remote or in Jakarta. Email is the best way to reach me.",
+};
+
+/** The sections of the home page are in the command palette instead. */
 export const navItems = [
-  { label: "Home", href: "/", section: "hero" },
-  { label: "Projects", href: "/projects", section: "projects" },
-  { label: "Stack", href: "/#stack", section: "stack" },
-  { label: "Experience", href: "/#experience", section: "experience" },
-  { label: "Education", href: "/#education", section: "education" },
-  { label: "Notes", href: "/#notes", section: "notes" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
 ];

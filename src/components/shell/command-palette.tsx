@@ -54,6 +54,12 @@ function Group({ heading, children }: { heading: string; children: ReactNode }) 
   );
 }
 
+/** Every word has to be there, as in the explorer. The default fuzzy match put "ntd" on another item. */
+function matches(value: string, search: string, keywords: string[] = []) {
+  const text = [value, ...keywords].join(" ").toLowerCase();
+  return search.toLowerCase().split(/\s+/).every((word) => text.includes(word)) ? 1 : 0;
+}
+
 function closeOpenPopovers() {
   for (const el of document.querySelectorAll<HTMLElement>(":popover-open")) {
     el.hidePopover();
@@ -168,6 +174,7 @@ export function CommandPalette() {
         open={open}
         onOpenChange={setOpen}
         label="Search and commands"
+        filter={matches}
         overlayClassName="cmdk-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]"
         contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-window text-fg"
       >

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { SiteFooter } from "@/components/shell/site-footer";
+import { PanelSeparator } from "@/components/shell/panel-separator";
 import { SiteHeader } from "@/components/shell/site-header";
 import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
@@ -19,6 +19,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
+  // The dark one has its own black tile, because some browsers ignore media and take the last icon.
+  icons: {
+    icon: [
+      { url: "/favicon-light.png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/favicon-dark.png",
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -48,7 +56,6 @@ const personJsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Jakarta Selatan",
     addressRegion: "DKI Jakarta",
     addressCountry: "ID",
   },
@@ -98,7 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <SiteHeader />
             <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
               {children}
-              <SiteFooter />
+              <PanelSeparator />
             </div>
           </div>
         </MotionProvider>

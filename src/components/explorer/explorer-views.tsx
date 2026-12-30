@@ -20,11 +20,11 @@ export function StatusPill({ status }: { status: string | null }) {
   );
 }
 
-/** 16:10 picture of an item. Labs have none, so they show their file icon. */
+/** 16:10 frame. Certificates are square badges, so they are shown whole. Labs show their file icon. */
 export function Thumbnail({ item, alt, sizes }: { item: ExplorerItem; alt: string; sizes: string }) {
   const frame = "aspect-[16/10] w-full rounded-md border border-edge";
   return item.image ? (
-    <Image src={item.image} alt={alt} sizes={sizes} className={`${frame} object-cover`} />
+    <Image src={item.image} alt={alt} sizes={sizes} className={`${frame} ${item.kind === "certificate" ? "bg-surface object-contain p-2" : "object-cover"}`} />
   ) : (
     <span className={`${frame} flex items-center justify-center bg-surface`}>
       <FileIcon icon={item.icon} className="size-7 text-fg-subtle" />

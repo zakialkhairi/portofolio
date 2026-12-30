@@ -19,11 +19,11 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 
 | File | Isi |
 |---|---|
-| `layout.tsx` | font Funnel Display, Funnel Sans, Geist Mono; lapisan `hatch overflow-x-clip`; kolom `max-w-3xl border-x`; JSON-LD `Person`; skrip boot tema dan pengaman reveal 4 detik |
+| `layout.tsx` | font Funnel Display, Funnel Sans, Geist Mono; lapisan `hatch overflow-x-clip`; kolom `max-w-3xl border-x`; JSON-LD `Person`; favicon gelap dan terang (`metadata.icons`); skrip boot tema dan pengaman reveal 4 detik |
 | `page.tsx` | urutan section halaman utama |
 | `projects/`, `projects/[slug]/`, `notes/[slug]/` | indeks, case study, technical notes |
 | `llms.txt/`, `index.md/`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` | keluaran mesin, semua dibaca dari `src/data` |
-| `globals.css` | token gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, `.stroke-draw`, backdrop explorer, animasi palette dan toast, fallback `scripting: none` dan `print` |
+| `globals.css` | token gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, backdrop explorer, animasi palette dan toast, fallback `scripting: none` dan `print` |
 
 ### Folder dan file explorer (`src/components/explorer/`)
 
@@ -41,7 +41,7 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
 | `scroll-progress-bar.tsx` | garis progres, pill `Section · %` (`SectionTelemetry`), scroll-spy (`useActiveSection`) |
-| `hero-motion.tsx` | monogram, parallax, crosshair mouse |
+| `magnetic-hero-status.tsx` | banner atas: teks ketersediaan yang condong ke kursor (maks 16 px dan 10 px), parallax, crosshair mouse |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
@@ -51,12 +51,12 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 
 | Lokasi | Isi |
 |---|---|
-| `src/components/shell/` | header, footer, command palette, theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
+| `src/components/shell/` | header (logo, `Home` dan `Projects` di tengah), command palette, theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
 | `src/components/sections/` | satu file per section; `archive-section.tsx` memasang dua folder dan explorer |
 | `src/data/site-config.ts`, `projects.ts`, `notes.ts` | identitas, proyek, lab, stack, experience, education, certifications, notes |
 | `src/data/archive.ts` | baris explorer, diturunkan dari `projects.ts` |
-| `src/data/media.ts` | gambar per slug proyek dan id sertifikat |
-| `src/images/projects/`, `src/images/certificates/` | 8 SVG placeholder; cara mengganti ada di `src/images/README.md` |
+| `src/data/media.ts` | gambar per slug proyek, id sertifikat, dan nama item stack |
+| `src/images/` | logo, sertifikat, ikon stack, gambar proyek (3 masih SVG placeholder); cara mengganti ada di `src/images/README.md` |
 | `src/lib/` | `explorer.ts` (sort, cari, tanggal), `contributions.ts`, `github.ts`, `scroll-in-page.ts`, `wib.ts`; test di file `*.test.mjs` |
 
 ### Command palette
@@ -97,7 +97,7 @@ Semua sudah ada. Tugasnya memeriksa dan memperbaiki.
 
 | Tugas | File | Yang perlu dikerjakan |
 |---|---|---|
-| Case study (5) | `src/data/projects.ts`, `src/app/projects/[slug]/page.tsx` | cocokkan klaim dan trade-off dengan repo, minta konfirmasi Zaki |
+| Case study (4) | `src/data/projects.ts`, `src/app/projects/[slug]/page.tsx` | cocokkan klaim dan trade-off dengan repo, minta konfirmasi Zaki |
 | Technical notes (2) | `src/data/notes.ts` | periksa akurasi teknis, jangan tambah angka karangan |
 | Gambar proyek dan sertifikat | `src/images/*`, `src/data/media.ts` | ganti placeholder dengan gambar asli 16:10; SVG placeholder gelap juga saat tema terang |
 | `/llms.txt`, `/index.md` | `src/app/llms.txt/route.ts`, `src/app/index.md/route.ts` | cek sinkron setelah revisi konten |
@@ -114,10 +114,10 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 
 - Konfirmasi email publik; `GITHUB_TOKEN` di Vercel (opsional).
 - Lintara: jadikan repo publik, lalu isi `repoUrl`.
-- Repo atau demo untuk ESP32 Solar Tracker, Multimodal Route, Applytics, LAB-01, LAB-02, LAB-04.
+- Repo atau demo untuk ESP32 Solar Tracker, NTD, dan LAB-01.
 - Avatar, gambar preview proyek, dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar).
 - Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
-- Tahun masuk UI, periode TA, status Applytics.
+- Tahun masuk UI, periode TA.
 - Metrik nyata: ukuran PMTiles dan first paint Lintara, angka dari `main.cpp` ESP32, detail Group 11.
 - Simpan atau hapus: IME FTUI, SMA Negeri 8, CCNA ITN, Red Hat RH104.
-- Ikon `icon.png` dan `favicon.ico` masih bertuliskan `AZ`, bukan `ZK`.
+- Logo untuk SQL, Motion, Drizzle ORM, ESP32, Playwright, dan T3 Code. Sekarang memakai ikon garis pengganti.

@@ -14,15 +14,14 @@ test("site source follows the content brief", () => {
   for (const file of files) assert.doesNotMatch(readFileSync(file, "utf8"), banned, file);
 });
 
-test("all five flagship project slugs and two required technical note slugs exist", () => {
+test("all flagship project slugs and two required technical note slugs exist", () => {
   assert.deepEqual(
     projects.map((item) => item.slug),
     [
       "lintara",
       "finpro-kemjar",
       "esp32-smart-solar-tracker",
-      "multimodal-accessibility-route",
-      "applytics",
+      "ntd",
     ],
   );
   assert.deepEqual(
