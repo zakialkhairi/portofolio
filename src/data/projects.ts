@@ -501,7 +501,7 @@ export const experience: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     institution: "Universitas Indonesia, Faculty of Engineering (FTUI)",
-    period: "Expected Aug 2027",
+    period: "Expected Aug 2028",
     degree: "Bachelor of Engineering",
     field: "Computer Engineering (Teknik Komputer)",
     highlights: [

@@ -45,7 +45,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
 
 ## 4. Facts, Dates & `[TODO_METRIC]` Verification
 
-- [ ] **Education start year:** Confirm entry year at Universitas Indonesia (`2023` vs `2024`) to populate `YYYY – Aug 2027 (expected)`. `TODO-04` **Checked:** the CV says 2024. That makes December 2026 semester 5 and August 2027 a three-year degree, so entry year, semester, and graduation date need one consistent answer. The site shows only `Expected Aug 2027`.
+- [ ] **Education start year:** Confirm entry year at Universitas Indonesia (`2023` vs `2024`) to populate `YYYY – Aug 2028 (expected)`. `TODO-04` **Checked:** the CV says 2024. That makes December 2026 semester 5 and August 2027 a three-year degree, so entry year, semester, and graduation date need one consistent answer. The site shows only `Expected Aug 2027`.
 - [ ] **Teaching Assistant status & period:** Confirm exact semester(s) and whether *Matematika Lanjut* TA duties are active, completed, or pending—adjust bullet wording in `src/data/projects.ts` / `experience-section.tsx` so nothing overstates status. `TODO-09` **Checked:** the site shows the role without dates or duties.
 - [x] **Bitonic Sorting Network year:** Confirm semester/year completed. **Checked:** December 2025, from the commit dates.
 - [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public. Set `credentialUrl` in `src/data/projects.ts`. The explorer already labels all three certificates `Verified`, so each one should get a link.

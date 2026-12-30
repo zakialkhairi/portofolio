@@ -7,7 +7,7 @@ import {
   projects,
   stack,
 } from "@/data/projects";
-import { about, contact, siteConfig } from "@/data/site-config";
+import { about, siteConfig } from "@/data/site-config";
 import { pad } from "@/lib/pad";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -101,7 +101,7 @@ ${project.summary}
 
 - **Role:** ${siteConfig.role}
 - **Studies:** ${siteConfig.studies}
-- **Status:** ${siteConfig.availability} (${siteConfig.availabilityNote})
+- **Status:** ${siteConfig.availability}
 - **Location:** ${siteConfig.location} (WIB, UTC+7)
 - **Graduation:** ${siteConfig.graduation}
 - **Email:** [${siteConfig.email}](mailto:${siteConfig.email})
@@ -112,9 +112,7 @@ ${project.summary}
 
 ## About
 
-${about.paragraphs.join("\n\n")}
-
-${about.highlights.map(({ term, detail }) => `- **${term}:** ${detail}`).join("\n")}
+${about.map((point) => `- ${point}`).join("\n")}
 
 ## Stack
 
@@ -146,7 +144,7 @@ ${notesSection}
 
 ## Contact
 
-${contact.headline}. ${contact.detail} [${siteConfig.email}](mailto:${siteConfig.email})
+${siteConfig.availability}: [${siteConfig.email}](mailto:${siteConfig.email})
 `;
 }
 

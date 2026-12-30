@@ -18,8 +18,8 @@
 | Institution | Universitas Indonesia — Dept. of Electrical Engineering, Faculty of Engineering |
 | Location | Jakarta Selatan / Depok, Indonesia |
 | Timezone | `Asia/Jakarta` (WIB, UTC+7) |
-| Status Badge | `Open for KP / Internship — July 2027` |
-| Expected Graduation | August 2027 (target) |
+| Status Headline | `Open for Teamwork and Opportunity`, rotating with three variants (`src/data/site-config.ts`) |
+| Expected Graduation | August 2028 (target) |
 | Public Email | `zakialkhairi16@gmail.com` `[VERIFY_PUBLIC_EMAIL]` |
 | GitHub | `https://github.com/zakialkhairi` |
 | LinkedIn | `https://www.linkedin.com/in/zakialkhairi/` |
@@ -42,14 +42,16 @@
 `Computer Engineering student building networked systems, embedded firmware, and web tools.`
 
 ### Hero Subline (Optional micro-label)
-`Teknik Komputer · Universitas Indonesia · Available July 2027`
+`Teknik Komputer · Universitas Indonesia`
 
 ### About Section (Short)
-> I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia working across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.
->
-> Most of my projects start from a practical constraint: serving Greater Jakarta transit data without heavy tile infrastructure, isolating SQL injection and IDOR flaws inside a controlled academic portal, or pinning real-time sensor and network tasks onto separate ESP32 cores. I rely on public transit daily and care about software that stays fast, legible, and straightforward to debug.
->
-> Currently looking for a *Kerja Praktik* (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting **July 2027**.
+Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
+
+- I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.
+- I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.
+- I care about software that stays fast, legible, and straightforward to debug.
+- I have been a teaching assistant for Advanced Mathematics (Matematika Lanjut) and led Diskusi Elektro, a student discussion forum with 50+ participants per session.
+- I rely on public transit every day.
 
 ### Quick Highlights (3 concise bullets)
 - **Coursework focus:** Operating Systems, Computer Networks, Network Security, Real-Time Systems & IoT, Embedded Systems, Database Systems, and Modern Computer Architecture.
@@ -192,7 +194,7 @@
 
 ### Education
 - **Bachelor of Engineering — Computer Engineering (*Teknik Komputer*)** · Universitas Indonesia (FTUI)
-  - Period: `[TODO: start year]` – Aug 2027 (expected)
+  - Period: `[TODO: start year]` – Aug 2028 (expected)
   - Status: Undergraduate (Semester 6) · Mandatory *Kerja Praktik* (KP) scheduled July 2027.
 
 ### Certifications & Coursework Credentials

@@ -3,16 +3,16 @@
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { type PointerEvent, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
-import { siteConfig } from "@/data/site-config";
+import { RotatingAvailability } from "@/components/motion/rotating-availability";
 
-const CROSSHAIR = { stiffness: 350, damping: 35 };
+const LIGHT = { stiffness: 350, damping: 35 };
 const MAGNET = { stiffness: 180, damping: 22, mass: 0.5 };
 /** Furthest the text leans toward the cursor, in px. Reached at the edge of the banner. */
 const REACH = { x: 16, y: 10 };
 
 /**
  * Cover banner with the availability line. A mouse anywhere on it draws the text closer and brings a
- * faint light and crosshair behind it. Scrolling lets the text drift and dim. Everything moves through
+ * faint light behind it. Scrolling lets the text drift and dim. Everything moves through
  * motion values, so React stays idle.
  */
 export function MagneticHeroStatus() {
@@ -32,8 +32,8 @@ export function MagneticHeroStatus() {
 
   const left = useMotionValue(0);
   const top = useMotionValue(0);
-  const smoothLeft = useSpring(left, CROSSHAIR);
-  const smoothTop = useSpring(top, CROSSHAIR);
+  const smoothLeft = useSpring(left, LIGHT);
+  const smoothTop = useSpring(top, LIGHT);
   const [tracking, setTracking] = useState(false);
 
   function follow(event: PointerEvent<HTMLDivElement>) {
@@ -64,7 +64,7 @@ export function MagneticHeroStatus() {
       ref={ref}
       onPointerMove={follow}
       onPointerLeave={release}
-      className="screen-line-after flex h-40 items-center justify-center bg-bg px-7 text-center sm:h-48"
+      className="screen-line-after dots flex h-40 items-center justify-center bg-bg px-7 text-center sm:h-48"
     >
       {/* At rest 1%, which shows nothing but gets the light painted at load. From 0 the first hover stalls. */}
       <div
@@ -75,21 +75,12 @@ export function MagneticHeroStatus() {
           style={{ x: reduced ? left : smoothLeft, y: reduced ? top : smoothTop }}
           className="absolute -top-56 -left-56 size-112 will-change-transform bg-radial from-fg/6 to-transparent to-70%"
         />
-        <motion.span style={{ x: reduced ? left : smoothLeft }} className="absolute inset-y-0 left-0 w-px bg-fg/8" />
-        <motion.span style={{ y: reduced ? top : smoothTop }} className="absolute inset-x-0 top-0 h-px bg-fg/8" />
       </div>
-      {/* relative: painted above the light and the crosshair. */}
+      {/* relative: painted above the light. */}
       <motion.div style={{ y: drift, opacity }} className="relative">
         <motion.div data-hero-status style={{ x, y }}>
           <p className="font-display text-2xl leading-[1.2] text-balance text-fg sm:text-[2rem]">
-            {siteConfig.availability}
-          </p>
-          <p className="mt-3 text-[0.8125rem] leading-5 text-fg-muted">
-            <span
-              aria-hidden="true"
-              className="mr-2 inline-block size-1.5 animate-pulse rounded-full bg-status align-middle [animation-duration:4s]"
-            />
-            {siteConfig.availabilityNote}
+            <RotatingAvailability />
           </p>
         </motion.div>
       </motion.div>

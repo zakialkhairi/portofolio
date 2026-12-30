@@ -61,7 +61,7 @@ function buildLlmsTxt(): string {
 
   return `# ${siteConfig.name} (${siteConfig.shortName})
 
-> ${siteConfig.description} ${siteConfig.availability}. ${siteConfig.availabilityNote}.
+> ${siteConfig.description} ${siteConfig.availability}.
 
 ## Profile
 ${list([
@@ -70,7 +70,6 @@ ${list([
   `Location: ${siteConfig.location} (WIB, UTC+7)`,
   "Institution: Universitas Indonesia, Department of Electrical Engineering, Faculty of Engineering (FTUI)",
   "Focus: Linux systems, computer networks, cybersecurity, embedded hardware, full-stack web development",
-  "Internship target: Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting July 2027",
   `Expected graduation: ${siteConfig.graduation}`,
 ])}
 

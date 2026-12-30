@@ -193,6 +193,58 @@
   background-size: 14px 14px;
 }
 
+/* Polka dots behind the cover text, 10px apart. */
+@utility dots {
+  background-image: radial-gradient(var(--edge) 1px, transparent 0);
+  background-position: center;
+  background-size: 10px 10px;
+}
+
+/*
+ * Four lines in one clipped grid cell. Each holds for a quarter of the cycle, then slides down and out
+ * while the next one comes in from above. No fade, so the text keeps its contrast on the way.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .phrase:not(:first-child) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phrase {
+    animation: phrase 16s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .phrase:nth-child(2) {
+    animation-delay: -12s;
+  }
+
+  .phrase:nth-child(3) {
+    animation-delay: -8s;
+  }
+
+  .phrase:nth-child(4) {
+    animation-delay: -4s;
+  }
+}
+
+@keyframes phrase {
+  0%,
+  21%,
+  100% {
+    translate: 0 0;
+  }
+
+  25% {
+    translate: 0 100%;
+  }
+
+  25.01%,
+  96% {
+    translate: 0 -100%;
+  }
+}
+
 /* Section rules draw in from the left, the first time SectionReveal enters the viewport. */
 .draw-line::after {
   transform-origin: left;

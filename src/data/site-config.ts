@@ -8,8 +8,13 @@ export const siteConfig = {
   description:
     "Computer Engineering student building networked systems, embedded firmware, and web tools.",
   availability: "Open for Teamwork and Opportunity",
-  availabilityNote: "Available starting July 2027 · Remote or Jakarta",
-  graduation: "August 2027 (target)",
+  /** Take turns with the line above. Exactly three: .phrase in globals.css is timed for four lines. */
+  availabilityVariants: [
+    "Ready to Collaborate and Contribute",
+    "Available for New Teams and Roles",
+    "Looking for Teams and New Challenges",
+  ],
+  graduation: "August 2028 (target)",
   /** Set to a file in public/, such as "/images/avatar-mono.webp", to replace the placeholder. */
   avatar: null as string | null,
   cv: "/Muhammad_Zaki_Al_Khairi_CV_EN.pdf",
@@ -22,32 +27,14 @@ export const siteConfig = {
   },
 };
 
-/** paragraphs: the About section and /index.md. highlights: /index.md only. */
-export const about = {
-  paragraphs: [
-    "I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia working across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.",
-    "Most of my projects start from a practical constraint: serving Greater Jakarta transit data without heavy tile infrastructure, isolating SQL injection and IDOR flaws inside a controlled academic portal, or pinning real-time sensor and network tasks onto separate ESP32 cores. I rely on public transit daily and care about software that stays fast, legible, and straightforward to debug.",
-    "Currently looking for a Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting July 2027.",
-  ],
-  highlights: [
-    {
-      term: "Credential",
-      detail:
-        "CCNA: Switching, Routing, and Wireless Essentials, Cisco Networking Academy (May 2026).",
-    },
-    {
-      term: "Teaching",
-      detail:
-        "Teaching Assistant for Advanced Mathematics (Matematika Lanjut), Universitas Indonesia.",
-    },
-  ],
-};
-
-/** Closing section, also at the end of /index.md. */
-export const contact = {
-  headline: siteConfig.availability,
-  detail: "From July 2027, remote or in Jakarta. Email is the best way to reach me.",
-};
+/** One bullet each, in the About section and /index.md. About the person, not the projects. */
+export const about = [
+  "I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.",
+  "I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.",
+  "I care about software that stays fast, legible, and straightforward to debug.",
+  "I have been a teaching assistant for Advanced Mathematics (Matematika Lanjut) and led Diskusi Elektro, a student discussion forum with 50+ participants per session.",
+  "I rely on public transit every day.",
+];
 
 /** The sections of the home page are in the command palette instead. */
 export const navItems = [

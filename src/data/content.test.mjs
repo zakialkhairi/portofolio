@@ -3,6 +3,7 @@ import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { notes } from "./notes.ts";
 import { certifications, education, projects } from "./projects.ts";
+import { siteConfig } from "./site-config.ts";
 
 // Copy rules from docs/CONTENT_BRIEF.md: banned words, no em dash, no open marker, no phone number.
 const banned =
@@ -28,6 +29,10 @@ test("all flagship project slugs and two required technical note slugs exist", (
     notes.map((item) => item.slug),
     ["pmtiles-maplibre-transit-maps", "esp32-dual-core-freertos-solar-bms"],
   );
+});
+
+test("the rotating headline has the four lines its CSS is timed for", () => {
+  assert.equal(new Set([siteConfig.availability, ...siteConfig.availabilityVariants]).size, 4);
 });
 
 test("education and certifications retain required public records", () => {

@@ -197,7 +197,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 | Education chips have a 5 px radius and 8 px side padding | brief. The reference has square chips with 6 px |
 | The hatch also fills the full height of both side rails | brief. The reference only has it in the separator bands |
 | Strokes run at 315 degrees, 1 px | brief. The reference uses 45 degrees, 2 px, at 30% opacity |
-| The cover is a solid panel with the availability line | the isometric drawing in `1:1258` is that owner's identity |
+| The cover is a panel of polka dots (1 px, 10 px apart, as on rhythmdoshi.xyz) with the availability line | the isometric drawing in `1:1258` is that owner's identity |
 | Project rows use `px-4 py-4 sm:py-5`, not `sm:p-5` | 20 px would break the shared left edge at 16 px |
 
 ---
@@ -225,7 +225,7 @@ Dial: **MOTION 3**. Only `motion/react` and CSS. Components are in `src/componen
 | Motion | Purpose |
 |---|---|
 | Header progress line, `Section · %` pill, sliding underline | where the reader is. From 1100px the pill hangs in the left rail, because the column has no room for it. Below that it shows the percent only |
-| Cover text leans toward the mouse (16 px, 10 px), light 6% and crosshair 8% behind it, drift 20 px and dim to 0.4 on scroll | the one authored moment, on the cover |
+| Cover text leans toward the mouse (16 px, 10 px), light 6% behind it, a new line every 4 s, drift 20 px and dim to 0.4 on scroll | the one authored moment, on the cover |
 | Section rise, rule draw-in, separator crosshairs | marks the start of a panel |
 | Row and chip stagger, hover nudges | a list reads as a list, a row reads as clickable |
 | Entry details fold open, 240 ms, the fold icon swaps | the connector grows with them, so the chips keep their place in the tree |

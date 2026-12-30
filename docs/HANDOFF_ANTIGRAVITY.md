@@ -43,7 +43,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
 | `scroll-progress-bar.tsx` | garis progres, pill `Section · %` (`SectionTelemetry`), scroll-spy (`useActiveSection`) |
-| `magnetic-hero-status.tsx` | banner atas. Seluruh kotak menangkap mouse: teks condong maks 16 px dan 10 px, cahaya 6% dan crosshair 8% di belakangnya. Scroll: turun 0 ke 20 px, opacity 1 ke 0.4 |
+| `magnetic-hero-status.tsx` | banner atas. Seluruh kotak menangkap mouse: teks condong maks 16 px dan 10 px, cahaya 6% dan polkadot (`dots`) di belakangnya, kalimatnya berganti tiap 4 detik (`rotating-availability.tsx`, CSS `.phrase`). Scroll: turun 0 ke 20 px, opacity 1 ke 0.4 |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
@@ -114,7 +114,6 @@ Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Play
 - [ ] M-2: kelancaran scroll di perangkat lambat.
 - [ ] M-4: tulis ulang `AGENTS.md` sesuai desain ini, atau arsipkan.
 - [ ] **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
-- [ ] About hanya menyebut Kerja Praktik, sedangkan banner menawarkan magang, freelance, dan full-time. Tanyakan mana yang benar.
 - [ ] Tiga gambar proyek placeholder dan enam logo stack: ikuti `src/images/README.md`.
 
 ## 5. Menunggu input manual Zaki

@@ -4,13 +4,13 @@ import { about } from "@/data/site-config";
 export function AboutSection() {
   return (
     <Section id="about" title="About">
-      <div className="space-y-3 px-4 py-4">
-        {about.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="body">
-            {paragraph}
-          </p>
+      <ul className="list-disc space-y-2 py-4 pr-4 pl-9 marker:text-edge-strong">
+        {about.map((point) => (
+          <li key={point} className="body">
+            {point}
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }
