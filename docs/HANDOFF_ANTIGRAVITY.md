@@ -65,7 +65,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 
 | Lokasi | Berkas |
 |---|---|
-| Favicon, `public/` | `favicon-light.png` (tab terang), `favicon-dark.png` (tab gelap dan ikon Apple). Diatur di `metadata.icons`, jangan taruh `favicon.ico` atau `icon.png` di `src/app/` karena akan menang |
+| Favicon, `public/` | `favicon-light.png` (tab terang), `favicon-dark.png` (tab gelap dan ikon Apple), `favicon.ico` (cadangan, karena browser kadang memintanya). Dua yang pertama diatur di `metadata.icons`. Jangan taruh `favicon.ico` atau `icon.png` di `src/app/` karena akan menang |
 | Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap), `zk-light.png` (hitam, header terang). Keduanya transparan |
 | Logo asli, `src/images/logo/` | `zk-dark-new.png`, `zk-light-new.png`. Versi sebelumnya, tidak dipakai: `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
 | `src/images/certificates/` | `CCNASRWE.png`, `CCNAITN.png`, `RH-LINUX-FUNDAMENTAL.png` |

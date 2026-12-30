@@ -87,7 +87,7 @@ Jalankan setelah status deployment di Vercel menjadi `Ready`.
 ```bash
 for p in / /projects /projects/lintara /projects/finpro-kemjar /projects/esp32-smart-solar-tracker /projects/ntd \
   /notes/pmtiles-maplibre-transit-maps /notes/esp32-dual-core-freertos-solar-bms \
-  /llms.txt /index.md /sitemap.xml /robots.txt /opengraph-image \
+  /llms.txt /index.md /sitemap.xml /robots.txt /opengraph-image /favicon.ico \
   /projects/multimodal-accessibility-route /nope; do
   curl -s -o /dev/null -w "%{http_code} $p\n" "https://zakialkhairi.vercel.app$p"
 done

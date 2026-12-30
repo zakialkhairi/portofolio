@@ -9,7 +9,7 @@ Fase P3, 30 Desember 2026. Yang diuji: `v2.1-rc` (`ada0bac`), lalu build produks
 | CRITICAL | 0 | |
 | HIGH | 1 | diperbaiki |
 | MEDIUM | 2 | 1 diperbaiki, 1 menunggu pemilik |
-| LOW | 3 | 2 diperbaiki, 1 dicatat |
+| LOW | 4 | 3 diperbaiki, 1 dicatat |
 
 Temuan lama yang masih terbuka ada di bagian akhir.
 
@@ -43,6 +43,10 @@ Satu baris nilai mata kuliah dihapus. Baris itu tidak pernah tampil di situs.
 
 `/notes/esp32-dual-core-freertos-solar-bms` memakai deskripsi 227 karakter, sehingga mesin pencari kemungkinan memotongnya.
 
+### FL-4 (LOW, diperbaiki). `/favicon.ico` menjawab 404
+
+Chrome kadang meminta `/favicon.ico` saat berpindah halaman, walau ikon lain sudah diatur: 13 dari 36 percobaan. Berkas itu tidak ada sejak favicon gelap dan terang dipasang, sehingga konsol mencatat 404. Sekarang ada `public/favicon.ico` dari ikon gelap, yang terbaca di tab terang maupun gelap.
+
 ## Hasil pemeriksaan
 
 | Yang diminta | Cara uji | Hasil |
@@ -59,7 +63,7 @@ Satu baris nilai mata kuliah dihapus. Baris itu tidak pernah tampil di situs.
 | Metadata | canonical, `og:url`, deskripsi, satu `h1`, JSON-LD `Person` tanpa `telephone`, di 8 halaman | lengkap |
 | Struktur case study | urutan cover, metadata, empat bagian, tabel, dan pager di 4 halaman | sesuai brief |
 | File Explorer | 110 pemeriksaan | 110/110 |
-| Header, hero, Contact, motion | 252 pemeriksaan | 252/252 |
+| Header, hero, Contact, motion | 250 pemeriksaan | 250/250 |
 
 Sebutan lama masih ada di berkas yang tidak ikut situs: `AGENTS.md`, `components/`, dan dokumen audit lama. Satu-satunya nama pihak lain di `src/` adalah tautan repo tim LAB-02, yang sudah disetujui pemilik.
 

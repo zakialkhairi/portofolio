@@ -7,7 +7,7 @@ export const siteConfig = {
   url: "https://zakialkhairi.vercel.app",
   description:
     "Computer Engineering student building networked systems, embedded firmware, and web tools.",
-  availability: "Open for Internships, Freelance & Full-Time Work",
+  availability: "Open for Teamwork and Opportunity",
   availabilityNote: "Available starting July 2027 · Remote or Jakarta",
   graduation: "August 2027 (target)",
   /** Set to a file in public/, such as "/images/avatar-mono.webp", to replace the placeholder. */
