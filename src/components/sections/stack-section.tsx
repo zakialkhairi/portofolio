@@ -1,4 +1,4 @@
-import { Box, Cpu, Database, Drama, type LucideIcon, Spline, Table2 } from "lucide-react";
+import { Box, Cpu, Database, Drama, type LucideIcon, Spline } from "lucide-react";
 import Image from "next/image";
 import { StaggerItem } from "@/components/motion/stagger-item";
 import { Section } from "@/components/shell/section";
@@ -9,7 +9,6 @@ import { stack } from "@/data/projects";
 const FALLBACK_ICONS: Record<string, LucideIcon> = {
   SQL: Database,
   Motion: Spline,
-  "Drizzle ORM": Table2,
   ESP32: Cpu,
   Playwright: Drama,
 };
@@ -20,7 +19,7 @@ const PALE = "light:brightness-75";
 
 /**
  * Plain black logos are inverted on dark, never a coloured one. DIM lifts dark blues on dark, PALE
- * deepens light tints on white. Java has a wide empty border.
+ * deepens light tints on white. Java and Drizzle have a wide empty border.
  */
 const ICON_FIXES: Record<string, string | undefined> = {
   "Next.js": BLACK,
@@ -32,6 +31,7 @@ const ICON_FIXES: Record<string, string | undefined> = {
   MySQL: DIM,
   Netlify: DIM,
   Java: `scale-150 ${DIM}`,
+  "Drizzle ORM": "scale-150 light:brightness-60",
   React: PALE,
   "Tailwind CSS": PALE,
   "Node.js": PALE,

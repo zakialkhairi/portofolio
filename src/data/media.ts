@@ -6,6 +6,7 @@ import esp32SolarBms from "@/images/projects/esp32-solar-bms.svg";
 import finproKemjar from "@/images/projects/finpro-kemjar.svg";
 import lintara from "@/images/projects/lntara.png";
 import multimodalRoute from "@/images/projects/multimodal-route.svg";
+import drizzle from "@/images/stacks/backend-data/drizzle.png";
 import express from "@/images/stacks/backend-data/express.png";
 import mysql from "@/images/stacks/backend-data/mysql.png";
 import nodejs from "@/images/stacks/backend-data/nodejs.png";
@@ -74,6 +75,7 @@ export const STACK_ICONS: ImageMap = {
   MySQL: mysql,
   SQLite: sqlite,
   "Redis (Upstash)": redis,
+  "Drizzle ORM": drizzle,
   Postman: postman,
   Ubuntu: ubuntu,
   "Kali Linux": kali,
