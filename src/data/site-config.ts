@@ -47,9 +47,11 @@ export const about = {
   ],
 };
 
+/** section is the id each link stands for, used by the header as data-section-link. */
 export const navItems = [
-  { label: "HOME", href: "/" },
-  { label: "PROJECTS", href: "/projects" },
-  { label: "STACK", href: "/#stack" },
-  { label: "NOTES", href: "/#notes" },
+  { label: "Home", href: "/", section: "hero" },
+  { label: "Projects", href: "/projects", section: "projects" },
+  { label: "Stack", href: "/#stack", section: "stack" },
+  { label: "Experience", href: "/#experience", section: "experience" },
+  { label: "Notes", href: "/#notes", section: "notes" },
 ];

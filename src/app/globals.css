@@ -1,131 +1,88 @@
 @import "tailwindcss";
 
+/* Token sources and reasons: docs/FIGMA_TOKENS_EXTRACTED.md */
+
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg: #09090b;                 /* Zinc 950: primary drafting canvas */
-  --surface: #111113;            /* Subtle secondary module fill */
-  --surface-elevated: #18181b;   /* Zinc 900: interactive cards, dialogs, chips */
-  --surface-hover: #202024;      /* Hover / pressed surface step */
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-elevated: #18181b;
 
-  /* Typography */
-  --fg: #fafafa;                 /* Zinc 50: headings & primary emphasis */
-  --fg-secondary: #d4d4d8;       /* Zinc 300: body paragraphs */
-  --fg-muted: #a1a1aa;           /* Zinc 400: summaries & secondary labels */
-  --fg-subtle: #8a8a94;          /* Calibrated CAD metadata, dates, coordinates (>= 5.18:1 AA) */
+  --fg: #f4f4f5;
+  --fg-secondary: #d4d4d8;
+  --fg-muted: #a1a1aa;
+  /* zinc-500 is only 4.12:1 on --bg. This is the closest step that passes AA on all surfaces. */
+  --fg-subtle: #82828c;
 
-  /* Hairlines & Interactive Boundaries */
-  --border-edge: #27272a;        /* Zinc 800: 1px structural framing & dividers (non-interactive) */
-  --border-subtle: #1f1f23;      /* Inner tabular row separators */
-  --border-interactive: #6b6b76; /* Control outlines, inputs, buttons (>= 3.37:1 WCAG 1.4.11) */
-  --focus-ring: #e4e4e7;         /* High-contrast keyboard focus outline (15.68:1) */
+  /* rgba(255, 255, 255, 0.08) flattened on --bg, so crossing lines do not add up to brighter dots. */
+  --edge: #1c1c1f;
+  --edge-strong: #3f3f46;
+  --pattern-fg: rgba(255, 255, 255, 0.055);
 
-  /* 45-Degree Diagonal Hatch */
-  --hatch-line: rgba(255, 255, 255, 0.065);
-  --hatch-bg: #09090b;
+  --status: #34d399;
+  --focus-ring: #e4e4e7;
 
-  /* Single Functional Accent (Status Only) */
-  --accent-status: #34d399;      /* Availability & live state (10.35:1 on --bg; 9.05:1 on badge bg) */
-  --accent-status-bg: rgba(52, 211, 153, 0.10);
-  --accent-warn: #f59e0b;        /* Security lab tag only (9.26:1 on --bg) */
-  --accent-danger: #f87171;      /* Error state text only (7.19:1 on --bg) */
-
-  /* Solid Inverted Primary CTA */
-  --btn-primary-bg: #fafafa;
-  --btn-primary-fg: #09090b;
-  --btn-primary-hover: #e4e4e7;
-
-  /* Sticky Nav Frosted Surface (Single Allowed Glass Element, R-10) */
-  --nav-backdrop: rgba(9, 9, 11, 0.86);
-
-  /* Z-Index Scale */
-  --z-fx: 0;
-  --z-content: 10;
-  --z-ruler: 20;
-  --z-nav: 30;
-  --z-overlay: 40;
-  --z-command: 50;
-  --z-intro: 60;
+  /* Contribution graph, none to most */
+  --level-0: #161618;
+  --level-1: #2c2c31;
+  --level-2: #4a4a52;
+  --level-3: #73737d;
+  --level-4: #a9a9b3;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces */
   --bg: #ffffff;
   --surface: #fafafa;
   --surface-elevated: #f4f4f5;
-  --surface-hover: #e4e4e7;
 
-  /* Typography */
-  --fg: #09090b;
+  --fg: #18181b;
   --fg-secondary: #3f3f46;
   --fg-muted: #52525b;
-  --fg-subtle: #63636e;          /* Calibrated CAD metadata (>= 5.40:1 AA) */
+  --fg-subtle: #6a6a73;
 
-  /* Hairlines & Interactive Boundaries */
-  --border-edge: #e4e4e7;
-  --border-subtle: #f4f4f5;
-  --border-interactive: #71717a; /* Control outlines (>= 4.40:1 WCAG 1.4.11) */
+  /* rgba(0, 0, 0, 0.08) flattened on --bg */
+  --edge: #ebebeb;
+  --edge-strong: #d4d4d8;
+  --pattern-fg: rgba(0, 0, 0, 0.055);
+
+  --status: #047857;
   --focus-ring: #18181b;
 
-  /* 45-Degree Diagonal Hatch */
-  --hatch-line: rgba(9, 9, 11, 0.07);
-  --hatch-bg: #ffffff;
-
-  /* Single Functional Accent (Status Only) */
-  --accent-status: #047857;      /* Availability & live state (5.48:1 on --bg; 4.83:1 on badge bg) */
-  --accent-status-bg: rgba(4, 120, 87, 0.09);
-  --accent-warn: #b45309;        /* Security lab tag only (5.02:1 on --bg) */
-  --accent-danger: #b91c1c;      /* Error state text only (6.47:1 on --bg) */
-
-  /* Solid Inverted Primary CTA */
-  --btn-primary-bg: #09090b;
-  --btn-primary-fg: #fafafa;
-  --btn-primary-hover: #27272a;
-
-  /* Sticky Nav Frosted Surface */
-  --nav-backdrop: rgba(255, 255, 255, 0.86);
+  --level-0: #f1f1f3;
+  --level-1: #d9d9de;
+  --level-2: #b0b0b9;
+  --level-3: #7f7f89;
+  --level-4: #4a4a52;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-surface-hover: var(--surface-hover);
 
   --color-fg: var(--fg);
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
 
-  --color-edge: var(--border-edge);
-  --color-edge-subtle: var(--border-subtle);
-  --color-edge-interactive: var(--border-interactive);
-  --color-focus-ring: var(--focus-ring);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-status: var(--status);
 
-  --color-status: var(--accent-status);
-  --color-status-bg: var(--accent-status-bg);
-  --color-warn: var(--accent-warn);
-  --color-danger: var(--accent-danger);
+  --color-level-0: var(--level-0);
+  --color-level-1: var(--level-1);
+  --color-level-2: var(--level-2);
+  --color-level-3: var(--level-3);
+  --color-level-4: var(--level-4);
 
-  --color-btn-primary-bg: var(--btn-primary-bg);
-  --color-btn-primary-fg: var(--btn-primary-fg);
-  --color-btn-primary-hover: var(--btn-primary-hover);
-
-  --font-display: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-
-  --radius-none: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-full: 9999px;
 }
 
 @layer base {
@@ -133,9 +90,9 @@
     background-color: var(--bg);
     color: var(--fg);
     scroll-behavior: smooth;
-    scroll-padding-top: 3.5rem; /* sticky nav height */
+    scroll-padding-top: 3.5rem; /* sticky header height */
     scrollbar-width: thin;
-    scrollbar-color: var(--border-interactive) var(--bg);
+    scrollbar-color: var(--edge-strong) var(--bg);
   }
 
   ::selection {
@@ -143,28 +100,15 @@
     color: var(--bg);
   }
 
-  /* Antislop R-39: explicit pointer affordance on all enabled controls */
   a[href],
-  button:not(:disabled),
-  summary,
-  select:not(:disabled),
-  label[for],
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [role="tab"]:not([aria-disabled="true"]),
-  [role="switch"]:not([aria-disabled="true"]) {
+  button:not(:disabled) {
     cursor: pointer;
   }
 
-  button:disabled,
-  select:disabled,
-  input:disabled,
-  [aria-disabled="true"] {
+  button:disabled {
     cursor: not-allowed;
   }
 
-  /* Antislop R-32: high-contrast visible focus indicator across both themes */
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
@@ -185,149 +129,109 @@
   }
 }
 
-/* Shared inner padding of the content rail. */
-@utility gutter {
-  padding-inline: 1rem;
+/*
+ * Solid 1px rules across the whole viewport, drawn from inside the centred column.
+ * The layout wrapper clips the x axis, because 100vw includes the scrollbar.
+ */
+@utility screen-line-before {
+  position: relative;
 
-  @variant md {
-    padding-inline: 1.5rem;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 1px;
+    background-color: var(--edge);
+    pointer-events: none;
   }
+}
 
-  @variant xl {
-    padding-inline: 2rem;
+@utility screen-line-after {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 1px;
+    background-color: var(--edge);
+    pointer-events: none;
+  }
+}
+
+/* 45 degree hatch. Fills its own box only, so it always stays between the column rails. */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+/* 44px touch target on touch screens, compact with a mouse. */
+@utility tap {
+  @media (pointer: coarse) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
 }
 
 @layer components {
-  .hatch-fill,
-  .hatch-divider {
-    background-color: var(--hatch-bg);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--hatch-line) 0 1px,
-      transparent 1px 8px
-    );
+  .title-page {
+    @apply text-2xl leading-tight font-medium tracking-[-0.02em] text-balance text-fg sm:text-[1.75rem];
   }
 
-  /* 45-degree section cut between modules. Height includes both 1px rules. */
-  .hatch-divider {
-    height: 1.5rem;
-    border-block: 1px solid var(--border-edge);
-
-    @media (width >= 48rem) {
-      height: 2rem;
-    }
+  .title-section {
+    @apply text-lg leading-7 font-medium tracking-[-0.015em] text-fg sm:text-xl;
   }
 
-  /* 7px "+" mark, placed only where a divider crosses the content rail. */
-  .crosshair {
-    width: 7px;
-    height: 7px;
-    background:
-      linear-gradient(var(--fg-subtle) 0 0) center / 7px 1px no-repeat,
-      linear-gradient(var(--fg-subtle) 0 0) center / 1px 7px no-repeat;
+  .title-item {
+    @apply text-[0.9375rem] leading-6 font-medium text-pretty text-fg;
   }
 
-  .cad-label {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--fg-subtle);
+  .body {
+    @apply max-w-[68ch] text-[0.9375rem] leading-relaxed text-pretty text-fg-muted;
   }
 
-  .display-1 {
-    @apply font-display text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-fg;
+  .meta {
+    @apply text-xs leading-5 text-fg-subtle sm:text-[0.8125rem];
   }
 
-  .display-2 {
-    @apply font-display text-[clamp(1.375rem,2.2vw,1.75rem)] leading-[1.18] font-medium tracking-[-0.02em] text-balance text-fg;
-  }
-
-  .title-3 {
-    @apply text-[clamp(1.0625rem,1.3vw,1.1875rem)] leading-[1.3] font-medium tracking-[-0.015em] text-balance text-fg;
-  }
-
-  .prose-body {
-    @apply max-w-[68ch] text-[0.9375rem] leading-[1.65] text-pretty text-fg-secondary md:text-base;
-  }
-
-  .prose-muted {
-    @apply max-w-[68ch] text-sm leading-[1.6] text-pretty text-fg-muted md:text-[0.9375rem];
+  /* Dates and short codes only. */
+  .meta-mono {
+    @apply font-mono text-xs leading-5 text-fg-subtle tabular-nums;
   }
 
   .chip {
-    @apply rounded-xs border border-edge px-2 py-1 font-mono text-xs leading-[1.2] tracking-[0.01em] text-fg-secondary;
+    @apply rounded-md border border-edge bg-surface px-2.5 py-1 text-[0.8125rem] leading-[1.125rem] text-fg-secondary transition-colors duration-150 hover:border-edge-strong hover:bg-surface-elevated hover:text-fg;
+  }
+
+  .tag {
+    @apply rounded-md border border-edge px-2 py-0.5 text-xs leading-4 text-fg-muted;
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-sm border border-edge-interactive px-4 text-sm font-medium text-fg transition-colors duration-150 hover:bg-surface-hover active:bg-surface-elevated;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md border border-edge-strong px-3.5 text-sm font-medium text-fg-secondary transition-colors duration-150 hover:bg-surface-elevated hover:text-fg active:bg-surface;
+    @apply tap;
   }
 
   .btn-primary {
-    @apply border-transparent bg-btn-primary-bg text-btn-primary-fg hover:bg-btn-primary-hover active:bg-btn-primary-bg;
+    @apply border-transparent bg-fg text-bg hover:bg-fg-secondary hover:text-bg active:bg-fg-muted;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors duration-150 hover:bg-surface-elevated hover:text-fg active:bg-surface;
+    @apply tap;
   }
 
   .text-link {
-    @apply inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-muted underline decoration-edge-interactive underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-current active:text-fg-subtle;
-  }
-}
-
-/* Motion layer. .draw traces a path that sets pathLength="1". */
-@layer components {
-  .draw {
-    stroke-dasharray: 1;
-    animation: draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .intro {
-    display: none;
-  }
-
-  html[data-intro="play"] {
-    /* 1.15s hold + 0.24s fade, then out of the way of pointer and keyboard. */
-    .intro {
-      display: flex;
-      animation: intro-out 0.24s linear 1.15s forwards;
-    }
-
-    .intro .draw {
-      animation-duration: 0.45s;
-    }
-
-    .intro-coords {
-      animation: fade-in 0.15s linear 0.75s backwards;
-    }
-
-    .hero-mark .draw {
-      animation-delay: 1.15s;
-    }
-  }
-
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes intro-out {
-    to {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-}
-
-@media print {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
+    @apply text-fg-secondary underline decoration-edge-strong underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-current active:text-fg-muted;
   }
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { LabList, ProjectGrid } from "@/components/sections/projects-section";
+import { LabList, ProjectList } from "@/components/sections/projects-section";
+import { Section, SubSection } from "@/components/shell/section";
 import { categories, type Category, labs, projects } from "@/data/projects";
-import { pad } from "@/lib/pad";
 
 const filters = ["All", ...categories] as const;
 
@@ -15,37 +15,30 @@ export function ProjectsIndex() {
 
   return (
     <>
-      <div role="group" aria-label="Filter by category" className="gutter flex flex-wrap gap-2 pb-8">
+      <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 px-4 pb-6">
         {filters.map((name) => (
           <button
             key={name}
             type="button"
             aria-pressed={filter === name}
             onClick={() => setFilter(name)}
-            className="btn aria-pressed:border-transparent aria-pressed:bg-btn-primary-bg aria-pressed:text-btn-primary-fg"
+            className="btn border-edge text-fg-muted aria-pressed:border-edge-strong aria-pressed:bg-surface-elevated aria-pressed:text-fg"
           >
             {name}
           </button>
         ))}
       </div>
 
-      <h2 className="display-2 gutter pb-5">
-        Flagship projects <Count value={shownProjects.length} />
-      </h2>
-      <ProjectGrid items={shownProjects} />
-
-      <h2 className="display-2 gutter border-t border-edge pt-10 pb-5">
-        Labs & systems <Count value={shownLabs.length} />
-      </h2>
-      {shownLabs.length > 0 ? (
-        <LabList items={shownLabs} />
-      ) : (
-        <p className="prose-muted gutter pb-10">No labs in {filter}. Choose All to see every lab.</p>
-      )}
+      <Section id="flagship" title="Flagship projects" count={shownProjects.length}>
+        <ProjectList items={shownProjects} />
+      </Section>
+      <SubSection id="labs" title="Labs & systems archive" count={shownLabs.length}>
+        {shownLabs.length > 0 ? (
+          <LabList items={shownLabs} />
+        ) : (
+          <p className="body px-4 py-5">No labs in {filter}. Choose All to see every lab.</p>
+        )}
+      </SubSection>
     </>
   );
-}
-
-function Count({ value }: { value: number }) {
-  return <span className="cad-label ml-2 align-middle">[{pad(value)}]</span>;
 }

@@ -1,5 +1,7 @@
 # DESIGN_SPEC.md
 
+> **Superseded for visuals since Phase R1 (2026-12-30).** Colors, type, lines, layout, and motion now follow [`FIGMA_TOKENS_EXTRACTED.md`](FIGMA_TOKENS_EXTRACTED.md). This file stays as the record of the first design.
+
 > **Phase:** Fase 0 (Design & Technical Architecture Specification)
 > **Owner:** Muhammad Zaki Al Khairi (Zaki)
 > **Target Stack:** Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 · `shadcn/ui` · `motion`

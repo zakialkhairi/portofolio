@@ -4,7 +4,6 @@ import { Command } from "cmdk";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 import { toggleTheme } from "@/components/shell/theme-toggle";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
@@ -20,7 +19,6 @@ const sections = [
   ["Notes", "/#notes"],
   ["Contact", "/#contact"],
 ];
-const fxModes = ["off", "snow", "rain", "sand"];
 
 type ItemProps = { children: ReactNode; onSelect: () => void; value?: string };
 
@@ -29,7 +27,7 @@ function Item({ children, onSelect, value }: ItemProps) {
     <Command.Item
       value={value}
       onSelect={onSelect}
-      className="flex min-h-11 cursor-pointer items-center rounded-sm border border-transparent px-3 text-sm text-fg-secondary data-[selected=true]:border-focus-ring data-[selected=true]:bg-surface-hover data-[selected=true]:text-fg"
+      className="flex min-h-10 cursor-pointer items-center rounded-md px-3 text-sm text-fg-muted data-[selected=true]:bg-surface-elevated data-[selected=true]:text-fg data-[selected=true]:inset-ring data-[selected=true]:inset-ring-edge-strong pointer-coarse:min-h-11"
     >
       {children}
     </Command.Item>
@@ -40,7 +38,7 @@ function Group({ heading, children }: { heading: string; children: ReactNode }) 
   return (
     <Command.Group
       heading={heading}
-      className="**:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:text-fg-subtle"
+      className="**:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:text-fg-subtle"
     >
       {children}
     </Command.Group>
@@ -55,7 +53,6 @@ function closeOpenPopovers() {
 
 export function CommandPalette() {
   const router = useRouter();
-  const reduced = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
   const opener = useRef<HTMLElement | null>(null);
@@ -101,26 +98,20 @@ export function CommandPalette() {
     }
   }
 
-  function replayIntro() {
-    try {
-      sessionStorage.removeItem("zaki_intro_seen");
-    } catch {
-      // Storage is blocked: the reload alone shows whatever the boot script allows.
-    }
-    window.location.reload();
-  }
-
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Search and commands"
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-sm px-2 text-xs text-fg-muted transition-colors duration-150 hover:bg-surface-hover hover:text-fg active:bg-surface-elevated"
+        className="tap inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-md text-[0.8125rem] text-fg-subtle transition-colors duration-150 hover:bg-surface-elevated hover:text-fg max-md:w-8 md:border md:border-edge md:bg-surface md:pr-1.5 md:pl-2.5"
       >
-        <Search aria-hidden="true" size={15} strokeWidth={1.65} />
-        <kbd aria-hidden="true" className="font-mono max-md:hidden">
+        <Search aria-hidden="true" className="size-3.5 max-md:size-4" strokeWidth={1.75} />
+        <span className="max-md:sr-only">Search…</span>
+        <kbd
+          aria-hidden="true"
+          className="rounded-sm border border-edge px-1 font-mono text-[0.6875rem] leading-4 max-md:hidden"
+        >
           ⌘K
         </kbd>
       </button>
@@ -129,8 +120,8 @@ export function CommandPalette() {
         open={open}
         onOpenChange={setOpen}
         label="Search and commands"
-        overlayClassName="fixed inset-0 z-(--z-command) bg-bg/80"
-        contentClassName="fixed top-[12dvh] left-1/2 z-(--z-command) w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 border border-edge-interactive bg-bg text-fg"
+        overlayClassName="fixed inset-0 z-50 bg-bg/80"
+        contentClassName="fixed top-[12dvh] left-1/2 z-50 w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-lg border border-edge-strong bg-bg text-fg"
       >
         <span role="status" aria-live="polite" className="sr-only">
           {copy === "copied"
@@ -182,19 +173,6 @@ export function CommandPalette() {
                   : "Copy email"}
             </Item>
             <Item onSelect={() => run(toggleTheme)}>Toggle theme</Item>
-            {fxModes
-              .filter((mode) => !reduced || mode === "off")
-              .map((mode) => (
-                <Item
-                  key={mode}
-                  onSelect={() =>
-                    run(() => window.dispatchEvent(new CustomEvent("fx-mode", { detail: mode })))
-                  }
-                >
-                  Ambient FX: {mode.toUpperCase()}
-                </Item>
-              ))}
-            {!reduced && <Item onSelect={() => run(replayIntro)}>Replay FIG_001 intro</Item>}
             <Item onSelect={() => run(() => window.location.assign(siteConfig.social.github))}>
               View GitHub
             </Item>

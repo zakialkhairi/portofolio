@@ -1,5 +1,7 @@
 # HANDOFF_GEMINI.md: serah terima `v1.0-rc`
 
+> **Fase R1 (2026-12-30):** tampilan dirombak. Ruler, FX, SFX, intro `FIG_001`, crosshair, dan reveal di bawah ini sudah dihapus, dan heatmap memakai data asli tanpa token. Acuan visual sekarang: [`FIGMA_TOKENS_EXTRACTED.md`](FIGMA_TOKENS_EXTRACTED.md).
+
 Ditulis 31 Des 2026 di akhir Fase 4. Situs: https://zakialkhairi.vercel.app (auto-deploy dari `main`).
 
 ## Baca dulu

@@ -1,29 +1,43 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fromCalendar, sampleDays } from "./contributions.ts";
+import { fromCalendar, lastWeeks, placeholderDays } from "./contributions.ts";
 
-test("fromCalendar keeps the last 52 weeks and maps levels", () => {
-  const weeks = Array.from({ length: 53 }, (_, week) => ({
-    contributionDays: Array.from({ length: week === 52 ? 3 : 7 }, () => ({
-      date: `week-${week}`,
-      contributionCount: week,
-      contributionLevel: week === 52 ? "FOURTH_QUARTILE" : "UNKNOWN",
-    })),
-  }));
-  const days = fromCalendar(weeks);
-  assert.equal(days.length, 51 * 7 + 3);
-  assert.equal(days[0].date, "week-1");
-  assert.equal(days[0].level, 0);
-  assert.deepEqual(days.at(-1), { date: "week-52", count: 52, level: 4 });
+const DAY_MS = 86_400_000;
+
+test("fromCalendar flattens weeks and maps levels", () => {
+  const day = (date, contributionCount, contributionLevel) => ({ date, contributionCount, contributionLevel });
+  const days = fromCalendar([
+    { contributionDays: [day("2026-12-26", 0, "UNKNOWN")] },
+    { contributionDays: [day("2026-12-27", 9, "FOURTH_QUARTILE")] },
+  ]);
+  assert.deepEqual(days, [
+    { date: "2026-12-26", count: 0, level: 0 },
+    { date: "2026-12-27", count: 9, level: 4 },
+  ]);
 });
 
-test("sampleDays starts on a Sunday, ends today, and carries no counts", () => {
+test("lastWeeks keeps 52 Sunday-first columns and the last day", () => {
+  for (const today of ["2026-12-27", "2026-12-30", "2027-01-02"]) {
+    const year = Array.from({ length: 371 }, (_, index) => ({
+      date: new Date(Date.parse(today) - (370 - index) * DAY_MS).toISOString().slice(0, 10),
+      count: 1,
+      level: 1,
+    }));
+    const days = lastWeeks(year);
+    assert.equal(days.at(-1).date, today);
+    assert.equal(new Date(days[0].date).getUTCDay(), 0);
+    assert.equal(Math.ceil(days.length / 7), 52);
+  }
+  assert.deepEqual(lastWeeks([]), []);
+});
+
+test("placeholderDays fills the same grid with levels 0 and 1 and no counts", () => {
   for (const today of ["2026-12-27", "2026-12-29", "2027-01-02"]) {
-    const days = sampleDays(new Date(`${today}T23:00:00Z`));
+    const days = placeholderDays(new Date(`${today}T23:00:00Z`));
     assert.equal(days.at(-1).date, today);
     assert.equal(new Date(days[0].date).getUTCDay(), 0);
     assert.equal(Math.ceil(days.length / 7), 52);
     assert.ok(days.every((day) => day.count === null));
-    assert.equal(new Set(days.map((day) => day.level)).size, 5);
+    assert.deepEqual([...new Set(days.map((day) => day.level))].sort(), [0, 1]);
   }
 });

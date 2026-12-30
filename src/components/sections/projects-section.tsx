@@ -1,26 +1,34 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { GitHubMark } from "@/components/shell/marks";
+import { Section, SubSection } from "@/components/shell/section";
 import { labs, type LabItem, type Project, projects, type ProjectStatus } from "@/data/projects";
 import { pad } from "@/lib/pad";
 
-const MAX_TAGS = 4;
+const MAX_TAGS = 5;
+
+const STATUS_LABELS: Record<ProjectStatus, string> = {
+  ACTIVE: "Live",
+  DEPLOYED: "Deployed",
+  COMPLETED: "Completed",
+};
 
 export const projectCode = (project: Project) => `PRJ-${pad(projects.indexOf(project) + 1)}`;
 
 export function StatusTag({ status }: { status: ProjectStatus }) {
   return (
-    <span className={`cad-label ${status === "COMPLETED" ? "text-fg-muted" : "text-status"}`}>
-      {status}
+    <span className={`tag shrink-0 ${status === "ACTIVE" ? "text-status" : ""}`}>
+      {STATUS_LABELS[status]}
     </span>
   );
 }
 
-export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+function IconLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  // Sits above the stretched title link of its row.
   return (
-    <a href={href} className="text-link">
+    <a href={href} aria-label={label} className="icon-btn relative z-10">
       {children}
-      <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.65} />
     </a>
   );
 }
@@ -30,12 +38,12 @@ function Tags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.slice(0, MAX_TAGS).map((item) => (
-        <li key={item} className="chip">
+        <li key={item} className="tag">
           {item}
         </li>
       ))}
       {hidden > 0 && (
-        <li className="chip text-fg-subtle">
+        <li className="tag text-fg-subtle">
           +{hidden}
           <span className="sr-only"> more</span>
         </li>
@@ -44,63 +52,50 @@ function Tags({ items }: { items: string[] }) {
   );
 }
 
-type CardProps = { project: Project; lead?: boolean; step?: number };
-
-export function ProjectCard({ project, lead = false, step = 0 }: CardProps) {
-  const { slug, title, category, status, summary, stack, architecture, liveUrl, repoUrl } = project;
-
+export function ProjectList({ items }: { items: Project[] }) {
   return (
-    <li className={`bg-bg ${lead ? "md:col-span-2 md:grid md:grid-cols-[1fr_17rem]" : "flex"}`}>
-      <article className="gutter flex w-full flex-col py-6" data-reveal={step}>
-        <div className="cad-label flex flex-wrap gap-x-4">
-          <span>{projectCode(project)}</span>
-          <span>{category}</span>
-          {status && <StatusTag status={status} />}
-        </div>
-        <h3 className={lead ? "display-2 mt-4" : "title-3 mt-4"}>{title}</h3>
-        <p className="prose-muted mt-2 mb-5">{summary}</p>
-        <Tags items={stack} />
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
-          <Link href={`/projects/${slug}`} className="btn">
-            Project details<span className="sr-only">: {title}</span>
-          </Link>
-          {liveUrl && <ExternalLink href={liveUrl}>Live site</ExternalLink>}
-          {repoUrl && <ExternalLink href={repoUrl}>Source</ExternalLink>}
-        </div>
-      </article>
-      {lead && (
-        <div className="gutter border-edge py-6 max-md:border-t md:border-l md:px-6">
-          <FlowDiagram steps={architecture.flow} />
-        </div>
-      )}
-    </li>
-  );
-}
-
-export function FlowDiagram({ steps }: { steps: string[] }) {
-  return (
-    <ol className="font-mono text-[0.8125rem] leading-snug text-fg-secondary">
-      {steps.map((step, index) => (
-        <li key={step}>
-          {index > 0 && (
-            <svg width="9" height="20" aria-hidden="true" className="ml-4 fill-none stroke-edge-interactive">
-              <path d="M4.5 0V19M1 15.5L4.5 19L8 15.5" />
-            </svg>
-          )}
-          <span className="block border border-edge px-3 py-2">{step}</span>
+    <ul className="divide-y divide-edge">
+      {items.map(({ slug, title, year, status, summary, stack, liveUrl, repoUrl }) => (
+        <li
+          key={slug}
+          className="group relative px-4 py-4 transition-colors duration-150 hover:bg-surface sm:py-5"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 py-1">
+              <h3 className="title-item">
+                <Link
+                  href={`/projects/${slug}`}
+                  className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--focus-ring)"
+                >
+                  {title}
+                </Link>
+              </h3>
+              {status && <StatusTag status={status} />}
+            </div>
+            <div className="flex min-h-8 shrink-0 items-center">
+              {liveUrl && (
+                <IconLink href={liveUrl} label={`${title}, live site`}>
+                  <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                </IconLink>
+              )}
+              {repoUrl && (
+                <IconLink href={repoUrl} label={`${title}, source on GitHub`}>
+                  <GitHubMark className="size-3.5" />
+                </IconLink>
+              )}
+              <span className="meta-mono ml-2">{year}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="ml-3 size-4 text-fg-subtle transition-colors duration-150 group-hover:text-fg"
+                strokeWidth={1.75}
+              />
+            </div>
+          </div>
+          <p className="mt-1 mb-3 max-w-[68ch] text-sm leading-relaxed text-pretty text-fg-muted">
+            {summary}
+          </p>
+          <Tags items={stack} />
         </li>
-      ))}
-    </ol>
-  );
-}
-
-export function ProjectGrid({ items }: { items: Project[] }) {
-  // An odd count gives the first card the full width, so the grid never leaves a hole.
-  const hasLead = items.length % 2 === 1;
-  return (
-    <ul className="grid gap-px border-t border-edge bg-edge md:grid-cols-2">
-      {items.map((project, index) => (
-        <ProjectCard key={project.slug} project={project} lead={hasLead && index === 0} step={index % 2} />
       ))}
     </ul>
   );
@@ -108,21 +103,43 @@ export function ProjectGrid({ items }: { items: Project[] }) {
 
 export function LabList({ items }: { items: LabItem[] }) {
   return (
-    <ul className="divide-y divide-edge border-t border-edge">
-      {items.map((lab, index) => (
-        <li key={lab.title} data-reveal={index} className="gutter grid gap-x-6 gap-y-2 py-5 md:grid-cols-[4rem_1fr_10rem]">
-          <span className="cad-label leading-6">LAB-{pad(labs.indexOf(lab) + 1)}</span>
-          <div>
-            <h3 className="title-3">{lab.title}</h3>
-            <p className="cad-label mt-1">
-              {lab.focus}, {lab.period}
-            </p>
-            <p className="prose-muted mt-2">{lab.summary}</p>
-            {lab.repoUrl && <ExternalLink href={lab.repoUrl}>Source</ExternalLink>}
+    <ul className="divide-y divide-edge">
+      {items.map((lab) => (
+        <li key={lab.title} className="px-4 py-3.5">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <span className="meta-mono">LAB-{pad(labs.indexOf(lab) + 1)}</span>
+            <h3 className="text-sm leading-6 font-medium text-fg">{lab.title}</h3>
+            <span className="meta-mono max-sm:w-full sm:ml-auto">{lab.period}</span>
           </div>
-          <span className="cad-label leading-6 md:text-right">{lab.stack.join(", ")}</span>
+          <p className="mt-0.5 max-w-[76ch] text-[0.8125rem] leading-5 text-pretty text-fg-muted">
+            {lab.summary}
+          </p>
+          <p className="mt-1 text-xs leading-5 text-fg-subtle">
+            {lab.focus} · {lab.stack.join(", ")}
+            {lab.repoUrl && (
+              <>
+                {" · "}
+                <a href={lab.repoUrl} className="text-link">
+                  Source<span className="sr-only"> of {lab.title}</span>
+                </a>
+              </>
+            )}
+          </p>
         </li>
       ))}
     </ul>
+  );
+}
+
+export function ProjectsSection() {
+  return (
+    <>
+      <Section id="projects" title="Projects" count={projects.length}>
+        <ProjectList items={projects} />
+      </Section>
+      <SubSection id="labs" title="Labs & systems archive" count={labs.length}>
+        <LabList items={labs} />
+      </SubSection>
+    </>
   );
 }

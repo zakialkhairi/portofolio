@@ -1,46 +1,14 @@
 import { ImageResponse } from "next/og";
-import { labs, projects } from "@/data/projects";
-import { notes } from "@/data/notes";
 import { siteConfig } from "@/data/site-config";
 
 export const alt = `${siteConfig.name} · Computer Engineering, Universitas Indonesia`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-function Crosshair({ top, left }: { top: number; left: number }) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: top - 7,
-        left: left - 7,
-        width: 15,
-        height: 15,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          width: 15,
-          height: 1,
-          backgroundColor: "#8a8a94",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          width: 1,
-          height: 15,
-          backgroundColor: "#8a8a94",
-        }}
-      />
-    </div>
-  );
-}
+const EDGE = "1px solid #27272a";
+const RAIL = 96;
 
+/** Same grid as the site: two rails, and rules that cross the whole width. */
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -48,137 +16,72 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          backgroundColor: "#09090b",
-          color: "#fafafa",
           display: "flex",
+          flexDirection: "column",
           position: "relative",
-          padding: 40,
+          backgroundColor: "#09090b",
+          color: "#f4f4f5",
           fontFamily: "Geist, sans-serif",
         }}
       >
-        <Crosshair top={40} left={40} />
-        <Crosshair top={40} left={1160} />
-        <Crosshair top={590} left={40} />
-        <Crosshair top={590} left={1160} />
+        <div style={{ position: "absolute", top: 0, bottom: 0, left: RAIL, borderLeft: EDGE }} />
+        <div style={{ position: "absolute", top: 0, bottom: 0, right: RAIL, borderRight: EDGE }} />
 
         <div
           style={{
-            width: "100%",
-            height: "100%",
-            border: "1px solid #27272a",
+            height: 120,
+            padding: `0 ${RAIL + 40}px`,
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: EDGE,
           }}
         >
-          {/* Top CAD header strip */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "20px 36px",
-              borderBottom: "1px solid #27272a",
-              fontSize: 16,
-              letterSpacing: "0.08em",
-              color: "#8a8a94",
-            }}
+          <svg
+            width="87"
+            height="40"
+            viewBox="0 0 104 48"
+            fill="none"
+            stroke="#a1a1aa"
+            strokeWidth="5"
+            strokeMiterlimit="10"
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <svg
-                width="44"
-                height="20"
-                viewBox="0 0 104 48"
-                fill="none"
-                stroke="#fafafa"
-                strokeWidth="7"
-                strokeMiterlimit="10"
-              >
-                <path d="M4 7H40L8 41H44" />
-                <path d="M59 4V44" />
-                <path d="M98 5L62 27" />
-                <path d="M74 20L98 43" />
-              </svg>
-              <span>FIG_OG // REV_01</span>
-            </div>
-            <span>6.36° S · 106.82° E · UTC+7</span>
-          </div>
+            <path d="M4 6.5H40L8 41.5H44" />
+            <path d="M59 4V44" />
+            <path d="M98 5L62 27" />
+            <path d="M74 20L98 43" />
+          </svg>
+        </div>
 
-          {/* Main typographic sheet */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              padding: "0 48px",
-              gap: 18,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                alignSelf: "flex-start",
-                gap: 10,
-                padding: "8px 16px",
-                borderRadius: 9999,
-                backgroundColor: "rgba(52, 211, 153, 0.12)",
-                color: "#34d399",
-                fontSize: 18,
-              }}
-            >
-              <div
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 9999,
-                  backgroundColor: "#34d399",
-                }}
-              />
-              <span>{siteConfig.availability}</span>
-            </div>
+        <div
+          style={{
+            flex: 1,
+            padding: `0 ${RAIL + 40}px`,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+          }}
+        >
+          <div style={{ fontSize: 68, lineHeight: 1.1, letterSpacing: "-0.02em" }}>{siteConfig.name}</div>
+          <div style={{ marginTop: 20, fontSize: 30, color: "#a1a1aa" }}>{siteConfig.role}</div>
+          <div style={{ marginTop: 8, fontSize: 26, color: "#82828c" }}>Universitas Indonesia</div>
+        </div>
 
-            <div
-              style={{
-                fontSize: 64,
-                lineHeight: 1.08,
-                letterSpacing: "-0.03em",
-                color: "#fafafa",
-              }}
-            >
-              {siteConfig.name}
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 8,
-              }}
-            >
-              <div style={{ fontSize: 28, color: "#d4d4d8" }}>{siteConfig.role}</div>
-              <div style={{ fontSize: 22, color: "#a1a1aa" }}>Universitas Indonesia</div>
-            </div>
-          </div>
-
-          {/* Bottom title block */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "18px 36px",
-              borderTop: "1px solid #27272a",
-              fontSize: 16,
-              letterSpacing: "0.04em",
-              color: "#8a8a94",
-            }}
-          >
-            <span>zakialkhairi.vercel.app</span>
-            <span>
-              {projects.length} Flagship Projects · {labs.length} Labs · {notes.length} Notes
-            </span>
-            <span>SCALE 1:1</span>
+        <div
+          style={{
+            height: 104,
+            padding: `0 ${RAIL + 40}px`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: EDGE,
+            fontSize: 24,
+            color: "#a1a1aa",
+          }}
+        >
+          <span>{new URL(siteConfig.url).host}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ width: 11, height: 11, borderRadius: 9999, backgroundColor: "#34d399" }} />
+            <span>{siteConfig.availability}</span>
           </div>
         </div>
       </div>

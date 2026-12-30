@@ -1,6 +1,6 @@
 export type Level = 0 | 1 | 2 | 3 | 4;
 
-/** count is null in the sample preview, so no invented number can reach the UI. */
+/** count is null in the placeholder grid, so no invented number can reach the UI. */
 export type Day = { date: string; level: Level; count: number | null };
 
 export type CalendarWeek = {
@@ -19,9 +19,9 @@ const LEVELS: Record<string, Level> = {
   FOURTH_QUARTILE: 4,
 };
 
-/** Flattens GitHub's Sunday-first weeks, so index / 7 is the column and index % 7 is the row. */
+/** Flattens the weeks of GitHub's GraphQL calendar. */
 export function fromCalendar(weeks: CalendarWeek[]): Day[] {
-  return weeks.slice(-WEEKS).flatMap(({ contributionDays }) =>
+  return weeks.flatMap(({ contributionDays }) =>
     contributionDays.map(({ date, contributionCount, contributionLevel }) => ({
       date,
       count: contributionCount,
@@ -30,17 +30,26 @@ export function fromCalendar(weeks: CalendarWeek[]): Day[] {
   );
 }
 
-/** Regular diagonal bands: it shows every hatch level and cannot be mistaken for real activity. */
-export function sampleDays(now: Date): Day[] {
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const length = (WEEKS - 1) * 7 + now.getUTCDay() + 1;
+/** Days from the first Sunday of a 52-column grid up to a last day with this UTC weekday. */
+const gridLength = (weekday: number) => (WEEKS - 1) * 7 + weekday + 1;
 
-  return Array.from({ length }, (_, index) => {
-    const band = Math.floor(((Math.floor(index / 7) + (index % 7)) % 20) / 4);
-    return {
-      date: new Date(today - (length - 1 - index) * DAY_MS).toISOString().slice(0, 10),
-      level: band as Level,
-      count: null,
-    };
-  });
+/** Keeps the last 52 Sunday-first weeks, so index / 7 is the column and index % 7 is the row. */
+export function lastWeeks(days: Day[]): Day[] {
+  const last = days.at(-1);
+  return last ? days.slice(-gridLength(new Date(last.date).getUTCDay())) : [];
+}
+
+/** Fixed scatter of about one cell in eight, without a visible repeat. */
+const isScattered = (index: number) => Math.abs(Math.sin((index + 1) * 12.9898) * 43758.5453) % 1 < 0.12;
+
+/** Quiet grid for when GitHub cannot be reached: levels 0 and 1 only, and no counts. */
+export function placeholderDays(now: Date): Day[] {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const length = gridLength(now.getUTCDay());
+
+  return Array.from({ length }, (_, index) => ({
+    date: new Date(today - (length - 1 - index) * DAY_MS).toISOString().slice(0, 10),
+    level: isScattered(index) ? 1 : 0,
+    count: null,
+  }));
 }

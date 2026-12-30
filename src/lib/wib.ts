@@ -1,7 +1,8 @@
 const WIB_OFFSET_MINUTES = 7 * 60;
 
+/** HH:mm in UTC+7. */
 export function formatWib(epochSeconds: number): string {
-  return new Date((epochSeconds + WIB_OFFSET_MINUTES * 60) * 1000).toISOString().slice(11, 19);
+  return new Date((epochSeconds + WIB_OFFSET_MINUTES * 60) * 1000).toISOString().slice(11, 16);
 }
 
 /** Takes the value of `Date#getTimezoneOffset()`: minutes from local time to UTC, negative east of UTC. */

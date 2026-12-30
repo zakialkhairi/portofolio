@@ -49,7 +49,6 @@ Jalankan verifikasi berikut pada build produksi lokal (`pnpm build && pnpm start
 - [ ] **Mobile `390px` & Desktop `1440px`:** nol horizontal overflow (`scrollWidth <= innerWidth`), gelap dan terang terbaca jelas, semua tombol/tautan >= `44px`.
 - [ ] **Command Palette (`⌘K` / `Ctrl+K`):** terbuka lewat shortcut dan tombol search, tidak tertutup menu mobile bila menu sedang terbuka, panah atas/bawah, Enter, dan `Esc` bekerja dan mengembalikan fokus.
 - [ ] **Intro `FIG_001`:** muncul sekali per sesi, tombol `SKIP [ESC]` dan tombol `Escape` menutup seketika, tidak menghalangi interaksi setelah selesai, dan dilewati otomatis pada `prefers-reduced-motion: reduce`.
-- [ ] **Ambient FX:** default `OFF` saat load pertama (nol `<canvas>` di DOM dan nol `requestAnimationFrame` aktif); `SNOW / RAIN / SAND`, `SPD`, `WIPE`, dan `SFX` hanya aktif saat dipilih pengunjung.
 - [ ] **Lighthouse (pada URL live Vercel):** cek Mobile & Desktop untuk Performance, Accessibility, Best Practices, dan SEO (target >= 95 di semua kategori).
 
 ---
@@ -64,7 +63,7 @@ Jalankan verifikasi berikut pada build produksi lokal (`pnpm build && pnpm start
    ```
 2. Pantau status build di **Vercel Dashboard -> Deployments** untuk project `zakialkhairi`.
 3. Pastikan environment variables terpasang di **Settings -> Environment Variables**:
-   - `GITHUB_TOKEN`: GitHub token read-only (`read:user`) untuk CAD Heatmap live.
+   - `GITHUB_TOKEN`: GitHub token read-only (`read:user`) untuk grafik kontribusi. Opsional: tanpa token, situs memakai API publik.
    - `NEXT_PUBLIC_SITE_URL`: `https://zakialkhairi.vercel.app` (ubah ketika memakai custom domain).
 4. Setelah menambah atau mengubah environment variable, klik **Redeploy** pada deployment terbaru.
 

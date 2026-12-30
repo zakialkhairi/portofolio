@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ProjectsIndex } from "@/components/sections/projects-index";
-import { HatchDivider } from "@/components/shell/hatch-divider";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,17 +10,14 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" tabIndex={-1} className="-mt-px outline-none">
-      <HatchDivider label="INDEX" />
-      <div className="mx-auto max-w-3xl">
-        <h1 className="display-1 gutter pt-10 pb-3 md:pt-14">Projects</h1>
-        <p className="prose-body gutter pb-6">
-          Five flagship builds, each with its own detail sheet, and four smaller labs from
-          coursework.
+    <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+      <div className="px-4 pt-8 pb-5">
+        <h1 className="title-page">Projects</h1>
+        <p className="body mt-2">
+          Five flagship builds, each with its own page, and four smaller labs from coursework.
         </p>
-        <ProjectsIndex />
       </div>
-      <HatchDivider />
+      <ProjectsIndex />
     </main>
   );
 }

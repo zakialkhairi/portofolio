@@ -17,7 +17,7 @@ function buildIndexMarkdown(): string {
   const siteUrl = getSiteUrl();
 
   const stackSection = stack
-    .map((group, index) => `- **${pad(index + 1)} // ${group.name}:** ${group.items.join(", ")}`)
+    .map((group) => `- **${group.name}:** ${group.items.join(", ")}`)
     .join("\n");
 
   const experienceSection = experience

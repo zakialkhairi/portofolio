@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
-import { AmbientFxBar } from "@/components/motion/ambient-fx-bar";
-import { DraftingIntro } from "@/components/motion/drafting-intro";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { SpecReveal } from "@/components/motion/spec-reveal";
-import { BlueprintFooter } from "@/components/shell/blueprint-footer";
-import { SiteFrame } from "@/components/shell/site-frame";
-import { SysNav } from "@/components/shell/sys-nav";
+import { SiteFooter } from "@/components/shell/site-footer";
+import { SiteHeader } from "@/components/shell/site-header";
 import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -68,9 +64,6 @@ const personJsonLd = {
 // Runs before first paint so a saved light theme never flashes dark.
 const themeBootScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
 
-// Also before first paint: play the FIG_001 intro once per session, never under reduced motion.
-const introBootScript = `try{if(!sessionStorage.getItem("zaki_intro_seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("zaki_intro_seen","1");document.documentElement.dataset.intro="play"}}catch{}`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -82,7 +75,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -93,19 +85,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-1.5 focus:left-1.5 focus:z-(--z-overlay) focus:inline-flex focus:h-11 focus:items-center focus:rounded-sm focus:bg-btn-primary-bg focus:px-4 focus:text-sm focus:font-medium focus:text-btn-primary-fg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-1.5 focus:left-1.5 focus:z-40 focus:inline-flex focus:h-11 focus:items-center focus:rounded-md focus:bg-fg focus:px-4 focus:text-sm focus:font-medium focus:text-bg"
         >
           Skip to main content
         </a>
         <MotionProvider>
-          <DraftingIntro />
-          <SiteFrame>
-            <SysNav />
-            {children}
-            <BlueprintFooter />
-          </SiteFrame>
-          <AmbientFxBar />
-          <SpecReveal />
+          <div className="flex min-h-dvh flex-col overflow-x-clip">
+            <SiteHeader />
+            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
+              {children}
+              <SiteFooter />
+            </div>
+          </div>
         </MotionProvider>
       </body>
     </html>
