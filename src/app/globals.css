@@ -212,6 +212,53 @@
   }
 }
 
+/* Command palette and toast. Radix keeps the dialog mounted until the closing animation ends. */
+.cmdk-overlay[data-state="open"] {
+  animation: fade-in 0.15s ease-out;
+}
+
+.cmdk-overlay[data-state="closed"] {
+  animation: fade-out 0.15s ease-in forwards;
+}
+
+.cmdk-panel[data-state="open"] {
+  animation: pop-in 0.15s ease-out;
+}
+
+.cmdk-panel[data-state="closed"] {
+  animation: pop-out 0.15s ease-in forwards;
+}
+
+.toast {
+  animation: fade-in 0.15s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
 /* 44px touch target on touch screens, compact with a mouse. */
 @utility tap {
   @media (pointer: coarse) {

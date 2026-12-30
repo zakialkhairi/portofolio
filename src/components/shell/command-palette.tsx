@@ -4,6 +4,7 @@ import { Command } from "cmdk";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toggleTheme } from "@/components/shell/theme-toggle";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
@@ -16,6 +17,8 @@ const sections = [
   ["Labs", "/#labs"],
   ["Stack", "/#stack"],
   ["Experience", "/#experience"],
+  ["Education", "/#education"],
+  ["Certifications", "/#certifications"],
   ["Notes", "/#notes"],
   ["Contact", "/#contact"],
 ];
@@ -54,7 +57,7 @@ function closeOpenPopovers() {
 export function CommandPalette() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
+  const [toast, setToast] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -74,7 +77,6 @@ export function CommandPalette() {
     closeOpenPopovers();
     opener.current = document.activeElement as HTMLElement | null;
     return () => {
-      setCopy("idle");
       setTimeout(() => opener.current?.focus({ preventScroll: true }));
     };
   }, [open]);
@@ -88,13 +90,19 @@ export function CommandPalette() {
     if (!scrollInPage(href)) router.push(href);
   }
 
-  // Stays open, so the result is visible and announced via the live region.
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), 3000);
+    return () => clearTimeout(id);
+  }, [toast]);
+
   async function copyEmail() {
+    setOpen(false);
     try {
       await navigator.clipboard.writeText(siteConfig.email);
-      setCopy("copied");
+      setToast("Email copied");
     } catch {
-      setCopy("failed");
+      setToast(`Copy failed. The address is ${siteConfig.email}`);
     }
   }
 
@@ -116,20 +124,29 @@ export function CommandPalette() {
         </kbd>
       </button>
 
+      {/* Always mounted, so screen readers announce the change. */}
+      <span role="status" className="sr-only">
+        {toast}
+      </span>
+      {/* Portal: the header's backdrop blur would otherwise trap a fixed child. */}
+      {toast &&
+        createPortal(
+          <p
+            aria-hidden="true"
+            className="toast fixed bottom-4 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-md border border-edge-strong bg-surface-elevated px-3 py-2 text-sm text-fg"
+          >
+            {toast}
+          </p>,
+          document.body,
+        )}
+
       <Command.Dialog
         open={open}
         onOpenChange={setOpen}
         label="Search and commands"
-        overlayClassName="fixed inset-0 z-50 bg-bg/80"
-        contentClassName="fixed top-[12dvh] left-1/2 z-50 w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-lg border border-edge-strong bg-bg text-fg"
+        overlayClassName="cmdk-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]"
+        contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-[#0c0c0e] text-fg light:bg-white"
       >
-        <span role="status" aria-live="polite" className="sr-only">
-          {copy === "copied"
-            ? `Copied ${siteConfig.email} to clipboard`
-            : copy === "failed"
-              ? `Copy failed. Email address is ${siteConfig.email}`
-              : ""}
-        </span>
         <Command.Input
           placeholder="Search pages, notes, and actions"
           className="h-12 w-full border-b border-edge bg-transparent px-4 text-base text-fg -outline-offset-2 placeholder:text-fg-subtle"
@@ -164,21 +181,20 @@ export function CommandPalette() {
           </Group>
 
           <Group heading="Actions">
-            {/* A fixed value keeps the item selected while its label changes. */}
             <Item value="Copy email" onSelect={copyEmail}>
-              {copy === "copied"
-                ? "Email copied"
-                : copy === "failed"
-                  ? `Copy failed: ${siteConfig.email}`
-                  : "Copy email"}
+              Copy email
+              <span className="ml-auto truncate pl-3 text-xs text-fg-subtle">{siteConfig.email}</span>
             </Item>
             <Item onSelect={() => run(toggleTheme)}>Toggle theme</Item>
             <Item onSelect={() => run(() => window.location.assign(siteConfig.social.github))}>
-              View GitHub
+              Open GitHub
             </Item>
             <Item onSelect={() => run(() => window.location.assign(siteConfig.social.linkedin))}>
-              View LinkedIn
+              Open LinkedIn
             </Item>
+            {/* A text file from a route handler, not a page, so the router cannot render it. */}
+            {/* eslint-disable-next-line @next/next/no-location-assign-relative-destination */}
+            <Item onSelect={() => run(() => window.location.assign("/llms.txt"))}>View /llms.txt</Item>
           </Group>
         </Command.List>
       </Command.Dialog>

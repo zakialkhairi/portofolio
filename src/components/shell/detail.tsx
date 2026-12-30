@@ -65,7 +65,11 @@ export function Pager({ label, previous, next }: { label: string; previous?: Pag
   return (
     <>
       <PanelSeparator />
-      <nav aria-label={label} className="grid divide-edge max-sm:divide-y sm:grid-cols-2 sm:divide-x">
+      {/* A lone link needs no rule under it: on phones it would double the separator below. */}
+      <nav
+        aria-label={label}
+        className={`grid divide-edge sm:grid-cols-2 sm:divide-x ${previous && next ? "max-sm:divide-y" : ""}`}
+      >
         <PagerLink item={previous} label="Previous" />
         <PagerLink item={next} label="Next" />
       </nav>

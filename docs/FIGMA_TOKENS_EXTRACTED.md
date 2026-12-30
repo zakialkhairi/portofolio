@@ -154,7 +154,7 @@ Design read: personal portfolio for internship recruiters and engineers, in a qu
 - **Dark default with a working light theme (R-21):** technical audience and owner preference.
 - **Lucide icons (R-04):** only where the icon names the fact (place, time, mail, study) or an action.
 - **Arrows (R-08):** `↗` leaves the page, `→` opens a detail page. Buttons that do neither have none.
-- **Blur (R-10):** the sticky header only.
+- **Blur (R-10):** the sticky header, and 2px behind the command palette so the page recedes.
 - **Rows, not cards (R-14):** five projects are read in order, so a list fits better than equal tiles.
 
 ---

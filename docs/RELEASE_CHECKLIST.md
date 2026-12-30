@@ -41,14 +41,14 @@ Jalankan verifikasi berikut pada build produksi lokal (`pnpm build && pnpm start
 - [ ] `GET /index.md` -> HTTP 200, `Content-Type: text/markdown; charset=utf-8`, konsisten dengan `src/data/projects.ts` dan `src/data/notes.ts`, bebas nomor telepon pribadi.
 - [ ] `GET /sitemap.xml` -> HTTP 200, XML valid memuat `/`, `/projects`, 5 `/projects/*`, dan 2 `/notes/*`.
 - [ ] `GET /robots.txt` -> HTTP 200, `Allow: /` dan mengarah ke `Sitemap: https://zakialkhairi.vercel.app/sitemap.xml`.
-- [ ] `GET /opengraph-image` -> HTTP 200, PNG `1200x630`, latar `#09090b`, hairline frame + crosshair CAD, teks terbaca tajam tanpa terpotong.
+- [ ] `GET /opengraph-image` -> HTTP 200, PNG `1200x630`, latar `#09090b`, hairline frame, teks terbaca tajam tanpa terpotong.
 - [ ] View source `/` -> `<script type="application/ld+json">` valid `Person` schema (tanpa `telephone`), `<meta property="og:image">` dan `<meta name="twitter:card" content="summary_large_image">` terpasang.
-- [ ] Alamat tidak valid (mis. `/does-not-exist`) -> HTTP 404 dengan halaman `ERR_404 // SHEET_NOT_FOUND`.
+- [ ] Alamat tidak valid (mis. `/does-not-exist`) -> HTTP 404 dengan halaman "This page does not exist".
 
 ### Viewport, Interaksi & Aksesibilitas
 - [ ] **Mobile `390px` & Desktop `1440px`:** nol horizontal overflow (`scrollWidth <= innerWidth`), gelap dan terang terbaca jelas, semua tombol/tautan >= `44px`.
 - [ ] **Command Palette (`⌘K` / `Ctrl+K`):** terbuka lewat shortcut dan tombol search, tidak tertutup menu mobile bila menu sedang terbuka, panah atas/bawah, Enter, dan `Esc` bekerja dan mengembalikan fokus.
-- [ ] **Intro `FIG_001`:** muncul sekali per sesi, tombol `SKIP [ESC]` dan tombol `Escape` menutup seketika, tidak menghalangi interaksi setelah selesai, dan dilewati otomatis pada `prefers-reduced-motion: reduce`.
+- [ ] **Motion (R2):** reduced motion mematikan geser dan parallax; tanpa JavaScript semua konten tetap tampil.
 - [ ] **Lighthouse (pada URL live Vercel):** cek Mobile & Desktop untuk Performance, Accessibility, Best Practices, dan SEO (target >= 95 di semua kategori).
 
 ---
