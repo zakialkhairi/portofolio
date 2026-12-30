@@ -1,9 +1,12 @@
 # AUDIT_REPORT_V2.md: audit adversarial
 
-Fase R4A, 30 Des 2026. Dua putaran:
+Fase R4A, 30 Des 2026. Tiga putaran:
 
 - **Putaran 1** menguji `972ddd5`, sebelum folder dan file explorer ada. Temuan H-1 sampai H-5.
-- **Putaran 2** menguji `ac49909`, tampilan yang sekarang live. Temuan H-6 sampai H-9, M-5, dan L-9 sampai L-13.
+- **Putaran 2** menguji `ac49909`, saat folder dan file explorer baru ada. Temuan H-6 sampai H-9, M-5, dan L-9 sampai L-13.
+- **Putaran 3** menguji `f6a99f1`, dengan Education akordeon dan motion baru. Isi `src/` sama dengan situs live (`33de8f5`). Temuan M-6 dan L-14 sampai L-16. Tidak ada CRITICAL atau HIGH baru di kode, jadi putaran ini tidak mengubah `src/`.
+
+**Batas putaran 3:** auditnya dikerjakan oleh agen yang juga menulis Education, motion, dan tooltip itu. Hasilnya diambil dari uji, tetapi ini bukan audit pihak kedua.
 
 Nomor baris mengacu ke commit yang diuji pada putaran itu, kecuali ditulis "baru".
 
@@ -11,8 +14,8 @@ Nomor baris mengacu ke commit yang diuji pada putaran itu, kecuali ditulis "baru
 |---|---|---|
 | CRITICAL | 1 | terbuka, butuh tindakan pemilik |
 | HIGH | 9 | 9 diperbaiki, 4 di antaranya pada putaran 2 |
-| MEDIUM | 5 | dicatat |
-| LOW | 13 | dicatat |
+| MEDIUM | 6 | dicatat |
+| LOW | 16 | dicatat |
 
 **Arti severity**
 
@@ -25,7 +28,7 @@ Nomor baris mengacu ke commit yang diuji pada putaran itu, kecuali ditulis "baru
 
 ### C-1. Temuan privasi di luar kode situs (terbuka)
 
-Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik ini. Tidak bisa diselesaikan dengan perubahan kode. Dicek ulang di putaran 2: masih terbuka.
+Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik ini. Tidak bisa diselesaikan dengan perubahan kode. Dicek ulang di putaran 2 dan 3: masih terbuka.
 
 ## HIGH, putaran 2
 
@@ -121,6 +124,7 @@ Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik 
 | M-3 | `src/components/motion/section-reveal.tsx:15` | Di 3G lambat, hero muncul sekitar 2 detik, tetapi isi berikutnya baru terbaca 5,6 detik (7,5 sebelum H-2). Teksnya sudah ada di HTML. |
 | M-4 | `AGENTS.md:3` | Masih menyebut diri "single source of truth" untuk desain lama. Terbuka sejak audit pertama (M-7). |
 | M-5 | `src/data/archive.ts` | Tiga sertifikat berlabel `Verified`, tetapi `credentialUrl` semuanya `null`. Pengunjung tidak bisa memeriksa klaim itu. |
+| M-6 | `src/components/motion/heatmap-wave.tsx:18-31` | Tooltip hari di grafik GitHub menutupi sel di sekitarnya dan tidak bisa ditutup dengan `Esc`, hanya dengan menggeser mouse, scroll, atau klik. Melanggar WCAG 1.4.13 (AA). Terulang di Chrome, WebKit, dan Firefox. Saran: tambahkan listener `keydown` untuk `Escape` di samping listener `scroll`. |
 
 ## LOW
 
@@ -139,6 +143,41 @@ Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik 
 | L-11 | `src/components/shell/command-palette.tsx:108-113` | Membuka folder dari palette menggeser halaman 5px selama sekitar 40 ms, saat dua kunci scroll bertumpuk. |
 | L-12 | `src/components/explorer/portfolio-explorer.tsx:268-270` | Back lalu Forward dengan cepat membuka lagi jendela yang sedang menutup, tetapi fokus tertinggal di `body`. `Tab` tetap masuk ke jendela. |
 | L-13 | `src/components/explorer/portfolio-explorer.tsx:284` | Klik kanan pada latar gelap juga menutup explorer. |
+| L-14 | `src/components/shell/entry.tsx:129` | Siku garis pohon Education tingginya tetap 19px, padahal chip ikut ukuran font browser. Pada font 16px pas; pada 20, 24, dan 32px ujungnya 5, 9,5, dan 18,5px di atas tengah chip. Hanya visual. Saran: tinggi dalam `rem`. |
+| L-15 | `src/components/motion/scroll-progress-bar.tsx:84` | Pil `Education · 83%` muncul mulai 1100px, tetapi lebar kolom ikut ukuran font. Dengan font 20px di layar 1100px, atau 24px di 1280px, pil terpotong 80 sampai 95px di tepi kiri. Pil itu `aria-hidden`, dan nav tetap menandai section aktif. Saran: breakpoint dalam `rem`. |
+| L-16 | `src/components/shell/entry.tsx:68` | Mode kontras tinggi Windows menghapus bagian tegak garis pohon karena memakai `background`, sementara sikunya (border) tetap terlihat. Hiasan saja. |
+
+## Hasil per sumbu, putaran 3
+
+Diukur pada build produksi `f6a99f1` di Chrome 159, kecuali ditulis lain. WebKit dan Firefox dijalankan lewat Playwright di Windows, jadi bukan Safari di perangkat Apple.
+
+| Sumbu | Cek | Hasil |
+|---|---|---|
+| 1. Folder, explorer, Education | `Esc`, `Ctrl+K`, Back, dan kunci scroll di Chrome, WebKit, dan Firefox | Sama di ketiganya. `Ctrl+K` menutup explorer lalu membuka palette, `Esc` hanya menutup yang terbuka, halaman di belakang tidak bergerak |
+| | Pindah folder lalu Back, 16 kali pada kecepatan penuh dan 8 kali pada CPU 4x lebih lambat | Selalu tertutup, 245 sampai 475 ms |
+| | Garis pohon Education di 390, 768, 1440px, tertutup, terbuka, dan ditutup lagi, di tiga mesin | Meleset paling banyak 1px. Pada font browser yang diperbesar: L-14 |
+| | Panel akordeon: `Enter`, `Space`, 7 klik cepat, zoom 400%, jarak teks WCAG 1.4.12 | `aria-expanded` selalu cocok dengan panel, tidak ada teks terpotong |
+| | `Details` di 390px | Layar penuh, hanya kolom Name, baris kedua memuat tipe dan stack |
+| | Suite explorer dan suite palette | 111 dari 111 dan 44 dari 44. Empat cek explorer sempat gagal saat beberapa uji berjalan bersamaan, lalu semuanya lolos saat diulang. Satu di antaranya (Back) diperiksa 24 kali, lihat baris di atas |
+| 2. Overflow | 13 lebar, 4 halaman, scrollbar 0, 10, dan 15px | 0 overflow (52 dari 52). Subhalaman di WebKit dan Firefox juga 0 |
+| | Garis dobel dari piksel | 0 (30 dari 30) |
+| 3. Hydration | Mode dev, 29 kasus zona waktu, bahasa, tema, dan reduced motion | 0 peringatan hydration atau `useScroll`. Konsol WebKit dan Firefox bersih |
+| | Jam WIB | Berisi begitu React aktif, 0,4 sampai 0,8 detik di WebKit dan Firefox |
+| 4. Fetcher GitHub | 12 keadaan, dengan dan tanpa token: mati, 500, 403, HTML, `null`, data kurang, level atau jumlah rusak, koneksi dan isi yang menggantung | Selalu kembali ke grid tanpa angka. Batas 4 detik per sumber, `revalidate` 3600, header `Authorization` hanya ke `api.github.com` |
+| | Build dengan token kanari | 0 kemunculan di berkas client dan hasil prerender |
+| 5. Privasi | Nomor telepon, NPM, kredensial di berkas repo dan PDF CV | 0. Lihat C-1 |
+| | Nama pemilik situs referensi di `src/` dan `public/` | 0 |
+| | `rel="noopener noreferrer"` di 10 halaman | 30 dari 30 link eksternal |
+| 6. Performa dan aksesibilitas | Commit React saat scroll | 40 dalam 220 frame |
+| | Frame scroll di atas 25 ms, putaran scroll kedua | 0 dari 240 pada kecepatan penuh, 19 dari 240 pada CPU 4x lebih lambat. Scroll pertama setelah halaman dimuat, juga pada CPU 4x lebih lambat: 54% frame lambat (M-2) |
+| | axe WCAG 2.2 AA, gelap dan terang, plus palette | 0 pelanggaran, kecuali L-2 dengan menu mobile terbuka |
+| | Suite motion, termasuk reduced motion | 77 dari 77 |
+| | Lighthouse URL live (`33de8f5`) | mobile 99, desktop 100, kategori lain 100, CLS 0 |
+| 7. Build | `tsc`, `lint`, `test` (18), `build`, `pnpm audit --prod` | Lolos, 0 kerentanan |
+
+**Temuan lama:** M-1, M-3, M-4, M-5, L-1, L-4 sampai L-9, dan L-13 masih ada di kode. Lokasi yang bergeser: L-1 `command-palette.tsx:145`, L-8 `globals.css:92`, L-13 `portfolio-explorer.tsx:307`. `timeline-track.tsx` di M-2 sudah dihapus. L-3, L-10, L-11, dan L-12 tidak diuji ulang.
+
+**Tidak diuji:** Safari di iOS dan macOS, Linux, HP asli, screen reader, dan `GITHUB_TOKEN` asli.
 
 ## Hasil per sumbu, putaran 2
 

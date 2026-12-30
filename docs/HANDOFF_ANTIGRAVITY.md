@@ -79,21 +79,17 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 
 ## 3. Fase R4A: audit adversarial ulang
 
-Laporan terakhir: `docs/AUDIT_REPORT_V2.md`, putaran 2 (dibuat sebelum Education akordeon dan motion baru).
+Laporan: `docs/AUDIT_REPORT_V2.md`, putaran 3 (`f6a99f1`). Tidak ada CRITICAL atau HIGH baru di kode. Putaran itu dikerjakan agen yang juga menulis fiturnya, jadi pemeriksaan pihak kedua tetap berguna.
 
-Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang. `Esc` dan `⌘K` terhadap explorer, palette dan toast, tidak ada overflow horizontal, tidak ada garis dobel, explorer di HP menyembunyikan `Type` dan `Stack` lalu menampilkannya sebagai subline.
-
-Kerjakan berurutan, catat hasil di `docs/AUDIT_REPORT_V3.md`:
-
-- [ ] 1. Jalankan `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`. Semua harus hijau.
-- [ ] 2. Lighthouse mobile dan desktop di URL live. Belum diukur sejak akordeon dan motion baru.
-- [ ] 3. Safari (iOS dan macOS) dan Firefox: `<dialog>`, `::backdrop`, `popover` tooltip heatmap, akordeon `grid-template-rows`, garis pohon Education, flap 3D folder, `dir="rtl"` heatmap.
-- [ ] 4. HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, tooltip heatmap saat di-tap, palette dengan keyboard layar.
-- [ ] 5. Screen reader: nama folder, `aria-expanded` akordeon, pengumuman jumlah item dan toast, label heatmap.
-- [ ] 6. 60fps di perangkat asli. Di CPU 4x lebih lambat (headless) frame scroll sudah berat (M-2), dan motion R2 menambah sekitar 1 sampai 2 ms per frame. Di kecepatan penuh tidak berubah.
-- [ ] 7. Keamanan: `next.config.ts` belum punya CSP; `GITHUB_TOKEN` tidak boleh sampai ke client.
-- [ ] 8. Temuan lama yang masih terbuka: M-1 (fallback GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa bukti), L-9 (palette tanpa Contact).
-- [ ] 9. **C-1 di `AUDIT_REPORT_V2.md` (privasi, di luar kode) tercatat terbuka.** Tanyakan statusnya ke Zaki.
+- [x] 1. `tsc`, `lint`, `test`, `build` hijau.
+- [x] 2. Lighthouse di URL live: mobile 99, desktop 100, CLS 0.
+- [x] 3. Mesin WebKit dan Firefox di Windows: dialog, popover, akordeon, garis pohon, fan-out folder.
+- [ ] 4. Safari di iOS dan macOS.
+- [ ] 5. HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, tooltip heatmap saat di-tap, palette dengan keyboard layar, dan kelancaran scroll (M-2).
+- [ ] 6. Screen reader: nama folder, `aria-expanded` akordeon, pengumuman jumlah item dan toast, label heatmap.
+- [ ] 7. Perbaikan kecil yang siap dikerjakan: M-6 (`Esc` menutup tooltip), L-14 dan L-15 (ukuran dalam `rem`), L-9 (palette tanpa Contact).
+- [ ] 8. Butuh keputusan: M-1 (fallback GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa bukti), L-4 (CSP).
+- [ ] 9. **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
 
 ## 4. Fase R4B: konten dan rilis
 
