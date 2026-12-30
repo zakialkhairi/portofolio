@@ -1,18 +1,23 @@
-# AUDIT_REPORT_V2.md: audit adversarial `v2.0-rc`
+# AUDIT_REPORT_V2.md: audit adversarial
 
-Fase R4A, 30 Des 2026. Target: `972ddd5`. Nomor baris temuan mengacu ke commit itu, kecuali ditulis "baru".
+Fase R4A, 30 Des 2026. Dua putaran:
+
+- **Putaran 1** menguji `972ddd5`, sebelum folder dan file explorer ada. Temuan H-1 sampai H-5.
+- **Putaran 2** menguji `ac49909`, tampilan yang sekarang live. Temuan H-6 sampai H-9, M-5, dan L-9 sampai L-13.
+
+Nomor baris mengacu ke commit yang diuji pada putaran itu, kecuali ditulis "baru".
 
 | Severity | Jumlah | Status |
 |---|---|---|
 | CRITICAL | 1 | terbuka, butuh tindakan pemilik |
-| HIGH | 5 | 5 diperbaiki |
-| MEDIUM | 4 | dicatat |
-| LOW | 8 | dicatat |
+| HIGH | 9 | 9 diperbaiki, 4 di antaranya pada putaran 2 |
+| MEDIUM | 5 | dicatat |
+| LOW | 13 | dicatat |
 
 **Arti severity**
 
 - **CRITICAL:** data pribadi bocor, atau situs tidak bisa dipakai.
-- **HIGH:** pengunjung kehilangan isi atau fungsi, deploy bisa gagal, atau syarat wajib di brief audit dilanggar. H-4 dan H-5 masuk lewat syarat brief. Dampak terukurnya kecil dan ditulis apa adanya.
+- **HIGH:** pengunjung kehilangan isi atau fungsi, deploy bisa gagal, atau syarat wajib di brief audit dilanggar.
 - **MEDIUM:** pengalaman menurun, isi tetap bisa dipakai.
 - **LOW:** kerapian, atau risiko kecil.
 
@@ -20,9 +25,48 @@ Fase R4A, 30 Des 2026. Target: `972ddd5`. Nomor baris temuan mengacu ke commit i
 
 ### C-1. Temuan privasi di luar kode situs (terbuka)
 
-Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik ini. Tidak bisa diselesaikan dengan perubahan kode.
+Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik ini. Tidak bisa diselesaikan dengan perubahan kode. Dicek ulang di putaran 2: masih terbuka.
 
-## HIGH
+## HIGH, putaran 2
+
+### H-6. Menutup explorer bisa melempar pengunjung keluar dari Home (diperbaiki)
+
+`src/components/explorer/folder-link.tsx:34-37`, `src/components/explorer/portfolio-explorer.tsx:278-282`
+
+- **Gejala:** klik ganda pada × atau `portfolio` membuka halaman sebelum Home. Untuk pengunjung yang datang dari LinkedIn atau Google, itu berarti keluar dari situs. Hal yang sama terjadi saat `Esc` ditekan setelah reload, atau setelah membuka `Live demo` lalu menekan Back.
+- **Bukti:** riwayat `/projects`, `/`, folder. Tiga alur itu berakhir di `/projects`, bukan `/`.
+- **Sebab:** `history.back()` baru terjadi beberapa saat kemudian. Sampai saat itu hash masih ada, jadi panggilan kedua mundur satu langkah lagi. Setelah reload, Chrome tidak mengizinkan `cancel` dibatalkan, sehingga satu `Esc` memicu `cancel` dan `close`, yaitu dua panggilan.
+- **Perbaikan:** `closeFolder` mengabaikan panggilan lain selama langkah mundur belum selesai (baru, baris 35-46). Semua alur kini berakhir di `/`.
+
+### H-7. Klik ganda membuka item yang salah (diperbaiki)
+
+`src/components/explorer/explorer-views.tsx:94-95,153-154`, `src/components/explorer/portfolio-explorer.tsx:284`
+
+- **Gejala:** klik pertama membuka preview dan menggeser daftar. Klik kedua lalu mengenai item lain atau tombol di preview.
+- **Bukti:**
+  - `Icons` 1280px: klik ganda `Applytics` membuka `Accessibility-Based Multimodal Route Processing`, dan `Linux Systems C Suite` membuka `Applytics`.
+  - `Details` 1024px: 5 dari 9 baris mengenai baris di atasnya.
+  - 768px: preview menutupi daftar. `16-Channel Bitonic Sorting Network` membuka repo GitHub, bukan halaman proyek.
+  - Klik ganda pada kartu folder, gerakan yang wajar untuk sebuah folder, memilih `Applytics` atau langsung membuka case study itu.
+- **Perbaikan:** klik pertama yang menentukan item, bukan posisi klik kedua. Klik kedua dari luar jendela diabaikan (`onClickCapture`, baru). Hasil: 72 dari 72 klik ganda membuka item yang dipilih, di dua tampilan dan empat lebar.
+
+### H-8. Nama proyek menabrak kolom Status di tablet dan HP lanskap (diperbaiki)
+
+`src/components/explorer/explorer-views.tsx:49-50`
+
+- **Gejala:** pada lebar sekitar 820 sampai 900px, kolom `Name` hanya 36 sampai 98px. Nama terpotong per kata dan bertumpuk dengan label status.
+- **Bukti:** 834px (iPad Pro 11 potret) dan 844px (iPhone lanskap): 8 dari 9 nama bertumpuk. Uji overflow lama tidak menangkapnya, karena tidak ada kotak yang keluar dari jendela.
+- **Perbaikan:** kolom `Type` dan `Stack` muncul mulai lebar daftar 896px, bukan 768px. Di bawahnya isinya tetap ada di baris kedua. Hasil: 0 tumpukan di 14 lebar yang diukur, dengan `Name` paling sempit 162px. Tampilan 1024px ke atas tidak berubah.
+
+### H-9. Daftar explorer hilang pada zoom 400% (diperbaiki)
+
+`src/components/explorer/portfolio-explorer.tsx:135,215`
+
+- **Gejala:** bilah atas dan bawah memakai seluruh tinggi jendela. Sertifikat hanya ada di explorer, jadi pengguna dengan penglihatan rendah tidak bisa membacanya. Ini melanggar WCAG 2.2 AA 1.4.10 (Reflow).
+- **Bukti:** ruang untuk baris 1px pada 1280x1024 dengan zoom 400%, dan 41px pada 1366x768 dengan zoom 300%.
+- **Perbaikan:** daftar minimal 176px, dan jendela yang lebih pendek dari 512px bisa digulir seluruhnya. Hasil: ruang baris 140px. Jendela biasa tidak berubah.
+
+## HIGH, putaran 1
 
 ### H-1. Grafik GitHub kosong di HP selebar sekitar 370px ke bawah (diperbaiki)
 
@@ -72,10 +116,11 @@ Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik 
 
 | ID | Lokasi | Temuan |
 |---|---|---|
-| M-1 | `src/lib/github.ts:88-90` | Gangguan API saat revalidasi menimpa grafik yang masih bagus dengan placeholder sampai revalidasi berikutnya (1 jam). Terbukti di salinan dengan revalidate 3 detik, lalu pulih sendiri. Setelah H-3, data rusak mengikuti jalur yang sama; dulu halaman lama bertahan. Saran: saat bukan build, lempar error supaya Next mempertahankan halaman terakhir. |
-| M-2 | `scroll-progress-bar.tsx:28,57,73`, `hero-motion.tsx:14`, `timeline-track.tsx:11` | Pada CPU 4x lebih lambat, 47 sampai 73% frame scroll lebih lama dari 25 ms. Pada kecepatan penuh 0 sampai 2%. Fungsi JavaScript termahal adalah pengukuran `useScroll` di library Motion (`getComputedStyle` per event). Diukur di Chrome headless tanpa GPU. Saran: satu `useScroll` halaman yang dibagi, dan jangan pasang telemetry di HP. |
+| M-1 | `src/lib/github.ts:88-90` | Gangguan API saat revalidasi menimpa grafik yang masih bagus dengan placeholder sampai revalidasi berikutnya (1 jam). Terbukti di salinan dengan revalidate 3 detik, lalu pulih sendiri. Setelah H-3, data rusak mengikuti jalur yang sama; dulu halaman lama bertahan. Saran: saat bukan build, lempar error supaya Next mempertahankan halaman terakhir. Putaran 2: terulang dengan respons 429, dan pulih setelah API kembali. |
+| M-2 | `scroll-progress-bar.tsx:28,57,73`, `hero-motion.tsx:14`, `timeline-track.tsx:11` | Pada CPU 4x lebih lambat, 47 sampai 73% frame scroll lebih lama dari 25 ms. Pada kecepatan penuh 0 sampai 2%. Fungsi JavaScript termahal adalah pengukuran `useScroll` di library Motion (`getComputedStyle` per event). Diukur di Chrome headless tanpa GPU. Saran: satu `useScroll` halaman yang dibagi, dan jangan pasang telemetry di HP. Putaran 2: 70% pada CPU 4x lebih lambat, 0 sampai 1% pada kecepatan penuh. |
 | M-3 | `src/components/motion/section-reveal.tsx:15` | Di 3G lambat, hero muncul sekitar 2 detik, tetapi isi berikutnya baru terbaca 5,6 detik (7,5 sebelum H-2). Teksnya sudah ada di HTML. |
 | M-4 | `AGENTS.md:3` | Masih menyebut diri "single source of truth" untuk desain lama. Terbuka sejak audit pertama (M-7). |
+| M-5 | `src/data/archive.ts` | Tiga sertifikat berlabel `Verified`, tetapi `credentialUrl` semuanya `null`. Pengunjung tidak bisa memeriksa klaim itu. |
 
 ## LOW
 
@@ -89,8 +134,40 @@ Detail disampaikan langsung ke pemilik dan sengaja tidak ditulis di repo publik 
 | L-6 | `src/data/content.test.mjs:10` | Penjaga nomor telepon hanya memindai `src/`, tidak `docs/`, `components/`, atau PDF di `public/`. |
 | L-7 | `public/images/`, `.commandcode/` | Gambar yang tidak dipakai kode tetap bisa diunduh, termasuk foto profil penuh. Dua screenshot halaman error ikut ter-commit. |
 | L-8 | `src/app/globals.css:88` | Detektor impeccable: easing memantul (`1.4`). Hanya dipakai untuk geser hover 2px, dibiarkan karena bagian dari estetika. |
+| L-9 | `src/components/shell/command-palette.tsx:21-27` | Mengetik `contact` atau `overview` di palette tidak menghasilkan apa pun. Entri Contact, Projects (`/projects`), dan Labs hilang di `ac49909`. |
+| L-10 | `src/components/explorer/portfolio-explorer.tsx:136` | Di lebar 344px ke bawah tombol × turun ke baris sendiri dan memakan 52px. |
+| L-11 | `src/components/shell/command-palette.tsx:108-113` | Membuka folder dari palette menggeser halaman 5px selama sekitar 40 ms, saat dua kunci scroll bertumpuk. |
+| L-12 | `src/components/explorer/portfolio-explorer.tsx:268-270` | Back lalu Forward dengan cepat membuka lagi jendela yang sedang menutup, tetapi fokus tertinggal di `body`. `Tab` tetap masuk ke jendela. |
+| L-13 | `src/components/explorer/portfolio-explorer.tsx:284` | Klik kanan pada latar gelap juga menutup explorer. |
 
-## Hasil per sumbu
+## Hasil per sumbu, putaran 2
+
+Diukur pada build produksi dengan perbaikan H-6 sampai H-9, di Chrome 159, kecuali ditulis lain.
+
+| Sumbu | Cek | Hasil |
+|---|---|---|
+| 1. Folder dan explorer | 28 alur buka dan tutup: `Esc` berulang dengan jeda 0 sampai 150 ms, `Esc` ditahan, Back dan Forward beruntun, `Ctrl+K` saat jendela terbuka, membuka, atau menutup | Tidak ada jendela tersangkut. `Ctrl+K` menutup explorer lalu membuka palette, dan `Esc` hanya menutup yang sedang terbuka |
+| | Kunci scroll: roda mouse, `PageDown`, `End`, geser jari di 390 dan 820px | Halaman tidak bergerak, daftar tetap bisa digulir |
+| | `Details` di 390 dan 320px | Nama, status, tanggal, tipe, dan stack ada di setiap baris. Stack panjang dipotong dengan elipsis dan lengkap di preview |
+| | `next/image` untuk 8 berkas `src/images/` | Semua termuat, 640x400, tanpa geseran tata letak |
+| | Uji klik semua kontrol, tepi 320 sampai 1440px, axe di dua tema | 111 dari 111 |
+| 2. Overflow | 13 lebar (320 sampai 2560px), 4 halaman, scrollbar 0, 10, dan 15px, termasuk saat folder mekar dan jendela bergerak. Chrome dan Brave di Windows | 0 overflow, 52 dari 52 di tiap browser |
+| | Garis dobel dari piksel | 0 (30 dari 30) |
+| 3. Hydration | Mode dev, 29 kasus zona waktu, bahasa, tema, dan reduced motion, plus pemakaian explorer | 0 peringatan hydration atau `useScroll` |
+| 4. Fetcher GitHub | 429, HTML, data kurang, tanggal rusak, dua sumber macet. Batas waktu 4 detik per sumber | Selalu HTTP 200 dari cache dalam 0,03 detik, dengan fallback. Lihat M-1 |
+| | Build dengan token kanari | 0 kemunculan di berkas client dan HTML |
+| 5. Privasi | Nomor telepon, NPM, kredensial, metadata GPS pada 37 gambar | 0 di seluruh berkas repo dan di semua ref yang ter-push. Lihat C-1 |
+| | Nama pemilik situs referensi | 0 di `src/` dan `public/`. Di `docs/`, `components/`, dan `AGENTS.md` masih ada sebagai sumber rujukan |
+| | `rel="noopener noreferrer"` | 24 dari 24 link eksternal |
+| 6. Performa dan aksesibilitas | Commit React saat scroll | 45 dalam 220 frame. Progres dan persen memakai `MotionValue` |
+| | Folder mekar, jendela buka dan tutup | 0 dari 493 dan 2 dari 406 frame di atas 25 ms |
+| | Nama tombol ikon, `MotionConfig reducedMotion="user"` | Semua tombol bernama, lewat `aria-label` atau teks `sr-only`. Reduced motion aktif, folder tetap tertutup |
+| | Lighthouse URL live (`ac49909`) | mobile 99, desktop 100, kategori lain 100, CLS 0 |
+| 7. Build | `tsc`, `lint`, `test`, `build`, `pnpm audit --prod` | Lolos, 0 kerentanan |
+
+**Tidak diuji:** Safari, Firefox, Linux, HP asli, screen reader, dan `GITHUB_TOKEN` asli. Lebar scrollbar 15px di Linux ditiru di Windows.
+
+## Hasil per sumbu, putaran 1
 
 | Sumbu | Cek | Hasil |
 |---|---|---|

@@ -37,8 +37,7 @@ export const rowId = (id: string) => `explorer-${id}`;
 type ViewProps = {
   items: ExplorerItem[];
   selected?: string;
-  onSelect: (id: string) => void;
-  onOpen: (item: ExplorerItem) => void;
+  onSelect: (item: ExplorerItem) => void;
 };
 
 /** Columns drop out as the list gets narrower, for example next to an open preview. */
@@ -46,8 +45,8 @@ export const columns = (folder: FolderId): { key: SortKey; label: string; classN
   { key: "name", label: "Name", className: "" },
   { key: "status", label: "Status", className: "w-28 @max-lg:hidden" },
   { key: "date", label: "Date", className: "w-36 @max-lg:hidden" },
-  { key: "type", label: "Type", className: "w-48 @max-3xl:hidden" },
-  { key: "detail", label: folder === "projects" ? "Stack" : "Issuer", className: "w-56 @max-3xl:hidden" },
+  { key: "type", label: "Type", className: "w-48 @max-4xl:hidden" },
+  { key: "detail", label: folder === "projects" ? "Stack" : "Issuer", className: "w-56 @max-4xl:hidden" },
 ];
 
 type DetailsViewProps = ViewProps & {
@@ -56,7 +55,7 @@ type DetailsViewProps = ViewProps & {
   onSort: (key: SortKey) => void;
 };
 
-export function DetailsView({ folder, items, selected, onSelect, onOpen, sort, onSort }: DetailsViewProps) {
+export function DetailsView({ folder, items, selected, onSelect, sort, onSort }: DetailsViewProps) {
   const [, status, date, type, detail] = columns(folder);
   const Arrow = sort?.descending ? ArrowDown : ArrowUp;
 
@@ -91,8 +90,7 @@ export function DetailsView({ folder, items, selected, onSelect, onOpen, sort, o
           // The button in the name cell is the real control. Its click bubbles up to the row.
           <tr
             key={item.id}
-            onClick={() => onSelect(item.id)}
-            onDoubleClick={() => onOpen(item)}
+            onClick={() => onSelect(item)}
             className={`cursor-pointer transition-colors duration-150 ${item.id === selected ? "bg-surface-elevated" : "hover:bg-surface"}`}
           >
             <td className="p-0">
@@ -109,7 +107,7 @@ export function DetailsView({ folder, items, selected, onSelect, onOpen, sort, o
                     {[item.status, item.date].filter(Boolean).join(" · ")}
                   </span>
                   {/* Stands in for the Type and Stack or Issuer columns while they are dropped. */}
-                  <span className="block truncate text-xs leading-5 text-fg-subtle @3xl:hidden">
+                  <span className="block truncate text-xs leading-5 text-fg-subtle @4xl:hidden">
                     {item.type} · {item.detail}
                   </span>
                 </span>
@@ -141,7 +139,7 @@ export function DetailsView({ folder, items, selected, onSelect, onOpen, sort, o
   );
 }
 
-export function IconsView({ items, selected, onSelect, onOpen }: ViewProps) {
+export function IconsView({ items, selected, onSelect }: ViewProps) {
   return (
     <ul className="grid grid-cols-2 gap-3 p-4 @lg:grid-cols-3 @3xl:grid-cols-4">
       {items.map((item) => (
@@ -150,8 +148,7 @@ export function IconsView({ items, selected, onSelect, onOpen }: ViewProps) {
             id={rowId(item.id)}
             type="button"
             aria-current={item.id === selected || undefined}
-            onClick={() => onSelect(item.id)}
-            onDoubleClick={() => onOpen(item)}
+            onClick={() => onSelect(item)}
             className={`flex size-full flex-col rounded-lg p-2 text-left transition-colors duration-150 ${item.id === selected ? "bg-surface-elevated" : "hover:bg-surface"}`}
           >
             <Thumbnail item={item} alt="" sizes="(width < 40rem) 45vw, 220px" />

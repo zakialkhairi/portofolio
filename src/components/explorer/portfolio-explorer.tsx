@@ -3,7 +3,7 @@
 import { ChevronRight, LayoutGrid, Rows3, Search, X } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ExplorerPreview } from "@/components/explorer/explorer-preview";
 import { columns, DetailsView, IconsView, rowId } from "@/components/explorer/explorer-views";
 import { closeFolder, openFolder, useFolder } from "@/components/explorer/folder-link";
@@ -104,6 +104,8 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
   const shown = sortItems(filterItems(items, kind, query), sort);
   const selected = shown.find(({ id }) => id === selectedId);
   const currentFolder = useRef<HTMLButtonElement>(null);
+  /** What the first click of a double click hit. null: it happened before this window was there. */
+  const firstClick = useRef<{ item?: ExplorerItem } | null>(null);
 
   // A breadcrumb click remounts this window and takes the focused button with it.
   useEffect(() => {
@@ -124,15 +126,35 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
     requestAnimationFrame(() => document.getElementById(rowId(selectedId ?? ""))?.focus());
   }
 
-  const viewProps = {
-    items: shown,
-    selected: selected?.id,
-    onSelect: setSelectedId,
-    onOpen: ({ href }: ExplorerItem) => href && router.push(href),
-  };
+  function select(item: ExplorerItem) {
+    setSelectedId(item.id);
+    if (firstClick.current) firstClick.current.item = item;
+  }
+
+  /**
+   * Double click opens an item. The first click already moved the list to make room for the preview,
+   * so the second one can land on another item or link. The first click decides, not the pointer.
+   */
+  function onClickCapture(event: MouseEvent) {
+    if (event.detail < 2) {
+      firstClick.current = {};
+      return;
+    }
+    const first = firstClick.current;
+    if (first && !first.item) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.detail === 2 && first?.item?.href) router.push(first.item.href);
+  }
+
+  const viewProps = { items: shown, selected: selected?.id, onSelect: select };
 
   return (
-    <div className="@container/window flex h-full flex-col">
+    // In a short window, such as at 400% zoom, the bars would leave no room for the list: scroll it all.
+    <div
+      onClickCapture={onClickCapture}
+      className="@container/window flex h-full flex-col [@media(height<32rem)]:overflow-y-auto"
+    >
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-edge px-4 py-2">
         <nav aria-label="Folder path" className="flex min-w-0 items-center font-mono text-[0.8125rem] tracking-[-0.03em]">
           <button
@@ -212,7 +234,7 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
         </div>
       </div>
 
-      <div className="relative flex min-h-0 flex-1">
+      <div className="relative flex min-h-44 flex-1">
         <div
           className={`@container min-w-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] ${selected ? "@max-3xl/window:invisible" : ""}`}
         >
@@ -281,7 +303,8 @@ export function PortfolioExplorer({ folders }: { folders: Record<FolderId, Explo
         closeFolder();
       }}
       // Pressing on the backdrop. A click would also fire when a text selection ends out there.
-      onMouseDown={(event) => event.target === event.currentTarget && closeFolder()}
+      // detail 2 is the second half of a double click on the folder that opened this.
+      onMouseDown={(event) => event.target === event.currentTarget && event.detail < 2 && closeFolder()}
       className="explorer fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center bg-transparent p-0 text-fg open:flex"
     >
       <AnimatePresence

@@ -68,6 +68,8 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 
 - `MotionConfig` tidak mengurangi motion value yang diikat ke `style`. Komponen seperti itu harus memeriksa `usePrefersReducedMotion`.
 - `<dialog>` explorer adalah panggung transparan selayar. Ia baru ditutup di `onExitComplete`. Menutupnya lebih awal menghilangkan animasi keluar.
+- `history.back()` baru terjadi beberapa saat kemudian. Tutup folder hanya lewat `closeFolder`, yang menahan panggilan kedua.
+- Klik pertama pada item menggeser daftar. Karena itu klik ganda ditangani di `onClickCapture` jendela, bukan `onDoubleClick` per baris.
 - Saat server render, jendela explorer ikut di HTML supaya daftar proyek ada tanpa JavaScript.
 - `LayoutGroup id` memisahkan dua `explorer-view-indicator`. Tanpa itu indikator melompat antar switch.
 - `sr-only` memakai `position: absolute`. Jangan tambah `relative` pada elemen yang sama.
@@ -77,18 +79,17 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 
 ## 3. Fase R4A: audit adversarial ulang
 
-Audit R4A pertama (`docs/AUDIT_REPORT_V2.md`) dijalankan **sebelum** desain ini. Ulangi untuk tampilan baru.
+Sudah diulang untuk tampilan ini: `docs/AUDIT_REPORT_V2.md`, putaran 2. Empat temuan HIGH sudah diperbaiki. Daftar di bawah berisi yang masih terbuka.
 
 Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang. Halaman utama, `/projects`, `/projects/lintara`, satu note, 404, serta explorer (Details, Icons, preview). Tidak ada overflow horizontal, tabrakan header, atau teks di bawah 4.5:1.
 
 - [ ] **C-1 di `AUDIT_REPORT_V2.md` (privasi, di luar kode) tercatat terbuka.** Tanyakan statusnya ke Zaki.
-- [ ] Lebar 320, 344, 360 px: grafik GitHub, folder, explorer. Zoom 200%.
-- [ ] Lighthouse mobile dan desktop pada URL live (target >= 95 di empat kategori).
 - [ ] CLS dan 60fps di perangkat asli. M-2 mencatat frame lambat pada CPU 4x lebih lambat; ukur ulang dengan fan-out dan explorer.
 - [ ] Safari (iOS dan macOS) dan Firefox: `<dialog>`, `::backdrop`, `popover`, flap 3D folder, `dir="rtl"` heatmap, `@media (scripting: none)`.
 - [ ] HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, palette dengan keyboard layar.
 - [ ] Screen reader: nama folder, pengumuman jumlah item dan toast, label heatmap.
 - [ ] Keamanan: header di `next.config.ts` belum punya CSP; `GITHUB_TOKEN` tidak boleh sampai ke client.
+- [ ] M-5 (label `Verified` tanpa bukti) dan L-9 (palette tanpa Contact) dari putaran 2.
 - [ ] M-1 (fallback GitHub menimpa grafik bagus) dan M-3 (isi lambat di 3G) masih terbuka.
 
 ## 4. Fase R4B: konten dan rilis

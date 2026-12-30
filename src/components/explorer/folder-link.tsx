@@ -31,10 +31,17 @@ export function openFolder(id: FolderId) {
   announce();
 }
 
+// history.back() lands later. A second close in between would step back twice and leave the page.
+let goingBack = false;
+
 export function closeFolder() {
-  if (!read()) return;
+  if (goingBack || !read()) return;
   // Opened here: step back. Opened by a shared link: there is no entry of ours to go back to.
-  if (window.history.state?.folder) return window.history.back();
+  if (window.history.state?.folder) {
+    goingBack = true;
+    window.addEventListener("popstate", () => (goingBack = false), { once: true });
+    return window.history.back();
+  }
   window.history.replaceState(null, "", window.location.pathname + window.location.search);
   announce();
 }
