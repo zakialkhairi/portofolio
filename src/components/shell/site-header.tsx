@@ -1,26 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ScrollProgressBar, SectionTelemetry, useActiveSection } from "@/components/motion/scroll-progress-bar";
+import { Logo } from "@/components/shell/logo";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { navItems, siteConfig } from "@/data/site-config";
-import logoDark from "@/images/logo/zk-dark.png";
-import logoLight from "@/images/logo/zk-light.png";
 import { scrollInPage } from "@/lib/scroll-in-page";
-
-function Logo() {
-  // Both load at once, so switching the theme never shows an empty corner.
-  const shared = { width: 32, height: 32, loading: "eager" } as const;
-  return (
-    <>
-      <Image {...shared} src={logoDark} alt="" className="size-8 object-contain light:hidden" />
-      <Image {...shared} src={logoLight} alt="" className="hidden size-8 object-contain light:block" />
-    </>
-  );
-}
 
 function Nav() {
   const pathname = usePathname();
@@ -72,7 +59,7 @@ export function SiteHeader() {
             aria-label={`${siteConfig.name}, home`}
             className="tap -ml-1 inline-flex items-center rounded-md p-1 transition-opacity duration-150 hover:opacity-75"
           >
-            <Logo />
+            <Logo className="size-8 text-fg" />
           </Link>
           <SectionTelemetry label={section} />
         </div>

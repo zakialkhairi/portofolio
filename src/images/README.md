@@ -21,4 +21,4 @@ Item tanpa logo memakai ikon garis. Yang belum ada: SQL, Motion, ESP32, Playwrig
 
 ## Logo
 
-`logo/zk-dark-new.png` dan `logo/zk-light-new.png` adalah berkas asli logo sekarang. `logo/zk-dark.png`, `logo/zk-light.png`, dan `public/favicon-*.png` digambar dari `LOGO_PATH` di `src/app/opengraph-image.tsx`, hasil penelusuran berkas asli itu. `logo/personal-logo-*.png` adalah logo versi sebelumnya dan tidak dipakai. `logo/linkedin.png` tampil di baris tautan Overview (`src/components/shell/marks.tsx`).
+`logo/new-logo-for-dark.png` dan `logo/new-logo-for-light.png` adalah berkas asli logo sekarang. Header dan gambar OG menggambarnya sebagai satu `path` SVG di `src/components/shell/logo.tsx`. `public/favicon-*.png` dan `public/favicon.ico` digambar dari bentuk yang sama. `logo/zk-*-new.png` dan `logo/personal-logo-*.png` adalah logo versi sebelumnya dan tidak dipakai. `logo/linkedin.png` tampil di baris tautan Overview (`src/components/shell/marks.tsx`).
