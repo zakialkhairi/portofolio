@@ -1,6 +1,6 @@
 /** Behaviour of the cat at the foot of the home page. Points are page coordinates of its centre. */
 export type Point = { x: number; y: number };
-export type CatState = "HOME_LOAF" | "CHASING" | "ALERT_SIT" | "RETURNING";
+export type CatState = "HOME_IN_HOUSE" | "CHASING" | "ALERT_SIT" | "RETURNING";
 export type Cat = Point & {
   state: CatState;
   facing: "left" | "right";
@@ -17,19 +17,21 @@ const SPEED = 210; // px per second
 const STRIDE_MS = 145;
 const STOP_DISTANCE = 26;
 const WAKE_DISTANCE = 36; // Wider than the stop, so a trembling hand does not wake it.
-const HOME_DISTANCE = 6;
-const FLOOR = 32; // The last panel separator. The cat sits on its upper line.
+const HOME_DISTANCE = 8;
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 
-export const homeOf = (width: number, height: number): Point => ({
-  x: width - 64 + CAT_WIDTH / 2,
-  y: height - FLOOR - CAT_HEIGHT / 2,
+type Box = Pick<HTMLElement, "offsetLeft" | "offsetTop" | "offsetWidth" | "offsetHeight">;
+
+/** The middle of the door in the picture of the house, with the paws on its sill. */
+export const doorwayOf = (house: Box): Point => ({
+  x: house.offsetLeft + house.offsetWidth * 0.38,
+  y: house.offsetTop + house.offsetHeight - CAT_HEIGHT * 0.92,
 });
 
 export const catAt = (home: Point): Cat => ({
   ...home,
-  state: "HOME_LOAF",
+  state: "HOME_IN_HOUSE",
   facing: "left",
   target: home,
   movedAt: 0,
@@ -42,9 +44,9 @@ function face(cat: Cat, dx: number) {
   if (Math.abs(dx) >= 1) cat.facing = dx > 0 ? "right" : "left";
 }
 
-/** The pointer moved. Only the lower half of the page wakes a cat that is at home. */
+/** The pointer moved. Only the lower half of the page calls the cat out of its house. */
 export function pointAt(cat: Cat, pointer: Point, width: number, height: number, now: number) {
-  if (cat.state === "HOME_LOAF" && pointer.y < height / 2) return;
+  if (cat.state === "HOME_IN_HOUSE" && pointer.y < height / 2) return;
   // Kept inside the page, so it never runs on the spot against an edge.
   cat.target = {
     x: clamp(pointer.x, 16 + CAT_WIDTH / 2, width - 64 + CAT_WIDTH / 2),
@@ -76,16 +78,21 @@ export function step(cat: Cat, home: Point, now: number, seconds: number) {
   else cat.state = "ALERT_SIT";
 }
 
+export const HOUSE_EMPTY = "/sprites/cat/house-empty.png";
+export const HOUSE_OCCUPIED = "/sprites/cat/house-occupied.png";
+
+/** Null while it is in the house, where the picture of the house shows it. */
 export function spriteOf(cat: Cat, now: number) {
-  const pose = isRunning(cat)
-    ? `run${(Math.floor(now / STRIDE_MS) % 2) + 1}`
-    : cat.state === "ALERT_SIT"
-      ? "sit"
-      : "loaf";
+  if (cat.state === "HOME_IN_HOUSE") return null;
+  const pose = isRunning(cat) ? `run${(Math.floor(now / STRIDE_MS) % 2) + 1}` : "sit";
   return `/sprites/cat/${pose}-${cat.facing}.png`;
 }
 
-export const SPRITES = ["loaf", "sit", "run1", "run2"].flatMap((pose) => [
-  `/sprites/cat/${pose}-left.png`,
-  `/sprites/cat/${pose}-right.png`,
-]);
+export const SPRITES = [
+  HOUSE_EMPTY,
+  HOUSE_OCCUPIED,
+  ...["sit", "run1", "run2"].flatMap((pose) => [
+    `/sprites/cat/${pose}-left.png`,
+    `/sprites/cat/${pose}-right.png`,
+  ]),
+];

@@ -1,4 +1,4 @@
-"""Cut src/images/cat-sheet-raw.jpg into the 8 sprites in public/sprites/cat/. Needs Pillow.
+"""Cut the cat sheet and the two house pictures in src/images/ into public/sprites/cat/. Needs Pillow.
 
 Run from the repo root: python scripts/slice-cat-sprites.py
 """
@@ -22,6 +22,12 @@ TOLERANCE = 20  # Euclidean RGB. Whiskers are about 33 away.
 SHADOW = (180, 172, 159)
 SHADOW_TOLERANCE = 9  # Paws are as bright, but warmer: about 14 away.
 GAP_TOLERANCE = 13  # Chest fur comes close to the background.
+
+HOUSES = ["tempat-ngumpet-icikiwir.png", "icikiwir-ngumpet.png"]  # Empty, then with the cat.
+HOUSE_BOX = (68, 64, 960, 972)  # In the source. Most of the stray specks are outside it.
+HOUSE = (208, 212)  # Twice the size on the page, like the cat.
+DOOR = (50, 113, 110, 179)  # Where the cat lies, in HOUSE pixels.
+CLEAR = 255  # Palette index of the transparent pixels.
 
 
 def distance(a, b):
@@ -107,10 +113,40 @@ def cut(cell):
     return {p: cell[p] for p in keep}
 
 
+def cut_houses():
+    """Both are the empty house. Only the door comes from the other picture, so nothing can shift."""
+    empty, occupied = [
+        # RGBa is premultiplied. Without it the black behind clear pixels darkens the edge.
+        Image.open(Path("src/images/profile") / name)
+        .convert("RGBa")
+        .resize(HOUSE, Image.Resampling.LANCZOS, box=HOUSE_BOX)
+        .convert("RGBA")
+        for name in HOUSES
+    ]
+    width, height = HOUSE
+    # Side by side, so they share one palette.
+    pair = Image.new("RGBA", (width * 2, height))
+    pair.paste(empty, (0, 0))
+    pair.paste(empty, (width, 0))
+    pair.paste(occupied.crop(DOOR), (width + DOOR[0], DOOR[1]))
+    outside = pair.getchannel("A").point(lambda alpha: 255 if alpha < 128 else 0)
+    colors = pair.convert("RGB")
+    colors.paste((0, 0, 0), mask=outside)
+    flat = colors.quantize(CLEAR, Image.Quantize.MAXCOVERAGE, kmeans=4)
+    flat.putpalette(flat.getpalette()[: CLEAR * 3] + [0, 0, 0])
+    flat.paste(CLEAR, mask=outside)
+    for column, name in enumerate(["house-empty", "house-occupied"]):
+        path = OUT / f"{name}.png"
+        house = flat.crop((column * width, 0, (column + 1) * width, height))
+        house.save(path, transparency=CLEAR, optimize=True)
+        print(f"{path.name}: {width}x{height}, {path.stat().st_size} B")
+
+
 def main():
     sheet = Image.open(SHEET).convert("RGB")
     art = sample(sheet)
     OUT.mkdir(parents=True, exist_ok=True)
+    cut_houses()
     for row, pose in enumerate(POSES):
         for column, side in enumerate(SIDES):
             cell = {

@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { catAt, homeOf, isRunning, pointAt, SPRITES, spriteOf, step } from "./pixel-cat.ts";
+import { catAt, doorwayOf, isRunning, pointAt, SPRITES, spriteOf, step } from "./pixel-cat.ts";
 
 const [W, H] = [1200, 3000];
-const home = homeOf(W, H);
+const home = doorwayOf({
+  offsetLeft: W - 24 - 104,
+  offsetTop: H - 16 - 106,
+  offsetWidth: 104,
+  offsetHeight: 106,
+});
 
 /** Runs frames until the cat stops, at the given frame rate. Returns the time it stopped. */
 function run(cat, now, fps = 60) {
@@ -17,12 +22,26 @@ function run(cat, now, fps = 60) {
   return now;
 }
 
-test("the upper half of the page leaves it asleep, the lower half wakes it", () => {
+test("the upper half of the page leaves it in the house, the lower half calls it out", () => {
   const cat = catAt(home);
   pointAt(cat, { x: 600, y: H / 2 - 1 }, W, H, 0);
-  assert.equal(cat.state, "HOME_LOAF");
+  assert.equal(cat.state, "HOME_IN_HOUSE");
+  assert.equal(spriteOf(cat, 0), null);
   pointAt(cat, { x: 600, y: H / 2 }, W, H, 0);
   assert.equal(cat.state, "CHASING");
+});
+
+test("it leaves from the door, already running to the side of the pointer", () => {
+  for (const [x, side] of [
+    [200, "left"],
+    [W - 40, "right"],
+  ]) {
+    const cat = catAt(home);
+    pointAt(cat, { x, y: 2500 }, W, H, 0);
+    step(cat, home, 0, 0);
+    assert.deepEqual([cat.x, cat.y], [home.x, home.y]);
+    assert.match(spriteOf(cat, 0), new RegExp(`run[12]-${side}`));
+  }
 });
 
 test("it stops 26px from the pointer after the same time at any frame rate", () => {
@@ -53,15 +72,15 @@ test("it follows into the upper half, ignores a small tremble, and sits until 10
   assert.equal(cat.state, "CHASING");
 });
 
-test("it goes home exactly and stops there, also from a corner it cannot reach", () => {
+test("it goes back into the house and stops there, also from a corner it cannot reach", () => {
   const cat = catAt(home);
   pointAt(cat, { x: 0, y: H }, W, H, 0);
   const now = run(cat, 0);
   assert.ok(cat.x >= 16 + 24);
   step(cat, home, now + 10_000, 0);
   run(cat, now + 10_000);
-  assert.deepEqual([cat.x, cat.y, cat.state], [home.x, home.y, "HOME_LOAF"]);
-  assert.match(spriteOf(cat, 0), /loaf-left/);
+  assert.deepEqual([cat.x, cat.y, cat.state], [home.x, home.y, "HOME_IN_HOUSE"]);
+  assert.equal(spriteOf(cat, 0), null);
 });
 
 test("every sprite exists", () => {

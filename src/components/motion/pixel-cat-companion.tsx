@@ -1,11 +1,15 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- next/image would smooth the pixels */
+
 import { useEffect, useRef, useState } from "react";
 import {
   CAT_HEIGHT,
   CAT_WIDTH,
   catAt,
-  homeOf,
+  doorwayOf,
+  HOUSE_EMPTY,
+  HOUSE_OCCUPIED,
   IDLE_MS,
   isRunning,
   pointAt,
@@ -14,20 +18,24 @@ import {
   step,
 } from "@/lib/pixel-cat";
 
-const LOAF = "/sprites/cat/loaf-left.png";
-// Same width as Tailwind's md, where the cat is shown.
+// Same width as Tailwind's md, where the house is shown.
 const CAN_CHASE =
   "(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-/** Sleeps at the foot of the page and runs to the pointer. Only a mouse with motion allowed wakes it. */
+/** Lives in the house at the foot of the page. Only a mouse with motion allowed calls it out. */
 export function PixelCatCompanion() {
+  const house = useRef<HTMLDivElement>(null);
   const element = useRef<HTMLDivElement>(null);
-  const [sprite, setSprite] = useState(LOAF);
+  // Null is in the house. One value switches both pictures at once, so there is never a second cat.
+  const [sprite, setSprite] = useState<string | null>(null);
+  const isInHouse = sprite === null;
 
   useEffect(() => {
     const { body } = document;
+    const box = house.current;
+    if (!box) return;
     const canChase = window.matchMedia(CAN_CHASE);
-    let home = homeOf(body.clientWidth, body.clientHeight);
+    let home = doorwayOf(box);
     let cat = catAt(home);
     let frame = 0;
     let previous = 0;
@@ -38,13 +46,13 @@ export function PixelCatCompanion() {
       if (!style) return;
       const [x, y] = [Math.round(cat.x - CAT_WIDTH / 2), Math.round(cat.y - CAT_HEIGHT / 2)];
       style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      style.visibility = "visible";
       setSprite(spriteOf(cat, now));
     }
 
     function tick(now: number) {
-      // A frame can be late, after a hidden tab for example. The cap keeps it from jumping.
-      step(cat, home, now, Math.min(Math.max(now - previous, 0), 50) / 1000);
+      // The first frame takes no step, so the cat appears in the door itself.
+      // A later one can be late, after a hidden tab for example. The cap keeps it from jumping.
+      step(cat, home, now, previous ? Math.min(now - previous, 50) / 1000 : 0);
       previous = now;
       draw(now);
       frame = isRunning(cat) ? requestAnimationFrame(tick) : 0;
@@ -55,14 +63,14 @@ export function PixelCatCompanion() {
     function run() {
       clearTimeout(bedtime);
       if (frame) return;
-      previous = performance.now();
+      previous = 0;
       frame = requestAnimationFrame(tick);
     }
 
     function onPointerMove({ pageX, pageY }: PointerEvent) {
-      if (!canChase.matches || document.querySelector("dialog[open]")) return;
+      if (!isReady || !canChase.matches || document.querySelector("dialog[open]")) return;
       pointAt(cat, { x: pageX, y: pageY }, body.clientWidth, body.clientHeight, performance.now());
-      if (cat.state !== "HOME_LOAF") run();
+      if (cat.state !== "HOME_IN_HOUSE") run();
     }
 
     function goHome() {
@@ -78,17 +86,24 @@ export function PixelCatCompanion() {
       else goHome();
     }
 
-    // Held here, so the browser keeps all 8 ready and no frame of the run is blank.
-    const ready: HTMLImageElement[] = [];
+    // The cat stays inside until all 8 pictures are ready, so no swap is blank.
+    let pictures: HTMLImageElement[] = [];
+    let isReady = false;
     function preload() {
-      if (ready.length > 0) return;
-      for (const src of SPRITES) ready.push(Object.assign(new Image(), { src }));
+      if (pictures.length > 0) return;
+      pictures = SPRITES.map((src) => Object.assign(new Image(), { src }));
+      Promise.all(pictures.map((picture) => picture.decode())).then(
+        () => {
+          isReady = true;
+        },
+        () => {}, // One is missing: the house stays as it is.
+      );
     }
 
     // The page grows and shrinks, with the Education details for example.
     const resize = new ResizeObserver(() => {
-      home = homeOf(body.clientWidth, body.clientHeight);
-      if (cat.state === "HOME_LOAF") goHome();
+      home = doorwayOf(box);
+      if (cat.state === "HOME_IN_HOUSE") goHome();
     });
 
     if (canChase.matches) preload();
@@ -106,20 +121,45 @@ export function PixelCatCompanion() {
 
   return (
     <div
-      ref={element}
       aria-hidden="true"
-      className="pointer-events-none invisible absolute top-0 left-0 z-30 hidden select-none md:block"
+      className="pointer-events-none hidden select-none [image-rendering:pixelated] md:block"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- next/image would smooth the pixels */}
-      <img
-        src={sprite}
-        alt=""
-        width={CAT_WIDTH}
-        height={CAT_HEIGHT}
-        loading="eager"
-        decoding="sync"
-        className="max-w-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.3)] [image-rendering:pixelated]"
-      />
+      <div
+        ref={house}
+        className="absolute right-6 bottom-4 z-20 drop-shadow-[0_4px_6px_rgb(0_0_0/0.35)]"
+      >
+        {/* One at a time: drawn twice, the edges get darker on screens with a fractional scale. */}
+        <img
+          src={HOUSE_EMPTY}
+          alt=""
+          width={104}
+          height={106}
+          loading="lazy"
+          decoding="sync"
+          className={isInHouse ? "opacity-0" : "opacity-100"}
+        />
+        <img
+          src={HOUSE_OCCUPIED}
+          alt=""
+          width={104}
+          height={106}
+          loading="lazy"
+          decoding="sync"
+          className={`absolute inset-0 ${isInHouse ? "opacity-100" : "opacity-0"}`}
+        />
+      </div>
+      <div ref={element} className="absolute top-0 left-0 z-30">
+        {sprite && (
+          <img
+            src={sprite}
+            alt=""
+            width={CAT_WIDTH}
+            height={CAT_HEIGHT}
+            decoding="sync"
+            className="max-w-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.3)]"
+          />
+        )}
+      </div>
     </div>
   );
 }
