@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteFooter } from "@/components/shell/site-footer";
@@ -8,7 +8,9 @@ import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+// Closest open matches for the reference fonts: docs/FIGMA_TOKENS_EXTRACTED.md, section 4.
+const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
+const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const siteUrl = getSiteUrl();
@@ -72,7 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
@@ -91,7 +93,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <MotionProvider>
-          <div className="flex min-h-dvh flex-col overflow-x-clip">
+          {/* The one hatch layer. Panels are solid, so it shows in the side rails and separators. */}
+          <div className="hatch flex min-h-dvh flex-col overflow-x-clip">
             <SiteHeader />
             <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
               {children}

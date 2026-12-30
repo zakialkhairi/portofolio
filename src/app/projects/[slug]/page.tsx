@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
         }}
       />
       <BackBar href="/projects" label="All projects" code={projectCode(project)} />
-      <div className="px-4 py-7">
+      <div className="bg-bg px-4 py-7">
         <h1 className="title-page">{title}</h1>
         <p className="body mt-3">{summary}</p>
         <ul aria-label="Technology stack" className="mt-4 flex flex-wrap gap-1.5">

@@ -15,7 +15,7 @@ export function ProjectsIndex() {
 
   return (
     <>
-      <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 px-4 pb-6">
+      <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 bg-bg px-4 pb-6">
         {filters.map((name) => (
           <button
             key={name}

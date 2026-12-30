@@ -3,8 +3,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { StaggerItem } from "@/components/motion/stagger-item";
 import { GitHubMark } from "@/components/shell/marks";
-import { Section, SubSection } from "@/components/shell/section";
-import { labs, type LabItem, type Project, projects, type ProjectStatus } from "@/data/projects";
+import {
+  labs,
+  type LabItem,
+  type Project,
+  projects,
+  type ProjectStatus,
+  STATUS_LABELS,
+} from "@/data/projects";
 import { pad } from "@/lib/pad";
 
 const MAX_TAGS = 5;
@@ -12,12 +18,6 @@ const MAX_TAGS = 5;
 const SLIDE = "inline-block transition-transform duration-200 ease-spring motion-safe:group-hover:translate-x-0.5";
 const NUDGE =
   "transition-[translate,color] duration-200 ease-spring motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5";
-
-const STATUS_LABELS: Record<ProjectStatus, string> = {
-  ACTIVE: "Live",
-  DEPLOYED: "Deployed",
-  COMPLETED: "Completed",
-};
 
 export const projectCode = (project: Project) => `PRJ-${pad(projects.indexOf(project) + 1)}`;
 
@@ -140,18 +140,5 @@ export function LabList({ items }: { items: LabItem[] }) {
         </StaggerItem>
       ))}
     </ul>
-  );
-}
-
-export function ProjectsSection() {
-  return (
-    <>
-      <Section id="projects" title="Projects" count={projects.length}>
-        <ProjectList items={projects} />
-      </Section>
-      <SubSection id="labs" title="Labs & systems archive" count={labs.length}>
-        <LabList items={labs} />
-      </SubSection>
-    </>
   );
 }

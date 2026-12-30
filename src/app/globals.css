@@ -11,6 +11,7 @@
   --bg: #09090b;
   --surface: #111113;
   --surface-elevated: #18181b;
+  --window: #0c0c0e; /* file explorer and command palette */
 
   --fg: #f4f4f5;
   --fg-secondary: #d4d4d8;
@@ -21,7 +22,7 @@
   /* rgba(255, 255, 255, 0.08) flattened on --bg, so crossing lines do not add up to brighter dots. */
   --edge: #1c1c1f;
   --edge-strong: #3f3f46;
-  --pattern-fg: rgba(255, 255, 255, 0.055);
+  --pattern-fg: rgba(255, 255, 255, 0.045);
 
   --status: #34d399;
   --focus-ring: #e4e4e7;
@@ -40,6 +41,7 @@
   --bg: #ffffff;
   --surface: #fafafa;
   --surface-elevated: #f4f4f5;
+  --window: #ffffff;
 
   --fg: #18181b;
   --fg-secondary: #3f3f46;
@@ -49,7 +51,7 @@
   /* rgba(0, 0, 0, 0.08) flattened on --bg */
   --edge: #ebebeb;
   --edge-strong: #d4d4d8;
-  --pattern-fg: rgba(0, 0, 0, 0.055);
+  --pattern-fg: rgba(0, 0, 0, 0.045);
 
   --status: #047857;
   --focus-ring: #18181b;
@@ -65,6 +67,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+  --color-window: var(--window);
 
   --color-fg: var(--fg);
   --color-fg-secondary: var(--fg-secondary);
@@ -81,7 +84,8 @@
   --color-level-3: var(--level-3);
   --color-level-4: var(--level-4);
 
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-funnel-display), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-funnel-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Light overshoot for hover nudges. */
@@ -101,6 +105,12 @@
   ::selection {
     background-color: var(--fg);
     color: var(--bg);
+  }
+
+  /* The file explorer. The gutter keeps the page from moving when its scrollbar goes. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
   }
 
   a[href],
@@ -166,7 +176,7 @@
   }
 }
 
-/* 45 degree hatch. Fills its own box only, so it always stays between the column rails. */
+/* 45 degree hatch, used once, on the page wrapper. A 14px tile puts the strokes 10px apart. */
 @utility hatch {
   background-image: repeating-linear-gradient(
     315deg,
@@ -175,7 +185,7 @@
     transparent 0,
     transparent 50%
   );
-  background-size: 10px 10px;
+  background-size: 14px 14px;
 }
 
 /* Section rules draw in from the left, the first time SectionReveal enters the viewport. */
@@ -209,6 +219,31 @@
 
   [data-shown="false"] .draw-line::after {
     transform: none;
+  }
+}
+
+/* File explorer window. */
+.explorer[open] {
+  animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explorer::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.explorer[open]::backdrop {
+  animation: fade-in 0.18s ease-out;
+}
+
+/* The folders need a script to open, so without one the project list stands on the page. */
+@media (scripting: none) {
+  .explorer {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    border-width: 1px 0;
+    border-radius: 0;
   }
 }
 
@@ -279,15 +314,15 @@
 
 @layer components {
   .title-page {
-    @apply text-2xl leading-tight font-medium tracking-[-0.02em] text-balance text-fg sm:text-[1.75rem];
+    @apply font-display text-2xl leading-[1.2] font-normal text-balance text-fg sm:text-3xl;
   }
 
   .title-section {
-    @apply text-lg leading-7 font-medium tracking-[-0.015em] text-fg sm:text-xl;
+    @apply font-display text-2xl leading-8 font-normal text-fg sm:text-3xl sm:leading-9;
   }
 
   .title-item {
-    @apply text-[0.9375rem] leading-6 font-medium text-pretty text-fg;
+    @apply font-display text-base leading-6 font-medium text-pretty text-fg;
   }
 
   .body {
@@ -300,7 +335,7 @@
 
   /* Dates and short codes only. */
   .meta-mono {
-    @apply font-mono text-xs leading-5 text-fg-subtle tabular-nums;
+    @apply font-mono text-xs leading-5 font-normal tracking-[-0.04em] text-fg-subtle tabular-nums;
   }
 
   .chip {

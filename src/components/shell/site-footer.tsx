@@ -11,7 +11,7 @@ export function SiteFooter() {
   return (
     <footer>
       <PanelSeparator />
-      <div className="screen-line-after flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5">
+      <div className="screen-line-after flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-bg px-4 py-5">
         <p className="meta">
           <span className="text-fg-muted">{siteConfig.name}</span>
           <span className="max-sm:block sm:before:content-['_·_']">Built with Next.js & Tailwind CSS</span>

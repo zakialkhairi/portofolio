@@ -40,7 +40,7 @@ export function HeroCover() {
       ref={ref}
       onPointerMove={follow}
       onPointerLeave={() => setTracking(false)}
-      className="hatch screen-line-after flex h-36 items-center justify-center sm:h-44"
+      className="screen-line-after flex h-36 items-center justify-center sm:h-44"
     >
       <motion.div data-hero-mark style={{ y, scale, opacity }} className="text-fg-subtle">
         <ZkMark draw className="h-12 sm:h-14" />

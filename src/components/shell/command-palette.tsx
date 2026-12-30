@@ -5,20 +5,22 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { openFolder } from "@/components/explorer/folder-link";
 import { toggleTheme } from "@/components/shell/theme-toggle";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
+import { folderFromHash, folderHash } from "@/lib/explorer";
 import { scrollInPage } from "@/lib/scroll-in-page";
 
 const sections = [
   ["Home", "/"],
   ["Projects", "/projects"],
-  ["Labs", "/#labs"],
+  ["Labs", "/projects#labs"],
   ["Stack", "/#stack"],
   ["Experience", "/#experience"],
   ["Education", "/#education"],
-  ["Certifications", "/#certifications"],
+  ["Certificates", `/${folderHash("certificates")}`],
   ["Notes", "/#notes"],
   ["Contact", "/#contact"],
 ];
@@ -54,6 +56,11 @@ function closeOpenPopovers() {
   }
 }
 
+/** A modal dialog makes the rest of the page inert, so it has to go before the palette opens. */
+function closeOpenDialogs() {
+  for (const el of document.querySelectorAll("dialog")) el.close();
+}
+
 export function CommandPalette() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -65,6 +72,7 @@ export function CommandPalette() {
       if (!event.key || event.repeat || event.shiftKey || event.altKey) return;
       if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
+      closeOpenDialogs();
       setOpen((value) => !value);
     }
     window.addEventListener("keydown", onKeyDown);
@@ -87,7 +95,9 @@ export function CommandPalette() {
   }
 
   function go(href: string) {
-    if (!scrollInPage(href)) router.push(href);
+    const folder = folderFromHash(new URL(href, window.location.href).hash);
+    if (folder && window.location.pathname === "/") openFolder(folder);
+    else if (!scrollInPage(href)) router.push(href);
   }
 
   useEffect(() => {
@@ -145,7 +155,7 @@ export function CommandPalette() {
         onOpenChange={setOpen}
         label="Search and commands"
         overlayClassName="cmdk-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]"
-        contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-[#0c0c0e] text-fg light:bg-white"
+        contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-window text-fg"
       >
         <Command.Input
           placeholder="Search pages, notes, and actions"

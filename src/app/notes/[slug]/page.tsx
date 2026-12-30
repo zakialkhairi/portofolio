@@ -65,7 +65,7 @@ export default async function NotePage({ params }: Props) {
       />
       <article>
         <BackBar href="/#notes" label="Back to notes" code={`NOTE-${pad(index + 1)}`} />
-        <div className="px-4 py-7">
+        <div className="bg-bg px-4 py-7">
           <h1 className="title-page">{note.title}</h1>
           <p className="body mt-3">{note.summary}</p>
         </div>

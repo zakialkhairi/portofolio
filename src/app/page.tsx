@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { AboutSection } from "@/components/sections/about-section";
+import { ArchiveSection } from "@/components/sections/archive-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { GithubContributions } from "@/components/sections/github-contributions";
 import { HeroSection } from "@/components/sections/hero-section";
 import { NotesSection } from "@/components/sections/notes-section";
 import { OverviewSection } from "@/components/sections/overview-section";
-import { ProjectsSection } from "@/components/sections/projects-section";
 import { StackSection } from "@/components/sections/stack-section";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -22,7 +22,7 @@ export default function Home() {
       <AboutSection />
       <GithubContributions />
       <StackSection />
-      <ProjectsSection />
+      <ArchiveSection />
       <ExperienceSection />
       <NotesSection />
       <ContactSection />

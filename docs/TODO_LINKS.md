@@ -37,7 +37,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
 
 - [ ] **Primary avatar (monochrome):** Square headshot (`>= 512x512`, dark-neutral background) saved to `public/images/avatar-mono.webp` (for hero panel). `TODO-01`
 - [ ] **Outline / alternate avatar (optional):** Stylistic outline or high-contrast variant if keeping the dual-style avatar hover from `chanhdai.com`.
-- [ ] **Project cover / preview frames (optional but recommended):** Clean dark-mode screenshots or architecture diagrams (16:9 WebP, compressed under 200 KB) for: `TODO-12`
+- [ ] **Project previews:** The file explorer shows placeholder drawings. Replace them with 16:10 WebP screenshots, under 200 KB, as described in `src/images/README.md`: `TODO-12`
   - [ ] Lintara (station map + crowd-density layer)
   - [ ] Finpro Kemjar (portal UI / patched diff snippet)
   - [ ] ESP32 Smart Solar Tracker (hardware wiring photo or CAD block diagram)
@@ -53,7 +53,7 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [ ] **Teaching Assistant status & period:** Confirm exact semester(s) and whether *Matematika Lanjut* TA duties are active, completed, or pending—adjust bullet wording in `src/data/projects.ts` / `experience-section.tsx` so nothing overstates status. `TODO-09` **Checked:** the site shows the role without dates or duties.
 - [ ] **Applytics year & status:** Confirm completion year and whether it is `LIVE`, `IN_DEVELOPMENT`, or `ARCHIVED`. **Checked:** the year is 2026 (commits in May 2026). The status is still open, so the site shows none.
 - [x] **Bitonic Sorting Network year:** Confirm semester/year completed. **Checked:** December 2025, from the commit dates.
-- [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public.
+- [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public. Set `credentialUrl` in `src/data/projects.ts`. The explorer already labels all three certificates `Verified`, so each one should get a link.
 - [ ] **`[TODO_METRIC]` values (only add real, verifiable figures):**
   - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). Bundle size and first paint are still open. `TODO_METRIC-01`
   - [x] Finpro Kemjar: exact number/list of SQLi & IDOR endpoints demonstrated and patched. **Checked:** SQL injection on `POST /api/login` and `GET /api/search`, IDOR on `GET /api/profile`. All three are fixed on the patched branch.

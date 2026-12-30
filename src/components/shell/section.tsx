@@ -12,7 +12,7 @@ type SectionProps = {
 
 function Count({ value }: { value?: number }) {
   return value === undefined ? null : (
-    <span className="ml-2 text-xs font-normal tracking-normal text-fg-subtle tabular-nums">{value}</span>
+    <span className="meta-mono ml-2">{value}</span>
   );
 }
 
@@ -20,13 +20,15 @@ export function Section({ id, title, count, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
       <PanelSeparator />
-      <SectionReveal>
-        <h2 id={`${id}-title`} className="title-section screen-line-after draw-line px-4 py-2.5">
-          {title}
-          <Count value={count} />
-        </h2>
-        {children}
-      </SectionReveal>
+      <div className="bg-bg">
+        <SectionReveal>
+          <h2 id={`${id}-title`} className="title-section screen-line-after draw-line px-4 py-2">
+            {title}
+            <Count value={count} />
+          </h2>
+          {children}
+        </SectionReveal>
+      </div>
     </section>
   );
 }
@@ -34,7 +36,7 @@ export function Section({ id, title, count, children }: SectionProps) {
 /** Quieter panel that follows a Section: its rules stay inside the column. */
 export function SubSection({ id, title, count, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`}>
+    <section id={id} aria-labelledby={`${id}-title`} className="bg-bg">
       <SectionReveal>
         {/* The bottom rule is a pseudo-element, so it can draw in. */}
         <h2

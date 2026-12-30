@@ -1,5 +1,11 @@
 export type ProjectStatus = "ACTIVE" | "DEPLOYED" | "COMPLETED";
 
+export const STATUS_LABELS: Record<ProjectStatus, string> = {
+  ACTIVE: "Live",
+  DEPLOYED: "Deployed",
+  COMPLETED: "Completed",
+};
+
 export const categories = ["Full-Stack", "Systems & IoT", "Security & AI"] as const;
 export type Category = (typeof categories)[number];
 
@@ -53,7 +59,15 @@ export type EducationItem = {
   highlights: string[];
 };
 
-export type Certification = { name: string; issuer: string; date: string };
+export type Certification = {
+  /** Key of its picture in media.ts. */
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+  /** Public proof, such as a Credly page. null until there is one. */
+  credentialUrl: string | null;
+};
 
 export const projects: Project[] = [
   {
@@ -586,18 +600,24 @@ export const education: EducationItem[] = [
 
 export const certifications: Certification[] = [
   {
+    id: "ccna-srwe",
     name: "CCNA: Switching, Routing, and Wireless Essentials",
     issuer: "Cisco Networking Academy",
     date: "May 28, 2026",
+    credentialUrl: null,
   },
   {
+    id: "ccna-itn",
     name: "CCNA: Introduction to Networks",
     issuer: "Cisco Networking Academy",
     date: "2026",
+    credentialUrl: null,
   },
   {
+    id: "redhat-rh104",
     name: "Getting Started with Linux Fundamentals (RH104 - RHA, v9.1)",
     issuer: "Red Hat",
     date: "2026",
+    credentialUrl: null,
   },
 ];

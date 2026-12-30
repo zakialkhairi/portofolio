@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+import { FolderLink } from "@/components/explorer/folder-link";
 import { TimelineTrack } from "@/components/motion/timeline-track";
 import { Section, SubSection } from "@/components/shell/section";
 import { certifications, education, experience } from "@/data/projects";
@@ -59,16 +61,13 @@ export function ExperienceSection() {
               index === 0 ? [...highlights, `${coursework.term}: ${coursework.detail}`] : highlights,
           }))}
         />
-      </SubSection>
-      <SubSection id="certifications" title="Certifications">
-        <Timeline
-          entries={certifications.map(({ name, issuer, date }) => ({
-            title: name,
-            place: issuer,
-            period: date,
-            highlights: [],
-          }))}
-        />
+        {/* The id keeps old links to the former certifications list working. */}
+        <p id="certifications" className="border-t border-edge px-4 py-3 text-sm">
+          <FolderLink folder="certificates" className="text-link inline-flex items-center gap-1.5">
+            View {certifications.length} verified credentials in Certificates folder
+            <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.75} />
+          </FolderLink>
+        </p>
       </SubSection>
     </>
   );

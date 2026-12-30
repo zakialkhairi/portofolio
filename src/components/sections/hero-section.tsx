@@ -32,7 +32,7 @@ export function HeroSection() {
     <section id="hero" aria-labelledby="hero-title">
       <HeroCover />
 
-      <div className="grid grid-cols-[auto_1fr]">
+      <div className="grid grid-cols-[auto_1fr] bg-bg">
         <div className="flex items-center border-r border-edge p-1.5 sm:row-span-2">
           <Avatar />
         </div>
@@ -42,7 +42,9 @@ export function HeroSection() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-edge px-4 py-3 max-sm:col-span-2">
-          <p className="text-sm text-pretty text-fg-muted">{siteConfig.role}</p>
+          <p className="font-mono text-[0.8125rem] leading-5 tracking-[-0.05em] text-pretty text-fg-muted">
+            {siteConfig.role}
+          </p>
           <p className="tag inline-flex items-center gap-2 py-1">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-status" />
             {siteConfig.availability}

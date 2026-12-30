@@ -11,12 +11,11 @@ const SECTIONS: Record<string, { label: string; nav: string | null }> = {
   about: { label: "About", nav: "hero" },
   github: { label: "GitHub", nav: "hero" },
   stack: { label: "Stack", nav: "stack" },
-  projects: { label: "Projects", nav: "projects" },
+  projects: { label: "Archive", nav: "projects" },
   flagship: { label: "Projects", nav: "projects" },
   labs: { label: "Labs", nav: "projects" },
   experience: { label: "Experience", nav: "experience" },
   education: { label: "Education", nav: "experience" },
-  certifications: { label: "Certifications", nav: "experience" },
   notes: { label: "Notes", nav: "notes" },
   contact: { label: "Contact", nav: null },
 };
