@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Muhammad Zaki Al Khairi",
   shortName: "Zaki",
-  role: "Computer Engineering Student · Systems, Networking & Web",
+  role: "Computer Engineering Student",
   studies: "Computer Engineering, Universitas Indonesia",
   url: "https://zakialkhairi.vercel.app",
   description:
@@ -31,7 +31,6 @@ export const about = [
   "I follow new technology closely, and I'm most excited by tools that can learn, reason, and build alongside the people using them.",
 ];
 
-/** The sections of the home page are in the command palette instead. */
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },

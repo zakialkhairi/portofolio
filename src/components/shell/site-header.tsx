@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ScrollProgressBar, SectionTelemetry, useActiveSection } from "@/components/motion/scroll-progress-bar";
-import { CommandPalette } from "@/components/shell/command-palette";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { navItems, siteConfig } from "@/data/site-config";
 import logoDark from "@/images/logo/zk-dark.png";
@@ -80,8 +79,7 @@ export function SiteHeader() {
 
         <Nav />
 
-        <div className="-mr-1 flex items-center gap-1 justify-self-end">
-          <CommandPalette />
+        <div className="-mr-1 justify-self-end">
           <ThemeToggle />
         </div>
       </div>

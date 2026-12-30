@@ -25,7 +25,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 | `page.tsx` | urutan section halaman utama |
 | `projects/`, `projects/[slug]/`, `notes/[slug]/` | indeks, case study, technical notes |
 | `llms.txt/`, `index.md/`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` | keluaran mesin, semua dibaca dari `src/data` |
-| `globals.css` | token gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, backdrop explorer, animasi palette dan toast, fallback `scripting: none` dan `print` |
+| `globals.css` | token gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, backdrop explorer, fallback `scripting: none` dan `print` |
 
 ### Folder dan file explorer (`src/components/explorer/`)
 
@@ -53,12 +53,12 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 
 | Lokasi | Isi |
 |---|---|
-| `src/components/shell/` | header (logo, `Home` dan `Projects` di tengah), command palette, theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
+| `src/components/shell/` | header (logo, `Home` dan `Projects` di tengah), theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
 | `src/components/sections/` | satu file per section; `archive-section.tsx` memasang dua folder dan explorer |
 | `src/data/site-config.ts`, `projects.ts`, `notes.ts` | identitas, proyek, lab, stack, experience, education, certifications, notes |
 | `src/data/archive.ts` | baris explorer, diturunkan dari `projects.ts` |
 | `src/data/media.ts` | gambar per slug proyek, id sertifikat, dan nama item stack |
-| `src/images/` | logo, sertifikat, ikon stack, gambar proyek (3 masih SVG placeholder); cara mengganti ada di `src/images/README.md` |
+| `src/images/` | logo, sertifikat, ikon stack, gambar proyek (2 masih SVG placeholder); cara mengganti ada di `src/images/README.md` |
 | `src/lib/` | `explorer.ts` (sort, cari, tanggal), `contributions.ts`, `github.ts`, `scroll-in-page.ts`, `wib.ts`; test di file `*.test.mjs` |
 
 ### Aset gambar final
@@ -69,7 +69,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 | Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap), `zk-light.png` (hitam, header terang). Keduanya transparan |
 | Logo asli, `src/images/logo/` | `zk-dark-new.png`, `zk-light-new.png`. Versi sebelumnya, tidak dipakai: `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
 | `src/images/certificates/` | `CCNASRWE.png`, `CCNAITN.png`, `RH-LINUX-FUNDAMENTAL.png` |
-| `src/images/projects/` | `lntara.png` (asli, ejaan nama berkas memang begitu). Placeholder: `finpro-kemjar.svg`, `esp32-solar-bms.svg`, `multimodal-route.svg` (NTD) |
+| `src/images/projects/` | `lntara.png` (asli, ejaan nama berkas memang begitu). Placeholder: `esp32-solar-bms.svg`, `multimodal-route.svg` (NTD) |
 | `src/images/stacks/languages/` | `typescript.png`, `javascript.png`, `python.png`, `c.png`, `cpp.png`, `java.png` |
 | `src/images/stacks/frontend-ui/` | `nextjs.png`, `react.png`, `tailwind-css.png`, `maplibre.svg`, `figma.png` |
 | `src/images/stacks/backend-data/` | `nodejs.png`, `express.png`, `postgresql.png`, `mysql.png`, `sqlite.png`, `redis-upstash.png`, `postman.png` |
@@ -77,10 +77,6 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 | `src/images/stacks/tooling-security/` | `git.png`, `github.png`, `chatgpt.png`, `claude.png`, `gemini.png` |
 
 Item stack tanpa logo memakai ikon Lucide: SQL, Motion, ESP32, Playwright. Koreksi terang dan gelap per logo ada di `ICON_FIXES`, `src/components/sections/stack-section.tsx`.
-
-### Command palette
-
-`src/components/shell/command-palette.tsx` (`cmdk`). Grup: Folders, Navigation, Projects, Notes, Actions. Dari halaman utama, explorer dibuka setelah fokus kembali ke pemicu, supaya `Esc` mengembalikan fokus ke sana. Dari halaman lain, palette menavigasi ke `/#folder-…`. `⌘K` menutup explorer lebih dulu, karena dialog modal membuat sisa halaman inert.
 
 ## 2. Jebakan yang sudah ditemukan
 
@@ -102,10 +98,10 @@ Item stack tanpa logo memakai ikon Lucide: SQL, Motion, ESP32, Playwright. Korek
 ## 3. Hasil fase P3
 
 - Audit akhir: `docs/AUDIT_REPORT_FINAL.md`. Tidak ada CRITICAL atau HIGH yang terbuka di kode situs.
-- Case study Lintara, Finpro Kemjar, dan NTD ditulis ulang dari kode dan laporan proyek. Angkanya terukur, jangan diubah tanpa mengukur lagi. ESP32 tidak diubah karena kode sumbernya tidak ditemukan.
+- Case study Lintara dan NTD ditulis ulang dari kode dan laporan proyek. Angkanya terukur, jangan diubah tanpa mengukur lagi. ESP32 tidak diubah karena kode sumbernya tidak ditemukan.
 - Logo di OG image adalah `path` SVG di `src/app/opengraph-image.tsx` (`LOGO_PATH`). Logo header dan favicon digambar dari `path` yang sama. Bila logo diganti, telusuri ulang bentuknya, lalu buat ulang keempat PNG itu.
 - `openGraph.url` di `layout.tsx` sengaja `"./"`, supaya tiap halaman memakai alamatnya sendiri.
-- Smoke test 10 poin dan perintah deploy: `docs/RELEASE_CHECKLIST.md`.
+- Smoke test 9 poin dan perintah deploy: `docs/RELEASE_CHECKLIST.md`.
 
 ## 4. Pekerjaan berikutnya
 
@@ -114,7 +110,7 @@ Item stack tanpa logo memakai ikon Lucide: SQL, Motion, ESP32, Playwright. Korek
 - [ ] M-2: kelancaran scroll di perangkat lambat.
 - [ ] M-4: tulis ulang `AGENTS.md` sesuai desain ini, atau arsipkan.
 - [ ] **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
-- [ ] Tiga gambar proyek placeholder dan enam logo stack: ikuti `src/images/README.md`.
+- [ ] Dua gambar proyek placeholder dan enam logo stack: ikuti `src/images/README.md`.
 
 ## 5. Menunggu input manual Zaki
 
@@ -125,7 +121,7 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 - Konfirmasi email publik; `GITHUB_TOKEN` di Vercel (opsional).
 - Lintara: jadikan repo publik, lalu isi `repoUrl`.
 - Repo atau demo untuk ESP32 Solar Tracker, NTD, dan LAB-01.
-- Gambar preview proyek dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar, dan masih memuat Applytics).
+- Gambar preview proyek dan CV PDF (belum memuat peran TA dan Lintara, dan masih memuat Applytics).
 - Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
 - Tahun masuk UI, periode TA.
 - Metrik nyata: first paint Lintara di jaringan lambat, angka dari `main.cpp` ESP32.

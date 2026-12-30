@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none" stroke-width="2" stroke-linejoin="round">
-<path fill="#0f0f11" d="M0 0h640v400H0z"/>
-<path stroke="#1c1c1f" d="M0 80h640M0 160h640M0 240h640M0 320h640M80 0v400M160 0v400M240 0v400M320 0v400M400 0v400M480 0v400M560 0v400"/>
-<rect x="80" y="100" width="180" height="200" rx="8" fill="#18181b" stroke="#71717a"/>
-<path stroke="#3f3f46" d="M104 140h132v32H104zM104 188h132v32H104z"/><path fill="#d4d4d8" d="M104 244h64v28h-64z"/>
-<path stroke="#d4d4d8" stroke-dasharray="8 8" d="M260 156h108"/><path stroke="#71717a" d="M260 244h180"/>
-<path stroke="#d4d4d8" stroke-width="3" d="M384 116l44 18v44c0 28-18 46-44 56-26-10-44-28-44-56v-44z" fill="#18181b"/><path stroke="#d4d4d8" stroke-width="3" d="M368 174l12 12 22-24"/>
-<path fill="#18181b" stroke="#71717a" d="M480 140v120c0 12 20 20 44 20s44-8 44-20V140"/><ellipse cx="524" cy="140" rx="44" ry="18" fill="#18181b" stroke="#71717a"/><path stroke="#3f3f46" d="M480 180c0 12 20 20 44 20s44-8 44-20M480 220c0 12 20 20 44 20s44-8 44-20"/>
-</svg>

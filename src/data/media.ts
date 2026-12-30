@@ -3,7 +3,6 @@ import ccnaItn from "@/images/certificates/CCNAITN.png";
 import ccnaSrwe from "@/images/certificates/CCNASRWE.png";
 import redhatRh104 from "@/images/certificates/RH-LINUX-FUNDAMENTAL.png";
 import esp32SolarBms from "@/images/projects/esp32-solar-bms.svg";
-import finproKemjar from "@/images/projects/finpro-kemjar.svg";
 import lintara from "@/images/projects/lntara.png";
 import multimodalRoute from "@/images/projects/multimodal-route.svg";
 import drizzle from "@/images/stacks/backend-data/drizzle.png";
@@ -44,7 +43,6 @@ type ImageMap = Record<string, StaticImageData | undefined>;
 /** Keyed by project slug. */
 export const PROJECT_IMAGES: ImageMap = {
   lintara,
-  "finpro-kemjar": finproKemjar,
   "esp32-smart-solar-tracker": esp32SolarBms,
   ntd: multimodalRoute,
 };

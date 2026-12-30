@@ -8,18 +8,17 @@
 
 ## 1. Panduan Mengganti Placeholder Gambar (`src/images/`) Sebelum `vercel --prod`
 
-Saat ini 3 preview proyek di `src/images/projects/` masih berupa gambar skematis `.svg` (ditampilkan di Interactive Folder, File Explorer preview, dan cover halaman `/projects/[slug]` dengan label `Placeholder drawing`).
+Saat ini 2 preview proyek di `src/images/projects/` masih berupa gambar skematis `.svg` (ditampilkan di Interactive Folder, File Explorer preview, dan cover halaman `/projects/[slug]` dengan label `Placeholder drawing`).
 
 ### Daftar file placeholder
 - **Proyek (`src/images/projects/`):**
-  - `finpro-kemjar.svg` -> tampilan portal atau perbandingan handler vulnerable vs patched
   - `esp32-solar-bms.svg` -> foto rakitan hardware ESP32 + servo/LCD atau diagram blok sistem
   - `multimodal-route.svg` -> screenshot hasil pencarian rute dengan skor aksesibilitas
 
 ### Langkah penggantian (lihat juga [`src/images/README.md`](../src/images/README.md))
 1. Siapkan gambar asli berformat `.webp` (disarankan, ukuran `< 200 KB`) atau `.png`, rasio **16:10**, resolusi minimal **1280 x 800**.
 2. **Audit privasi sebelum menyimpan:** sensor/tutup nomor telepon, NPM, email pihak lain, token, dan nomor seri kredensial privat pada screenshot atau scan sertifikat.
-3. Simpan gambar ke folder terkait dengan nama dasar yang sama (misalnya `src/images/projects/finpro-kemjar.webp`).
+3. Simpan gambar ke folder terkait dengan nama dasar yang sama (misalnya `src/images/projects/esp32-solar-bms.webp`).
 4. Perbarui ekstensi import pada [`src/data/media.ts`](../src/data/media.ts) dari `.svg` ke `.webp` / `.png` (tetap pertahankan key slug/id pada `PROJECT_IMAGES` dan `CERTIFICATE_IMAGES`).
 5. Hapus file `.svg` placeholder lama, lalu jalankan `pnpm test && pnpm build`. Label `"Placeholder drawing"` pada File Explorer preview dan cover halaman case study akan hilang otomatis ketika berkas bukan lagi `.svg`.
 
@@ -36,12 +35,12 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 - [ ] **Tautan Kredensial Sertifikat (`credentialUrl`):** Isi `credentialUrl` pada 3 entri sertifikat di `src/data/projects.ts` bila tautan Credly/NetAcad/Red Hat publik sudah tersedia.
 - [ ] **Tautan Repositori & Demo Proyek:**
   - `PRJ-01` Lintara: ubah visibilitas repo menjadi publik lalu isi `repoUrl` di `src/data/projects.ts`.
-  - `PRJ-03` ESP32 Smart Solar Tracker & BMS: publikasikan repo firmware + dokumentasi pinout lalu isi `repoUrl`.
-  - `PRJ-04` NTD (Group 11): konfirmasi izin tautan repo & live URL sebelum dimasukkan.
+  - `PRJ-02` ESP32 Smart Solar Tracker & BMS: publikasikan repo firmware + dokumentasi pinout lalu isi `repoUrl`.
+  - `PRJ-03` NTD (Group 11): konfirmasi izin tautan repo & live URL sebelum dimasukkan.
   - `LAB-01`: tambahkan `repoUrl` bila repositori sudah publik.
 - [ ] **Konfirmasi Fakta, Tanggal & CV PDF:**
   - Konfirmasi email publik (`zakialkhairi16@gmail.com`), tahun masuk UI (`2023` vs `2024`), periode Asisten Dosen *Matematika Lanjut*, serta status entri CV (IME FTUI, SMA Negeri 8 Jakarta, CCNA ITN, Red Hat RH104).
-  - Perbarui `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` agar memuat peran TA, Lintara, dan Finpro Kemjar (tanpa nomor telepon pribadi atau NPM).
+  - Perbarui `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` agar memuat peran TA dan Lintara (tanpa nomor telepon pribadi atau NPM).
   - Arsipkan atau perbarui `AGENTS.md` agar tidak bertentangan dengan token visual [`docs/FIGMA_TOKENS_EXTRACTED.md`](./FIGMA_TOKENS_EXTRACTED.md).
 - [ ] **Tindak Lanjut Temuan Privasi (`C-1` di `docs/AUDIT_REPORT_V2.md`):** Selesaikan item di luar repositori kode sesuai catatan pemilik.
 
@@ -51,12 +50,11 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 - [x] `pnpm tsc --noEmit` lulus tanpa error.
 - [x] `pnpm lint` lulus tanpa error atau warning.
-- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, catatan pendidikan UI + SMAN 8 Jakarta & 3 sertifikasi, mapping media 4 proyek + 3 sertifikat, 4 project slugs, dan 2 note slugs).
+- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, catatan pendidikan UI + SMAN 8 Jakarta & 3 sertifikasi, mapping media 3 proyek + 3 sertifikat, 3 project slugs, dan 2 note slugs).
 - [x] `pnpm build` lulus dan menghasilkan seluruh rute produksi:
   - `/`
   - `/projects`
   - `/projects/lintara`
-  - `/projects/finpro-kemjar`
   - `/projects/esp32-smart-solar-tracker`
   - `/projects/ntd`
   - `/notes/pmtiles-maplibre-transit-maps`
@@ -69,23 +67,22 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 ---
 
-## 4. Smoke Test 10 Poin (`https://zakialkhairi.vercel.app`)
+## 4. Smoke Test 9 Poin (`https://zakialkhairi.vercel.app`)
 
 Jalankan setelah status deployment di Vercel menjadi `Ready`.
 
 1. [ ] **Favicon di tab browser.** Tema browser gelap: logo putih. Tema terang: logo hitam. Bila yang lama masih muncul, buka jendela privat.
 2. [ ] **Hero magnetic.** Di desktop, teks status condong mengikuti mouse dan kembali ke tengah saat mouse keluar. Di HP teksnya diam.
 3. [ ] **Ikon stack.** Semua logo tampil dan terbaca di tema gelap dan terang.
-4. [ ] **Folder dan File Explorer.** Hover membuka kipas gambar. Klik membuka jendela. `Details` dan `Icons` sama-sama berisi 6 proyek dan 3 sertifikat. `Esc` dan tombol Back menutupnya tanpa keluar dari halaman utama.
-5. [ ] **`⌘K` / `Ctrl+K`.** Cari `ntd`, tekan `Enter`, halaman NTD terbuka. Saat explorer terbuka, `⌘K` menutup explorer lebih dulu.
-6. [ ] **Case study.** `/projects/ntd`, `/projects/lintara`, `/projects/finpro-kemjar`, dan `/projects/esp32-smart-solar-tracker` tampil lengkap dari cover sampai Prev / Next Project.
-7. [ ] **Mobile 390px.** Tidak ada scroll mendatar di `/`, `/projects`, dan `/projects/ntd`. `Home` dan `Projects` tetap di tengah.
-8. [ ] **Contact.** Email, GitHub, dan LinkedIn membuka tujuan yang benar. Tidak ada footer kredit maupun tautan di pojok kanan bawah.
-9. [ ] **Pratinjau tautan.** `/opengraph-image` menampilkan logo heksagon, nama, dan `Computer Engineering, Universitas Indonesia`. Uji `/` dan `/projects/ntd` di LinkedIn Post Inspector.
-10. [ ] **Keluaran mesin.** Perintah di bawah mencetak `200` untuk semua alamat, `308` untuk alamat lama NTD, dan `404` untuk `/nope`.
+4. [ ] **Folder dan File Explorer.** Hover membuka kipas gambar. Klik membuka jendela. `Details` dan `Icons` sama-sama berisi 5 proyek dan 3 sertifikat. `Esc` dan tombol Back menutupnya tanpa keluar dari halaman utama.
+5. [ ] **Case study.** `/projects/ntd`, `/projects/lintara`, dan `/projects/esp32-smart-solar-tracker` tampil lengkap dari cover sampai Prev / Next Project.
+6. [ ] **Mobile 390px.** Tidak ada scroll mendatar di `/`, `/projects`, dan `/projects/ntd`. `Home` dan `Projects` tetap di tengah.
+7. [ ] **Contact.** Email, GitHub, dan LinkedIn membuka tujuan yang benar. Tidak ada footer kredit maupun tautan di pojok kanan bawah.
+8. [ ] **Pratinjau tautan.** `/opengraph-image` menampilkan logo heksagon, nama, dan `Computer Engineering, Universitas Indonesia`. Uji `/` dan `/projects/ntd` di LinkedIn Post Inspector.
+9. [ ] **Keluaran mesin.** Perintah di bawah mencetak `200` untuk semua alamat, `308` untuk alamat lama NTD, dan `404` untuk `/nope`.
 
 ```bash
-for p in / /projects /projects/lintara /projects/finpro-kemjar /projects/esp32-smart-solar-tracker /projects/ntd \
+for p in / /projects /projects/lintara /projects/esp32-smart-solar-tracker /projects/ntd \
   /notes/pmtiles-maplibre-transit-maps /notes/esp32-dual-core-freertos-solar-bms \
   /llms.txt /index.md /sitemap.xml /robots.txt /opengraph-image /favicon.ico \
   /projects/multimodal-accessibility-route /nope; do

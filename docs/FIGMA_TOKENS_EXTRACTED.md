@@ -115,7 +115,7 @@ Three limits of the import:
 | `--bg` | `#09090b` | `#ffffff` | Figma `1:1125`, brief |
 | `--surface` | `#111113` | `#fafafa` | brief |
 | `--surface-elevated` | `#18181b` | `#f4f4f5` | Figma chip fill |
-| `--window` | `#0c0c0e` | `#ffffff` | brief, file explorer and command palette |
+| `--window` | `#0c0c0e` | `#ffffff` | brief, file explorer |
 | `--fg` | `#fafafa` | `#09090b` | chanhdai.com |
 | `--fg-secondary` | `#e4e4e7` | `#27272a` | summaries, details, chips |
 | `--fg-muted` | `#a1a1aa` | `#52525b` | brief, next to Figma `#9f9fa9` |
@@ -213,7 +213,7 @@ Design read: personal portfolio for internship recruiters and engineers, in a qu
 - **Dark default with a working light theme (R-21):** technical audience and owner preference.
 - **Lucide icons (R-04):** only where the icon names the fact (place, time, mail, study) or an action.
 - **Arrows (R-08):** `↗` leaves the page, `→` opens a detail page. Buttons that do neither have none.
-- **Blur (R-10):** the sticky header, and 2px behind the command palette so the page recedes.
+- **Blur (R-10):** the sticky header.
 - **Two folders (R-14):** nine projects and three certificates took most of the page. Closed, they take one screen row, and both kinds stay one click away.
 - **A window for the files:** the list needs the full width for its columns, and closing it returns to the same place on the page.
 
@@ -251,7 +251,7 @@ Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout a
 | Pictures | `src/data/media.ts`, `src/images/README.md` |
 
 - **Open state is the URL hash:** `/#folder-projects` and `/#folder-certificates`. Back closes the window, and Back from a case study reopens it. To open a folder from code, call `openFolder`.
-- **Native `<dialog>`:** the browser gives the focus trap, `Esc`, and focus return. `⌘K` closes the window first, because a modal dialog makes the rest of the page inert.
+- **Native `<dialog>`:** the browser gives the focus trap, `Esc`, and focus return.
 - **Window:** `max-w-4xl` (896 px). `Icons` shows 2 columns, 3 from 512 px of list width.
 - **Columns follow the width of the list**, not the viewport, so they also drop out next to an open preview. Status and Date need 512 px, Type and Stack need 840 px.
 - **Folder motion:** hover or keyboard focus tips the front lip (`rotateX -16deg`) and fans the three pictures out on one spring (340 / 24 / 0.8). Poses are in `CARDS`. Touch screens show a still peek. Reduced motion keeps the folder shut.

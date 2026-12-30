@@ -11,7 +11,6 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [ ] **Public email confirmation:** Confirm `zakialkhairi16@gmail.com` is the exact email you want exposed publicly (and scraped by bots), or switch to a dedicated alias. `TODO-03` **Checked:** the address is shown on the site today.
 - [x] **Production site URL (`NEXT_PUBLIC_SITE_URL`):** Decide between default Vercel domain (`https://<slug>.vercel.app`) or custom domain so `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `/llms.txt`, and JSON-LD resolve properly. **Checked:** the default domain `https://zakialkhairi.vercel.app` is in use. Canonical, sitemap, robots, OG image, and JSON-LD all point to it. Set the variable only for a custom domain.
 - [ ] **GitHub Heatmap Token (`GITHUB_TOKEN`):** Generate a fine-grained read-only GitHub token (no write scopes) and store it strictly in **Vercel Environment Variables** (server-side only, never `NEXT_PUBLIC_`). `TODO-14` **Checked:** optional since Phase R1. Without a token the graph uses the public mirror `github-contributions-api.jogruber.de`, so real data shows either way.
-- [x] **Finpro Kemjar vs. Smart PLTS repo verification:** Confirm whether `https://github.com/zakialkhairi/finpro-kemjar` exclusively hosts the Next.js 16 SQLi/IDOR security web app, or if the Smart PLTS ESP32 (`FINPRO KEMJAR GROUP 25`) documentation lives in a separate repo/branch. Fix the link mapping in `src/data/projects.ts` accordingly. **Checked:** both branches contain only the Next.js app. The link mapping is correct.
 - [x] **Privacy check:** Verify no phone number, birth date, student ID (NPM), or private API credentials appear anywhere in `src/`, `docs/`, `public/`, `/llms.txt`, or JSON-LD. **Checked:** no match in tracked text files, the CV PDF, `/llms.txt`, or JSON-LD. `src/data/content.test.mjs` rejects phone numbers in `src/`.
 
 ---
@@ -20,9 +19,8 @@ Track every missing URL, asset, environment variable, or fact check here before 
 
 ### Flagship Projects
 - [ ] `PRJ-01` Lintara — Live: `https://lintara-sage.vercel.app/` · Repo: `https://github.com/zakialkhairi/Lintara` `TODO-17` **Checked:** the live site works, but the repo returns 404 for visitors. Make it public, then set `repoUrl` in `src/data/projects.ts`. The link stays hidden until then.
-- [x] `PRJ-02` Finpro Kemjar — Live: `https://finpro-kemjar.vercel.app/` · Repo: `https://github.com/zakialkhairi/finpro-kemjar` *(scope verified above)*
-- [ ] `PRJ-03` ESP32 Smart Solar Tracker & BMS — Add GitHub repo URL (or mark `private / academic`) + optional demo video/photo link. `TODO-06` **Checked:** no matching repo found.
-- [ ] `PRJ-04` NTD (Navigation of Transportation for Disabled), Group 11 — Add GitHub repo URL (confirm org/repo visibility) + optional live demo URL. `TODO-07` **Checked:** probably `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` (public, live at `https://ntd-web.vercel.app`). Zaki needs to confirm before it is linked.
+- [ ] `PRJ-02` ESP32 Smart Solar Tracker & BMS — Add GitHub repo URL (or mark `private / academic`) + optional demo video/photo link. `TODO-06` **Checked:** no matching repo found.
+- [ ] `PRJ-03` NTD (Navigation of Transportation for Disabled), Group 11 — Add GitHub repo URL (confirm org/repo visibility) + optional live demo URL. `TODO-07` **Checked:** probably `pachamat06/NTD---Navigasi-Transportasi-Umum-untuk-Penyandang-Disabilitas` (public, live at `https://ntd-web.vercel.app`). Zaki needs to confirm before it is linked.
 
 ### Labs & Coursework Archive
 - [ ] `LAB-01` AVR Assembly Hardware Modules — Add repo URL. `TODO-11` **Checked:** a public repo for the Smart Door Lock exists. Zaki needs to approve the link.
@@ -36,10 +34,9 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [ ] **Outline / alternate avatar (optional):** Stylistic outline or high-contrast variant if keeping the dual-style avatar hover from `chanhdai.com`.
 - [ ] **Project previews:** The file explorer shows placeholder drawings. Replace them with 16:10 WebP screenshots, under 200 KB, as described in `src/images/README.md`: `TODO-12`
   - [x] Lintara (logo)
-  - [ ] Finpro Kemjar (portal UI / patched diff snippet)
   - [ ] ESP32 Smart Solar Tracker (hardware wiring photo or CAD block diagram)
   - [ ] NTD (architecture flow / test report)
-- [ ] **Resume PDF (`public/resume-zaki.pdf`):** Upload current ATS-friendly CV (strip personal phone number if undesired on a public site, or link to LinkedIn/email request). `TODO-13` **Checked:** the site links to `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf`. That file does not mention the TA role, Lintara, or Finpro Kemjar yet, and it still lists Applytics, which is no longer on the site.
+- [ ] **Resume PDF (`public/resume-zaki.pdf`):** Upload current ATS-friendly CV (strip personal phone number if undesired on a public site, or link to LinkedIn/email request). `TODO-13` **Checked:** the site links to `/Muhammad_Zaki_Al_Khairi_CV_EN.pdf`. That file does not mention the TA role or Lintara yet, and it still lists Applytics, which is no longer on the site.
 
 ---
 
@@ -51,7 +48,6 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [ ] **Cisco CCNA SRWE badge URL:** Add Credly/NetAcad verification link for *CCNA: Switching, Routing, and Wireless Essentials* (completed May 28, 2026) if public. Set `credentialUrl` in `src/data/projects.ts`. The explorer already labels all three certificates `Verified`, so each one should get a link.
 - [ ] **`[TODO_METRIC]` values (only add real, verifiable figures):**
   - [ ] Lintara: exact station/stop count covered + PMTiles bundle size / first-paint timing. **Checked:** 115 stations (84 KRL, 13 MRT Jakarta, 18 LRT Jabodebek). The map archive is 25 MB, and opening the KRL map on a desktop screen reads about 390 KB in five requests. First paint on slow networks is still open. `TODO_METRIC-01`
-  - [x] Finpro Kemjar: exact number/list of SQLi & IDOR endpoints demonstrated and patched. **Checked:** SQL injection on `POST /api/login` and `GET /api/search`, IDOR on `GET /api/profile`. All three are fixed on the patched branch.
   - [ ] ESP32 Solar Tracker: sensor sampling rate, queue sizes, or alert thresholds from `main.cpp`. `TODO_METRIC-02`
   - [x] NTD (Group 11): backend framework, Zaki's part, and test count. **Checked:** Express.js with TypeScript. Zaki was AI/Data Engineer & QA Lead (confirmed by Zaki). The backend has 322 Jest tests in 27 files, and there are no Playwright tests, so the site no longer mentions them. `TODO_METRIC-03`
 - [ ] **Optional extra projects to decide on:** Keep out of the 4-item Labs strip, or swap in *Is There Anyone?* (2D Java indie horror game) / *SusunJadwal* only if repos are public and polished.

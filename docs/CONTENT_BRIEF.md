@@ -14,7 +14,7 @@
 | Full Name | Muhammad Zaki Al Khairi |
 | Short Name / Handle | Zaki · `@zakialkhairi` |
 | Monogram | `ZK` |
-| Role Line | Computer Engineering Student · Systems, Networking & Web |
+| Role Line | Computer Engineering Student |
 | Institution | Universitas Indonesia — Dept. of Electrical Engineering, Faculty of Engineering |
 | Location | Jakarta Selatan / Depok, Indonesia |
 | Timezone | `Asia/Jakarta` (WIB, UTC+7) |
@@ -64,7 +64,6 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 - `02 //PROJECTS` → `/projects`
 - `03 //STACK` → `/#stack`
 - `04 //NOTES` → `/#notes`
-- Action button: `⌘K` (Command Palette trigger)
 
 ---
 
@@ -88,24 +87,6 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
   - Documented UI/map iterations via Architecture Decision Records (theme switcher, map sidebar layout, and mode hub routing across v2.1–v2.2 updates).
   - Kept the map interface dark and minimal to preserve legibility over transit lines and crowd layers.
 - **Outcome / Current Status:** Live on Vercel and actively refined as a solo project. `[TODO_METRIC: verified station/route count & baseline latency]`
-
----
-
-### `PRJ-02` · Finpro Kemjar
-- **Slug:** `finpro-kemjar`
-- **Year:** `2026`
-- **Type:** Network Security Final Project · Security Lab
-- **Status:** `DEPLOYED`
-- **Live URL:** `https://finpro-kemjar.vercel.app/`
-- **Repository:** `https://github.com/zakialkhairi/finpro-kemjar` `[VERIFY_REPO_SCOPE]`
-- **Stack Tags:** `Next.js 16`, `TypeScript`, `SQLite`, `Vercel`
-- **One-line Summary:** Controlled academic portal seeded with 21 test accounts to demonstrate SQL Injection and IDOR exploitation alongside patched fixes.
-- **Problem:** Abstract security slides rarely show how authorization gaps and raw query construction fail under real HTTP requests. The course capstone required a reproducible target environment that could be both exploited safely and remediated cleanly.
-- **Architecture:** Full-stack Next.js 16 application backed by an embedded SQLite database pre-populated with 21 synthetic student/staff accounts. Separate Git branches isolate vulnerable implementations from their remediated counterparts.
-- **Key Decisions & Trade-offs:**
-  - Selected SQLite over a managed database server so the vulnerable dataset stays deterministic, lightweight, and easy to reset between demonstrations.
-  - Restricted the scope to synthetic test records with zero real user credentials.
-- **Outcome / Current Status:** Deployed for academic demonstration with documented vulnerable and remediated code paths. `[TODO_METRIC: list of specific SQLi/IDOR endpoints remediated]`
 
 ---
 
@@ -230,11 +211,12 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 | §5 `PRJ-01` | Covers BRT, LRT Jakarta, and TransJakarta | The live site has KRL (84 stations), MRT Jakarta (13), and LRT Jabodebek (18). TransJakarta is `Segera Hadir` | Rail only, 115 stations, TransJakarta coming soon |
 | §5 `PRJ-01` | Public repository link | The URL returns 404 for visitors | Link hidden |
 | §5 `PRJ-01` | Switched from hosted tiles, dark map, releases v2.1 to v2.2 | PMTiles was the first choice. The theme switcher, light theme, and sidebar arrived in v2.3 | Wording corrected |
-| §5 `PRJ-02` | No team size | The repository lists two members | Team of two, 1 admin and 20 student accounts, endpoints named |
 | §5 `PRJ-05` | Personal project, TypeScript throughout | Course repository by a team of four, with Zaki on the frontend. The API is JavaScript | Team project, frontend role |
 | §6 `LAB-02` | Smart Door Lock | Group project | Marked as a group project |
 | §6 `LAB-03` | Implemented on an Intel FPGA, year open | The course report shows ModelSim simulation and Quartus synthesis. Commits date from December 2025 | Simulated and synthesized, Dec 2025 |
 | §9 | Two planned notes | The PMTiles and SQLi/IDOR notes are live | FreeRTOS note not written |
 | §10 | `STATUS`: `DEV` | `v1.0.0` is tagged | `PRODUCTION`, plus a `BUILD` cell |
+
+**Removed at Zaki's request (2026-12-30):** Finpro Kemjar and the search box with its `⌘K` palette. The role line is now only `Computer Engineering Student`.
 
 **Kept from the CV, not mentioned in this brief:** IME FTUI staff role (Feb to Dec 2025), SMA Negeri 8 Jakarta (2021 to 2024), CCNA: Introduction to Networks (2026), and Red Hat RH104 (2026). They stay on the site until the owner asks to remove them.

@@ -20,7 +20,6 @@ test("all flagship project slugs and two required technical note slugs exist", (
     projects.map((item) => item.slug),
     [
       "lintara",
-      "finpro-kemjar",
       "esp32-smart-solar-tracker",
       "ntd",
     ],

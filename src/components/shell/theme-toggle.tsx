@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 
-export function toggleTheme() {
+function toggleTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
   root.dataset.theme = next;
