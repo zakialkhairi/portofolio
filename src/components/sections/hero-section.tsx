@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ZkMark } from "@/components/shell/marks";
+import { HeroCover } from "@/components/motion/hero-motion";
 import { siteConfig } from "@/data/site-config";
 
 function Avatar() {
@@ -30,11 +30,7 @@ function Avatar() {
 export function HeroSection() {
   return (
     <section id="hero" aria-labelledby="hero-title">
-      <div className="hatch screen-line-after flex h-36 items-center justify-center sm:h-44">
-        <div data-hero-mark className="text-fg-subtle">
-          <ZkMark className="h-12 sm:h-14" />
-        </div>
-      </div>
+      <HeroCover />
 
       <div className="grid grid-cols-[auto_1fr]">
         <div className="flex items-center border-r border-edge p-1.5 sm:row-span-2">

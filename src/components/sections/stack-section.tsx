@@ -1,3 +1,4 @@
+import { StaggerItem } from "@/components/motion/stagger-item";
 import { Section } from "@/components/shell/section";
 import { stack } from "@/data/projects";
 
@@ -10,10 +11,13 @@ export function StackSection() {
             <dt className="text-xs leading-7 font-medium text-fg-subtle max-sm:leading-5">{name}</dt>
             <dd>
               <ul className="flex flex-wrap gap-1.5">
-                {items.map((item) => (
-                  <li key={item} className="chip">
-                    {item}
-                  </li>
+                {items.map((item, index) => (
+                  <StaggerItem key={item} index={index} className="group">
+                    {/* The li keeps still under the pointer, the chip inside it lifts. */}
+                    <span className="chip block transition-[translate,color,background-color,border-color] motion-safe:group-hover:-translate-y-px">
+                      {item}
+                    </span>
+                  </StaggerItem>
                 ))}
               </ul>
             </dd>

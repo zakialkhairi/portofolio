@@ -1,0 +1,96 @@
+"use client";
+
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
+
+/** label is shown in the header, nav is the data-section-link that gets the underline. */
+const SECTIONS: Record<string, { label: string; nav: string | null }> = {
+  hero: { label: "Home", nav: "hero" },
+  overview: { label: "Overview", nav: "hero" },
+  about: { label: "About", nav: "hero" },
+  github: { label: "GitHub", nav: "hero" },
+  stack: { label: "Stack", nav: "stack" },
+  projects: { label: "Projects", nav: "projects" },
+  flagship: { label: "Projects", nav: "projects" },
+  labs: { label: "Labs", nav: "projects" },
+  experience: { label: "Experience", nav: "experience" },
+  education: { label: "Education", nav: "experience" },
+  certifications: { label: "Certifications", nav: "experience" },
+  notes: { label: "Notes", nav: "notes" },
+  contact: { label: "Contact", nav: null },
+};
+
+/** Scroll-spy: the section in the band under the header, or the last one at the end of the page. */
+export function useActiveSection(pathname: string) {
+  const [spied, setSpied] = useState<{ id: string; last: string } | null>(null);
+  const [atEnd, setAtEnd] = useState(false);
+  const { scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollYProgress, "change", (value) => setAtEnd(value > 0.995));
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const inBand = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) inBand.add(target);
+          else inBand.delete(target);
+        }
+        const current = sections.findLast((section) => inBand.has(section));
+        if (current) setSpied({ id: current.id, last: sections[sections.length - 1].id });
+      },
+      { rootMargin: "-56px 0px -70% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => {
+      observer.disconnect();
+      setSpied(null);
+    };
+  }, [pathname]);
+
+  return spied ? (SECTIONS[atEnd ? spied.last : spied.id] ?? null) : null;
+}
+
+/** 1px reading progress on the bottom edge of the header. */
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const smooth = useSpring(scrollYProgress, { stiffness: 280, damping: 34, mass: 0.25 });
+  const reduced = usePrefersReducedMotion();
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX: reduced ? scrollYProgress : smooth }}
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-zinc-400/60 light:bg-zinc-300/70"
+    />
+  );
+}
+
+/** "Projects · 64%", on desktop once the hero is behind. */
+export function SectionTelemetry({ label }: { label?: string }) {
+  const [past, setPast] = useState(false);
+  const [percent, setPercent] = useState(0);
+  const { scrollY, scrollYProgress } = useScroll();
+  useMotionValueEvent(scrollY, "change", (value) => setPast(value > 140));
+  useMotionValueEvent(scrollYProgress, "change", (value) => setPercent(Math.round(value * 100)));
+
+  return (
+    <p
+      aria-hidden="true"
+      className={`ml-2 flex gap-1 overflow-hidden font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden ${past && label ? "opacity-100" : "opacity-0"}`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={label}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.18 }}
+        >
+          {label}
+        </motion.span>
+      </AnimatePresence>
+      <span>· {percent}%</span>
+    </p>
+  );
+}

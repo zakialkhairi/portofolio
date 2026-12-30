@@ -146,7 +146,7 @@ Two limits of the import:
 
 ## 7. One-line reasons (antislop R-31)
 
-Design read: personal portfolio for internship recruiters and engineers, in a quiet hairline-architecture language. Dial: **ENERGY 1 / RHYTHM 2 / MOTION 1**. Phase R2 may raise MOTION.
+Design read: personal portfolio for internship recruiters and engineers, in a quiet hairline-architecture language. Dial: **ENERGY 1 / RHYTHM 2 / MOTION 1**. Phase R2 raised MOTION to 3 (section 8).
 
 - **Hatch and hairlines (R-07):** they mark where a panel ends. Nothing is drawn behind text.
 - **Geist and Geist Mono (R-06):** owner decision, the same family as the primary reference.
@@ -159,13 +159,17 @@ Design read: personal portfolio for internship recruiters and engineers, in a qu
 
 ---
 
-## 8. Hooks for Phase R2
+## 8. Motion (Phase R2)
 
-| Hook | Where |
+Dial: **MOTION 3**. Only `motion/react` and CSS. Components are in `src/components/motion/`.
+
+| Motion | Purpose |
 |---|---|
-| Section ids | `hero`, `overview`, `about`, `github`, `stack`, `projects`, `labs`, `experience`, `education`, `certifications`, `notes`, `contact` |
-| `data-section-link="<id>"` | every header link, for the active underline. The link is `position: relative`. |
-| `data-hero-mark` | wrapper of the ZK mark in the cover, for parallax |
-| `MotionProvider`, `usePrefersReducedMotion` | `src/components/motion/motion-provider.tsx`, kept for R2 |
+| Header progress line, `Section · %` label, sliding underline | where the reader is |
+| Cover mark draw, parallax, mouse crosshair | the one authored moment, on the cover |
+| Section rise, rule draw-in, separator crosshairs | marks the start of a panel |
+| Row and chip stagger, hover nudges | a list reads as a list, a row reads as clickable |
+| Timeline line growth | progress through the history |
+| Heatmap wave | weeks read left to right, as time does |
 
-Removed in R1: CAD ruler, ambient FX and sound, FIG_001 intro, cursor crosshair, scroll reveal. All of them are in git before the R1 commit.
+Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout animations. It does not cover motion values bound to `style`, so those components check `usePrefersReducedMotion`. CSS motion is stopped by the global rule in `globals.css`.

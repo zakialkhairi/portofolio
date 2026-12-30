@@ -1,3 +1,4 @@
+import { HeatmapWave, WaveColumn } from "@/components/motion/heatmap-wave";
 import { Section } from "@/components/shell/section";
 import { siteConfig } from "@/data/site-config";
 import { type Day, type Level, WEEKS } from "@/lib/contributions";
@@ -32,9 +33,9 @@ export async function GithubContributions() {
       <div className="px-4 py-4">
         {/* The rtl box opens on the newest weeks when it has to scroll. */}
         <div dir="rtl" className="overflow-x-auto pb-1 [scrollbar-width:none]">
-          <div dir="ltr" role="img" aria-label={summary} className="mx-auto flex w-max gap-[3px]">
+          <HeatmapWave label={summary}>
             {weeks.map((week, index) => (
-              <div key={week[0].date} className="flex flex-col gap-[3px]">
+              <WaveColumn key={week[0].date} index={index}>
                 {/* A month label sits over the first full week of that month. */}
                 <span className="h-4 w-0 text-[10px] leading-3 whitespace-nowrap text-fg-subtle">
                   {Number(week[0].date.slice(8)) <= 7 && index < WEEKS - 1 && monthOf(week[0].date)}
@@ -42,9 +43,9 @@ export async function GithubContributions() {
                 {week.map((day) => (
                   <span key={day.date} title={describe(day)} className={`${CELL} ${LEVELS[day.level]}`} />
                 ))}
-              </div>
+              </WaveColumn>
             ))}
-          </div>
+          </HeatmapWave>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="meta">

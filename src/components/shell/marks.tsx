@@ -1,7 +1,9 @@
 type MarkProps = { className?: string };
 
-/** ZK monogram: single strokes on an 8-unit grid. */
-export function ZkMark({ className }: MarkProps) {
+const ZK_STROKES = ["M4 6.5H40L8 41.5H44", "M59 4V44", "M98 5L62 27", "M74 20L98 43"];
+
+/** ZK monogram: single strokes on an 8-unit grid. draw traces them on load, in CSS only. */
+export function ZkMark({ className, draw }: MarkProps & { draw?: boolean }) {
   return (
     <svg
       viewBox="0 0 104 48"
@@ -10,7 +12,9 @@ export function ZkMark({ className }: MarkProps) {
       strokeMiterlimit="10"
       className={`fill-none stroke-current ${className ?? ""}`}
     >
-      <path d="M4 6.5H40L8 41.5H44M59 4V44M98 5L62 27M74 20L98 43" />
+      {ZK_STROKES.map((d) => (
+        <path key={d} d={d} pathLength={draw ? 1 : undefined} className={draw ? "stroke-draw" : undefined} />
+      ))}
     </svg>
   );
 }

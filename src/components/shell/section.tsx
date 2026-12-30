@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SectionReveal } from "@/components/motion/section-reveal";
 import { PanelSeparator } from "@/components/shell/panel-separator";
 
 type SectionProps = {
@@ -19,11 +20,13 @@ export function Section({ id, title, count, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
       <PanelSeparator />
-      <h2 id={`${id}-title`} className="title-section screen-line-after px-4 py-2.5">
-        {title}
-        <Count value={count} />
-      </h2>
-      {children}
+      <SectionReveal>
+        <h2 id={`${id}-title`} className="title-section screen-line-after draw-line px-4 py-2.5">
+          {title}
+          <Count value={count} />
+        </h2>
+        {children}
+      </SectionReveal>
     </section>
   );
 }
@@ -32,14 +35,17 @@ export function Section({ id, title, count, children }: SectionProps) {
 export function SubSection({ id, title, count, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
-      <h2
-        id={`${id}-title`}
-        className="border-y border-edge bg-surface px-4 py-2 text-sm font-medium text-fg-secondary"
-      >
-        {title}
-        <Count value={count} />
-      </h2>
-      {children}
+      <SectionReveal>
+        {/* The bottom rule is a pseudo-element, so it can draw in. */}
+        <h2
+          id={`${id}-title`}
+          className="draw-line relative border-y border-edge border-b-transparent bg-surface px-4 py-2 text-sm font-medium text-fg-secondary after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-edge"
+        >
+          {title}
+          <Count value={count} />
+        </h2>
+        {children}
+      </SectionReveal>
     </section>
   );
 }

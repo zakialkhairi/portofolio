@@ -1,12 +1,17 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { StaggerItem } from "@/components/motion/stagger-item";
 import { GitHubMark } from "@/components/shell/marks";
 import { Section, SubSection } from "@/components/shell/section";
 import { labs, type LabItem, type Project, projects, type ProjectStatus } from "@/data/projects";
 import { pad } from "@/lib/pad";
 
 const MAX_TAGS = 5;
+// Row hover: the title slides 2px and the arrow steps out diagonally.
+const SLIDE = "inline-block transition-transform duration-200 ease-spring motion-safe:group-hover:translate-x-0.5";
+const NUDGE =
+  "transition-[translate,color] duration-200 ease-spring motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5";
 
 const STATUS_LABELS: Record<ProjectStatus, string> = {
   ACTIVE: "Live",
@@ -55,9 +60,10 @@ function Tags({ items }: { items: string[] }) {
 export function ProjectList({ items }: { items: Project[] }) {
   return (
     <ul className="divide-y divide-edge">
-      {items.map(({ slug, title, year, status, summary, stack, liveUrl, repoUrl }) => (
-        <li
+      {items.map(({ slug, title, year, status, summary, stack, liveUrl, repoUrl }, index) => (
+        <StaggerItem
           key={slug}
+          index={index}
           className="group relative px-4 py-4 transition-colors duration-150 hover:bg-surface sm:py-5"
         >
           <div className="flex items-start justify-between gap-3">
@@ -67,7 +73,7 @@ export function ProjectList({ items }: { items: Project[] }) {
                   href={`/projects/${slug}`}
                   className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--focus-ring)"
                 >
-                  {title}
+                  <span className={SLIDE}>{title}</span>
                 </Link>
               </h3>
               {status && <StatusTag status={status} />}
@@ -75,7 +81,7 @@ export function ProjectList({ items }: { items: Project[] }) {
             <div className="flex min-h-8 shrink-0 items-center">
               {liveUrl && (
                 <IconLink href={liveUrl} label={`${title}, live site`}>
-                  <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  <ArrowUpRight aria-hidden="true" className={`size-4 ${NUDGE}`} strokeWidth={1.75} />
                 </IconLink>
               )}
               {repoUrl && (
@@ -86,7 +92,7 @@ export function ProjectList({ items }: { items: Project[] }) {
               <span className="meta-mono ml-2">{year}</span>
               <ArrowRight
                 aria-hidden="true"
-                className="ml-3 size-4 text-fg-subtle transition-colors duration-150 group-hover:text-fg"
+                className={`ml-3 size-4 text-fg-subtle group-hover:text-fg ${NUDGE}`}
                 strokeWidth={1.75}
               />
             </div>
@@ -95,7 +101,7 @@ export function ProjectList({ items }: { items: Project[] }) {
             {summary}
           </p>
           <Tags items={stack} />
-        </li>
+        </StaggerItem>
       ))}
     </ul>
   );
@@ -104,11 +110,17 @@ export function ProjectList({ items }: { items: Project[] }) {
 export function LabList({ items }: { items: LabItem[] }) {
   return (
     <ul className="divide-y divide-edge">
-      {items.map((lab) => (
-        <li key={lab.title} className="px-4 py-3.5">
+      {items.map((lab, index) => (
+        <StaggerItem
+          key={lab.title}
+          index={index}
+          className="group px-4 py-3.5 transition-colors duration-150 hover:bg-surface"
+        >
           <div className="flex flex-wrap items-baseline gap-x-3">
             <span className="meta-mono">LAB-{pad(labs.indexOf(lab) + 1)}</span>
-            <h3 className="text-sm leading-6 font-medium text-fg">{lab.title}</h3>
+            <h3 className="text-sm leading-6 font-medium text-fg">
+              <span className={SLIDE}>{lab.title}</span>
+            </h3>
             <span className="meta-mono max-sm:w-full sm:ml-auto">{lab.period}</span>
           </div>
           <p className="mt-0.5 max-w-[76ch] text-[0.8125rem] leading-5 text-pretty text-fg-muted">
@@ -125,7 +137,7 @@ export function LabList({ items }: { items: LabItem[] }) {
               </>
             )}
           </p>
-        </li>
+        </StaggerItem>
       ))}
     </ul>
   );
