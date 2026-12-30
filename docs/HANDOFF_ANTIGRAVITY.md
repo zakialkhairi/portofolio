@@ -40,12 +40,12 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 | File | Fungsi |
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
-| `scroll-progress-bar.tsx` | garis progres, pill persen (`ReadingPercent`), scroll-spy (`useActiveSection`) |
+| `scroll-progress-bar.tsx` | garis progres, pill `Section · %` (`SectionTelemetry`), scroll-spy (`useActiveSection`) |
 | `hero-motion.tsx` | monogram, parallax, crosshair mouse |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
-| `heatmap-wave.tsx` | gelombang kolom heatmap |
+| `heatmap-wave.tsx` | gelombang kolom heatmap, tooltip per hari (`data-tip`, popover) |
 
 ### Shell, section, data, lib
 
@@ -66,6 +66,7 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 ## 2. Jebakan yang sudah ditemukan
 
 - `MotionConfig` tidak mengurangi motion value yang diikat ke `style`. Komponen seperti itu harus memeriksa `usePrefersReducedMotion`.
+- `MotionConfig` juga tidak mengurangi animasi string `transform` (dipakai agar jalan di compositor). Blok reduced motion di `globals.css` mematikannya lewat `[data-reveal]`, jadi elemen seperti itu wajib punya atribut tersebut.
 - `<dialog>` explorer adalah panggung transparan selayar. Ia baru ditutup di `onExitComplete`. Menutupnya lebih awal menghilangkan animasi keluar.
 - `history.back()` baru terjadi beberapa saat kemudian. Tutup folder hanya lewat `closeFolder`, yang menahan panggilan kedua.
 - Klik pertama pada item menggeser daftar. Karena itu klik ganda ditangani di `onClickCapture` jendela, bukan `onDoubleClick` per baris.

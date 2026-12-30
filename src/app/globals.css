@@ -139,6 +139,11 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    /* MotionConfig stops x, y, and scale, but not an animated transform string. */
+    [data-reveal] {
+      transform: none !important;
+    }
   }
 }
 
@@ -216,8 +221,8 @@
   grid-template-rows: 0fr;
   visibility: hidden;
   transition:
-    grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.22s;
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s;
 }
 
 .entry-panel > * {

@@ -1,9 +1,27 @@
 "use client";
 
-import { BriefcaseBusiness, ChevronsUpDown, GraduationCap } from "lucide-react";
+import { BriefcaseBusiness, ChevronsDownUp, ChevronsUpDown, GraduationCap } from "lucide-react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
+import { EASE } from "@/components/motion/section-reveal";
 
 const ICONS = { study: GraduationCap, work: BriefcaseBusiness };
+
+// Scrolled into view, the tree draws itself: the line, then its elbow, then the chips one by one.
+// Full transform strings, not y or scaleY: motion hands those to the compositor, off the main thread.
+const LINE = {
+  hidden: { transform: "scaleY(0)" },
+  shown: { transform: "scaleY(1)", transition: { duration: 0.45, ease: EASE } },
+};
+const ELBOW = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { delay: 0.35, duration: 0.12 } } };
+const CHIP = {
+  hidden: { opacity: 0, transform: "translateY(4px)" },
+  shown: (index: number) => ({
+    opacity: 1,
+    transform: "translateY(0px)",
+    transition: { delay: 0.45 + index * 0.025, duration: 0.1 },
+  }),
+};
 
 type EntryProps = {
   icon: keyof typeof ICONS;
@@ -27,7 +45,13 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
   const Icon = ICONS[icon];
 
   return (
-    <li className="px-4 py-3 not-first:screen-line-before">
+    <motion.li
+      initial="hidden"
+      whileInView="shown"
+      // A margin, not an amount: a tall entry on a zoomed screen could never show a set share of itself.
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+      className="px-4 py-3 not-first:screen-line-before"
+    >
       <div className="relative pl-10">
         <span
           aria-hidden="true"
@@ -35,7 +59,15 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
         >
           <Icon className="size-4 text-fg-muted" strokeWidth={1.5} />
         </span>
-        {chips.length > 0 && <span aria-hidden="true" className="absolute top-8 bottom-0 left-3.5 w-px bg-edge" />}
+        {chips.length > 0 && (
+          <motion.span
+            data-reveal
+            aria-hidden="true"
+            variants={LINE}
+            style={{ originY: 0 }}
+            className="absolute top-8 bottom-0 left-3.5 w-px bg-edge"
+          />
+        )}
 
         <div
           className={`relative -mx-2 rounded-md px-2 py-1.5 ${details.length > 0 ? "pr-9 transition-colors duration-150 hover:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-(--focus-ring)" : ""}`}
@@ -51,11 +83,13 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
                 className="text-left outline-none after:absolute after:inset-0 after:z-1"
               >
                 {title}
-                <ChevronsUpDown
+                <span
                   aria-hidden="true"
-                  className="absolute top-2.5 right-2 size-4 text-fg-subtle"
-                  strokeWidth={1.75}
-                />
+                  className="absolute top-2.5 right-2 grid text-fg-subtle *:col-start-1 *:row-start-1 *:size-4 *:transition-[opacity,scale] *:duration-[240ms]"
+                >
+                  <ChevronsUpDown className={open ? "scale-75 opacity-0" : ""} strokeWidth={1.75} />
+                  <ChevronsDownUp className={open ? "" : "scale-75 opacity-0"} strokeWidth={1.75} />
+                </span>
               </button>
             ) : (
               title
@@ -88,22 +122,27 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
       {chips.length > 0 && (
         <div className="relative pt-2 pl-10">
           {/* 19px: the 8px above the chips and half of a 22px chip. */}
-          <span
+          <motion.span
+            data-reveal
             aria-hidden="true"
+            variants={ELBOW}
             className="absolute top-0 left-3.5 h-[19px] w-4.5 rounded-bl-[6px] border-b border-l border-edge"
           />
           <ul className="flex flex-wrap gap-1.5">
-            {chips.map((chip) => (
-              <li
+            {chips.map((chip, index) => (
+              <motion.li
                 key={chip}
+                data-reveal
+                custom={index}
+                variants={CHIP}
                 className="rounded-[5px] border border-edge bg-surface px-2 py-0.5 font-mono text-[11px] leading-4 text-fg-muted sm:text-xs sm:leading-4"
               >
                 {chip}
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
       )}
-    </li>
+    </motion.li>
   );
 }

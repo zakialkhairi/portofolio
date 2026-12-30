@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ReadingPercent, ScrollProgressBar, useActiveSection } from "@/components/motion/scroll-progress-bar";
+import { ScrollProgressBar, SectionTelemetry, useActiveSection } from "@/components/motion/scroll-progress-bar";
 import { CommandPalette } from "@/components/shell/command-palette";
 import { ZkMark } from "@/components/shell/marks";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
@@ -64,7 +64,7 @@ export function SiteHeader() {
     ? "projects"
     : pathname.startsWith("/notes")
       ? "notes"
-      : section;
+      : (section?.nav ?? null);
 
   return (
     <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
@@ -78,7 +78,7 @@ export function SiteHeader() {
           <ZkMark className="h-[22px]" />
         </Link>
 
-        <ReadingPercent />
+        <SectionTelemetry label={section?.label} />
 
         <nav aria-label="Primary" className="ml-auto max-md:hidden">
           <NavList className="flex gap-1" linkClassName="h-9 px-2.5" active={active} underline />

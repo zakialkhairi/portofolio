@@ -224,14 +224,15 @@ Dial: **MOTION 3**. Only `motion/react` and CSS. Components are in `src/componen
 
 | Motion | Purpose |
 |---|---|
-| Header progress line, percent label, sliding underline | where the reader is. The underline names the section |
+| Header progress line, `Section · %` pill, sliding underline | where the reader is. From 1100px the pill hangs in the left rail, because the column has no room for it. Below that it shows the percent only |
 | Cover mark draw, parallax, mouse crosshair | the one authored moment, on the cover |
 | Section rise, rule draw-in, separator crosshairs | marks the start of a panel |
 | Row and chip stagger, hover nudges | a list reads as a list, a row reads as clickable |
-| Entry details fold open, 220 ms | the connector grows with them, so the chips keep their place in the tree |
-| Heatmap wave | weeks read left to right, as time does |
+| Entry details fold open, 240 ms, the fold icon swaps | the connector grows with them, so the chips keep their place in the tree |
+| Tree line draws in 450 ms, then the chips, 25 ms apart | shows which courses hang from the degree |
+| Heatmap wave, under 550 ms | weeks read left to right, as time does. A day shows its count at once on hover or tap |
 
-Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout animations. It does not cover motion values bound to `style`, so those components check `usePrefersReducedMotion`. CSS motion is stopped by the global rule in `globals.css`.
+Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout animations. It does not cover motion values bound to `style`, so those components check `usePrefersReducedMotion`. Nor does it cover an animated `transform` string, used where the compositor should do the work: the reduced motion block in `globals.css` stops those on `[data-reveal]`. CSS motion is stopped by the global rule in `globals.css`.
 
 ---
 

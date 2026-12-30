@@ -41,7 +41,7 @@ export async function GithubContributions() {
                   {Number(week[0].date.slice(8)) <= 7 && index < WEEKS - 1 && monthOf(week[0].date)}
                 </span>
                 {week.map((day) => (
-                  <span key={day.date} title={describe(day)} className={`${CELL} ${LEVELS[day.level]}`} />
+                  <span key={day.date} data-tip={describe(day)} className={`${CELL} ${LEVELS[day.level]}`} />
                 ))}
               </WaveColumn>
             ))}
