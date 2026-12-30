@@ -26,7 +26,7 @@ export const siteConfig = {
 
 /** One bullet each, in the About section and /index.md. About the person, not the projects. */
 export const about = [
-  "I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.",
+  "Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.",
   "I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.",
   "I follow new technology closely, and I'm most excited by tools that can learn, reason, and build alongside the people using them.",
 ];

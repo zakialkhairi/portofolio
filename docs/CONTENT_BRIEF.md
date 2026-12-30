@@ -47,7 +47,7 @@
 ### About Section (Short)
 Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 
-- I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.
+- Computer Engineering undergraduate at Universitas Indonesia, based in Jakarta.
 - I work across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.
 - I follow new technology closely, and I'm most excited by tools that can learn, reason, and build alongside the people using them.
 
