@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST.md
 
-> **Target Release:** `v2.0.0` (Phase R4B Production Release)
+> **Target Release:** `v2.1.0` (Phase R4B Production Release; tag `v2.0.0` sudah dipublikasikan di `origin` pada `4929c1a`, jangan ditimpa)
 > **Owner:** Muhammad Zaki Al Khairi (`zakialkhairi`)
 > **Production URL:** `https://zakialkhairi.vercel.app`
 
@@ -35,6 +35,7 @@ Saat ini 5 preview proyek di `src/images/projects/` dan 3 preview sertifikat di 
 
 Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO_LINKS.md`](./TODO_LINKS.md)):
 
+- [ ] **Konfirmasi chip SMA Negeri 8 Jakarta:** Chip `Mathematics & Natural Sciences` pada seksi `Education` (`src/data/projects.ts`) berasal dari contoh brief. Konfirmasi apakah ingin disimpan, diubah (mis. `IPA`), atau dikosongkan.
 - [ ] **Environment Variable Opsional (`GITHUB_TOKEN`):** Tambahkan fine-grained read-only token (`read:user`) di **Vercel Dashboard -> Settings -> Environment Variables** (server-side saja, jangan pernah memakai prefix `NEXT_PUBLIC_`). Tanpa token, grafik kontribusi memakai mirror publik `github-contributions-api.jogruber.de`.
 - [ ] **Avatar Monokrom (`public/images/avatar-mono.webp`):** Unggah foto headshot persegi (`>= 512x512`, latar gelap-netral) lalu isi `siteConfig.avatar = "/images/avatar-mono.webp"` di `src/data/site-config.ts`.
 - [ ] **Ikon Browser (`icon.png` & `favicon.ico`):** Perbarui `src/app/icon.png` dan `src/app/favicon.ico` agar menampilkan monogram `ZK` (saat ini masih `AZ`).
@@ -57,7 +58,7 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 - [x] `pnpm tsc --noEmit` lulus tanpa error.
 - [x] `pnpm lint` lulus tanpa error atau warning.
-- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, mapping media 5 proyek + 3 sertifikat, 5 project slugs, dan 2 note slugs).
+- [x] `pnpm test` seluruh unit test lulus (termasuk guard anti-slop, privasi nomor telepon, catatan pendidikan UI + SMAN 8 Jakarta & 3 sertifikasi, mapping media 5 proyek + 3 sertifikat, 5 project slugs, dan 2 note slugs).
 - [x] `pnpm build` lulus dan menghasilkan seluruh rute produksi:
   - `/`
   - `/projects`
@@ -78,14 +79,14 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 ## 4. Smoke Test Pasca-Deploy (`https://zakialkhairi.vercel.app`)
 
-Lakukan pengecekan berikut segera setelah deployment `v2.0.0` aktif di Vercel:
+Lakukan pengecekan berikut segera setelah deployment aktif di Vercel:
 
 ### A. HTTP Status, Header & Endpoint Agen AI
-- [ ] `GET https://zakialkhairi.vercel.app/` -> HTTP `200`, side diagonal gutters, tipografi `Funnel Display` / `Funnel Sans`, Interactive Folders (`Projects` & `Certificates`), dan seluruh seksi tampil bersih di mode gelap dan terang.
+- [ ] `GET https://zakialkhairi.vercel.app/` -> HTTP `200`, side diagonal gutters, tipografi `Funnel Display` / `Funnel Sans`, Interactive Folders (`Projects` & `Certificates`), akordeon `Experience` & `Education` (UI + SMA Negeri 8 Jakarta), dan seluruh seksi tampil bersih di mode gelap dan terang.
 - [ ] `GET https://zakialkhairi.vercel.app/projects` -> HTTP `200`, filter kategori (`All`, `Full-Stack`, `Systems & IoT`, `Security & AI`) bekerja.
 - [ ] Seluruh 5 case study (`/projects/lintara`, `/projects/finpro-kemjar`, `/projects/esp32-smart-solar-tracker`, `/projects/multimodal-accessibility-route`, `/projects/applytics`) -> HTTP `200`, menampilkan cover image 16:10 dalam bingkai hairline, Metadata Bar, Context & Constraint, System Architecture, Key Decisions & Trade-offs, Current Status & Next Steps, serta navigasi Previous / Next Project.
 - [ ] Kedua technical notes (`/notes/pmtiles-maplibre-transit-maps` dan `/notes/esp32-dual-core-freertos-solar-bms`) -> HTTP `200`, terhubung dari seksi Notes homepage dan kembali ke proyek terkait.
-- [ ] `GET https://zakialkhairi.vercel.app/llms.txt` -> HTTP `200`, `Content-Type: text/plain; charset=utf-8`, memuat profil, fokus KP Juli 2027, 5 flagship projects + URL, 2 technical notes, labs, 3 sertifikasi (CCNA SRWE, CCNA ITN, Red Hat RH104), stack, dan kontak publik tanpa nomor telepon atau NPM.
+- [ ] `GET https://zakialkhairi.vercel.app/llms.txt` -> HTTP `200`, `Content-Type: text/plain; charset=utf-8`, memuat profil, fokus KP Juli 2027, 5 flagship projects + URL, 2 technical notes, labs, 3 sertifikasi (CCNA SRWE, CCNA ITN, Red Hat RH104), pendidikan (UI & SMA Negeri 8 Jakarta), stack, dan kontak publik tanpa nomor telepon atau NPM.
 - [ ] `GET https://zakialkhairi.vercel.app/index.md` -> HTTP `200`, `Content-Type: text/markdown; charset=utf-8`, sinkron dengan halaman utama tanpa nomor telepon atau NPM.
 - [ ] `GET https://zakialkhairi.vercel.app/sitemap.xml` -> HTTP `200`, XML valid memuat `/`, `/projects`, 5 `/projects/*`, dan 2 `/notes/*`.
 - [ ] `GET https://zakialkhairi.vercel.app/robots.txt` -> HTTP `200`, `Allow: /` dan `Sitemap: https://zakialkhairi.vercel.app/sitemap.xml`.
@@ -99,8 +100,10 @@ Lakukan pengecekan berikut segera setelah deployment `v2.0.0` aktif di Vercel:
 
 ### C. Interaksi, Viewport & Performa Live
 - [ ] **Interactive Folders & File Explorer:** fan-out hover/focus bekerja, klik membuka modal `Details` / `Icons`, pencarian, sort, filter, preview, `Esc`, dan Back/Forward kembali ke `/` tanpa melempar keluar situs.
+- [ ] **Education & Experience Accordion:** klik atau `Enter`/`Space` membuka/menutup detail sambil menjaga garis pohon dan coursework chips tetap sejajar (termasuk saat ukuran font browser diperbesar).
+- [ ] **GitHub Heatmap Tooltip:** hover/tap menampilkan tooltip jumlah kontribusi harian; menekan `Esc`, scroll, atau tap di luar menutup tooltip.
 - [ ] **Mobile `360px`–`390px` & Desktop `1440px`:** nol horizontal overflow, cover image dan tabel arsitektur di case study responsif, grafik GitHub tampil penuh, target sentuh `>= 44px`.
-- [ ] **Command Palette (`⌘K` / `Ctrl+K`):** membuka Folders, Navigation, 5 Projects, 2 Notes, dan Actions; menutup explorer lebih dulu bila sedang terbuka.
+- [ ] **Command Palette (`⌘K` / `Ctrl+K`):** membuka Folders, Navigation (termasuk `Projects` & `Contact`), 5 Projects, 2 Notes, dan Actions; menutup explorer lebih dulu bila sedang terbuka.
 - [ ] **Lighthouse pada URL live Vercel (Mobile & Desktop):** verifikasi Performance, Accessibility, Best Practices, dan SEO (target >= 95 di semua kategori, CLS = 0).
 
 ---
@@ -108,10 +111,10 @@ Lakukan pengecekan berikut segera setelah deployment `v2.0.0` aktif di Vercel:
 ## 5. Langkah Deploy ke Vercel & Custom Domain
 
 ### Opsi A: Integrasi GitHub (Auto-Deploy dari `main`, sudah aktif)
-1. Push commit rilis dan tag `v2.0.0` ke GitHub:
+1. Push commit rilis dan tag `v2.1.0` ke GitHub:
    ```bash
    git push origin main
-   git push origin v2.0.0
+   git push origin v2.1.0
    ```
 2. Pantau build di **Vercel Dashboard -> Deployments** untuk project `zakialkhairi`.
 3. Periksa **Settings -> Environment Variables**:

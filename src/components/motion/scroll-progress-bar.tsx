@@ -81,10 +81,10 @@ export function SectionTelemetry({ label }: { label?: string }) {
   return (
     <p
       aria-hidden="true"
-      className={`ml-2 flex gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden min-[1100px]:absolute min-[1100px]:right-full min-[1100px]:mr-3 ${past && label ? "opacity-100" : "opacity-0"}`}
+      className={`ml-2 flex gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden min-[68.75rem]:absolute min-[68.75rem]:right-full min-[68.75rem]:mr-3 ${past && label ? "opacity-100" : "opacity-0"}`}
     >
       {/* A fixed slot: a pill that changes width would move under the reader as a layout shift. */}
-      <span className="flex overflow-hidden max-[1100px]:hidden">
+      <span className="flex overflow-hidden max-[68.75rem]:hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={label}

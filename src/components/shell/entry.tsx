@@ -121,12 +121,12 @@ export function Entry({ icon, title, period, facts, details, chips = [], default
 
       {chips.length > 0 && (
         <div className="relative pt-2 pl-10">
-          {/* 19px: the 8px above the chips and half of a 22px chip. */}
+          {/* 1.1875rem (19px at 16px root): scales with browser font size so the elbow tracks chip centers. */}
           <motion.span
             data-reveal
             aria-hidden="true"
             variants={ELBOW}
-            className="absolute top-0 left-3.5 h-[19px] w-4.5 rounded-bl-[6px] border-b border-l border-edge"
+            className="absolute top-0 left-3.5 h-[1.1875rem] w-4.5 rounded-bl-[6px] border-b border-l border-edge"
           />
           <ul className="flex flex-wrap gap-1.5">
             {chips.map((chip, index) => (

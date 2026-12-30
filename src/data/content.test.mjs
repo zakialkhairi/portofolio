@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { notes } from "./notes.ts";
-import { certifications, projects } from "./projects.ts";
+import { certifications, education, projects } from "./projects.ts";
 
 // Copy rules from docs/CONTENT_BRIEF.md: banned words, no em dash, no open marker, no phone number.
 const banned =
@@ -28,6 +28,16 @@ test("all five flagship project slugs and two required technical note slugs exis
   assert.deepEqual(
     notes.map((item) => item.slug),
     ["pmtiles-maplibre-transit-maps", "esp32-dual-core-freertos-solar-bms"],
+  );
+});
+
+test("education and certifications retain required public records", () => {
+  const institutions = education.map((item) => item.institution).join(" | ");
+  assert.match(institutions, /Universitas Indonesia/);
+  assert.match(institutions, /SMA Negeri 8 Jakarta/);
+  assert.deepEqual(
+    certifications.map((item) => item.id),
+    ["ccna-srwe", "ccna-itn", "redhat-rh104"],
   );
 });
 

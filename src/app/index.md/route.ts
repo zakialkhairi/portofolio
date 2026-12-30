@@ -72,9 +72,12 @@ ${project.summary}
   const educationSection = education
     .map((item) => {
       const program = [item.degree, item.field].filter(Boolean).join(", ");
-      const lines = [...item.highlights, `Coursework: ${item.coursework.join(", ")}.`];
-      const bullets = lines.map((line) => `  - ${line}`).join("\n");
-      return `- **${program}** (${item.institution}, ${item.period})\n${bullets}`;
+      const lines = [
+        ...item.highlights,
+        ...(item.coursework.length > 0 ? [`Coursework: ${item.coursework.join(", ")}.`] : []),
+      ];
+      const bullets = lines.length > 0 ? `\n${lines.map((line) => `  - ${line}`).join("\n")}` : "";
+      return `- **${program}** (${item.institution}, ${item.period})${bullets}`;
     })
     .join("\n");
 

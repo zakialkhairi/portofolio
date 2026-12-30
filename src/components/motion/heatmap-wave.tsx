@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { type MouseEvent, type PointerEvent, type ReactNode, useRef } from "react";
+import { type MouseEvent, type PointerEvent, type ReactNode, useCallback, useEffect, useRef } from "react";
 
 // 53 columns at most: the last one starts at 0.39s and ends at 0.53s.
 const column = {
@@ -13,7 +13,23 @@ export function HeatmapWave({ label, children }: { label: string; children: Reac
   // A popover sits in the top layer, so neither the scroll box nor the reveal transform clips it.
   // The browser's own title tooltip waits about a second and never shows on touch.
   const tip = useRef<HTMLSpanElement>(null);
-  const hide = () => tip.current?.togglePopover?.(false);
+
+  const hide = useCallback(() => {
+    tip.current?.togglePopover?.(false);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") hide();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("pointerdown", hide, true);
+      hide();
+    };
+  }, [hide]);
 
   function show(target: EventTarget) {
     const cell = target as HTMLElement;

@@ -20,10 +20,12 @@ const folders: { label: string; id: FolderId; keywords: string[] }[] = [
 
 const sections = [
   ["Home", "/"],
+  ["Projects", "/projects"],
   ["Stack", "/#stack"],
   ["Experience", "/#experience"],
   ["Education", "/#education"],
   ["Notes", "/#notes"],
+  ["Contact", "/#contact"],
 ];
 
 type ItemProps = { children: ReactNode; onSelect: () => void; value?: string; keywords?: string[] };
