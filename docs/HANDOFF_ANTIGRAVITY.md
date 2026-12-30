@@ -76,7 +76,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 | `src/images/stacks/system-network-iot/` | `ubuntu.png`, `kali.png`, `docker.png`, `arduino.png`, `vercel.png`, `netlify.png` |
 | `src/images/stacks/tooling-security/` | `git.png`, `github.png`, `chatgpt.png`, `claude.png`, `gemini.png` |
 
-Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Playwright, T3 Code. Koreksi terang dan gelap per logo ada di `ICON_FIXES`, `src/components/sections/stack-section.tsx`.
+Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Playwright. Koreksi terang dan gelap per logo ada di `ICON_FIXES`, `src/components/sections/stack-section.tsx`.
 
 ### Command palette
 
@@ -130,4 +130,4 @@ Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 - Tahun masuk UI, periode TA.
 - Metrik nyata: first paint Lintara di jaringan lambat, angka dari `main.cpp` ESP32.
 - Simpan atau hapus: IME FTUI, SMA Negeri 8, CCNA ITN, Red Hat RH104.
-- Logo untuk SQL, Motion, Drizzle ORM, ESP32, Playwright, dan T3 Code. Sekarang memakai ikon garis pengganti.
+- Logo untuk SQL, Motion, Drizzle ORM, ESP32, dan Playwright. Sekarang memakai ikon garis pengganti.

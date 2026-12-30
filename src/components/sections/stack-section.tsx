@@ -1,4 +1,4 @@
-import { Box, Cpu, Database, Drama, type LucideIcon, Spline, SquareTerminal, Table2 } from "lucide-react";
+import { Box, Cpu, Database, Drama, type LucideIcon, Spline, Table2 } from "lucide-react";
 import Image from "next/image";
 import { StaggerItem } from "@/components/motion/stagger-item";
 import { Section } from "@/components/shell/section";
@@ -12,7 +12,6 @@ const FALLBACK_ICONS: Record<string, LucideIcon> = {
   "Drizzle ORM": Table2,
   ESP32: Cpu,
   Playwright: Drama,
-  "T3 Code": SquareTerminal,
 };
 
 const BLACK = "invert light:invert-0";
@@ -29,6 +28,7 @@ const ICON_FIXES: Record<string, string | undefined> = {
   Vercel: BLACK,
   GitHub: BLACK,
   ChatGPT: BLACK,
+  "T3 Code": BLACK,
   MySQL: DIM,
   Netlify: DIM,
   Java: `scale-150 ${DIM}`,

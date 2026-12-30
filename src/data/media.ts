@@ -35,6 +35,7 @@ import claude from "@/images/stacks/tooling-security/claude.png";
 import gemini from "@/images/stacks/tooling-security/gemini.png";
 import git from "@/images/stacks/tooling-security/git.png";
 import github from "@/images/stacks/tooling-security/github.png";
+import t3 from "@/images/stacks/tooling-security/t3.png";
 
 /** A missing key is fine: the site then shows an icon instead. How to swap: src/images/README.md */
 type ImageMap = Record<string, StaticImageData | undefined>;
@@ -85,4 +86,5 @@ export const STACK_ICONS: ImageMap = {
   ChatGPT: chatgpt,
   Claude: claude,
   Gemini: gemini,
+  "T3 Code": t3,
 };

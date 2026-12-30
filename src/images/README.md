@@ -16,7 +16,7 @@ Semua gambar dipasang lewat `src/data/media.ts`.
 1. Simpan logo persegi ke `stacks/`, lalu daftarkan di `STACK_ICONS` dengan nama yang sama persis dengan item di `projects.ts`.
 2. Logo hitam polos perlu dibalik di mode gelap: tambahkan namanya ke `ICON_FIXES` di `stack-section.tsx`.
 
-Item tanpa logo memakai ikon garis. Yang belum ada: SQL, Motion, Drizzle ORM, ESP32, Playwright, T3 Code.
+Item tanpa logo memakai ikon garis. Yang belum ada: SQL, Motion, Drizzle ORM, ESP32, Playwright.
 
 ## Logo
 

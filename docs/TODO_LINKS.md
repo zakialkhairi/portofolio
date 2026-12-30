@@ -79,5 +79,5 @@ Track every missing URL, asset, environment variable, or fact check here before 
 - [ ] **Trade-off wording:** Read the decisions on the four project pages and both notes. Parts of the reasoning were derived from the code and this brief, so confirm that they match what you decided at the time.
 - [ ] **Entries the brief leaves out:** IME FTUI, SMA Negeri 8 Jakarta, CCNA: Introduction to Networks, and Red Hat RH104 are still on the site. Keep or remove?
 - [ ] **`AGENTS.md`:** It still describes the old light design and contradicts `docs/DESIGN_SPEC.md`. Rewrite or archive? `TODO-04`
-- [ ] **Stack logos:** SQL, Motion, Drizzle ORM, ESP32, Playwright, and T3 Code have no file in `src/images/stacks/` yet and show a plain line icon.
+- [ ] **Stack logos:** SQL, Motion, Drizzle ORM, ESP32, and Playwright have no file in `src/images/stacks/` yet and show a plain line icon.
 - [ ] **Unused images:** Most of `public/images/` is not used by the site. `TODO-16`
