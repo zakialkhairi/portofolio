@@ -3,7 +3,7 @@ import Image from "next/image";
 import { StaggerItem } from "@/components/motion/stagger-item";
 import { Section } from "@/components/shell/section";
 import { STACK_ICONS } from "@/data/media";
-import { stack } from "@/data/projects";
+import { stack, stackLinks } from "@/data/projects";
 
 /** For items without a logo in src/images/stacks. */
 const FALLBACK_ICONS: Record<string, LucideIcon> = {
@@ -67,10 +67,14 @@ export function StackSection() {
                 {items.map((item, index) => (
                   <StaggerItem key={item} index={index} className="group">
                     {/* The li keeps still under the pointer, the chip inside it lifts. */}
-                    <span className="chip inline-flex items-center gap-2 py-1.5 transition-[translate,color,background-color,border-color] motion-safe:group-hover:-translate-y-px">
+                    <a
+                      href={stackLinks[item]}
+                      rel="noopener noreferrer"
+                      className="chip inline-flex items-center gap-2 py-1.5 transition-[translate,color,background-color,border-color] motion-safe:group-hover:-translate-y-px"
+                    >
                       <StackIcon name={item} />
                       {item}
-                    </span>
+                    </a>
                   </StaggerItem>
                 ))}
               </ul>

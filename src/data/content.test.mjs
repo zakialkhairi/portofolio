@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { notes } from "./notes.ts";
-import { certifications, education, projects } from "./projects.ts";
+import { certifications, education, projects, stack, stackLinks } from "./projects.ts";
 import { siteConfig } from "./site-config.ts";
 
 // Copy rules from docs/CONTENT_BRIEF.md: banned words, no em dash, no open marker, no phone number.
@@ -52,6 +52,12 @@ test("media.ts maps every flagship project slug and certification id", () => {
   for (const { id } of certifications) {
     assert.ok(mediaSource.includes(id), `missing certificate media mapping for ${id}`);
   }
+});
+
+test("every stack item links to a website, and no link is left over", () => {
+  const items = stack.flatMap((group) => group.items);
+  assert.deepEqual(Object.keys(stackLinks).sort(), items.sort());
+  for (const url of Object.values(stackLinks)) assert.match(url, /^https:\/\//);
 });
 
 test("layout JSON-LD exposes no telephone field", () => {

@@ -364,7 +364,7 @@ export const labs: LabItem[] = [
   },
 ];
 
-/** The icon of each item is in media.ts, under the same name. */
+/** The icon of each item is in media.ts and its website in stackLinks, under the same name. */
 export const stack: StackCategory[] = [
   {
     name: "Languages",
@@ -396,6 +396,45 @@ export const stack: StackCategory[] = [
     items: ["Git", "GitHub", "Playwright", "ChatGPT", "Claude", "Gemini", "T3 Code"],
   },
 ];
+
+/** JavaScript and SQL have no website of their own: MDN and the ISO standard stand in. */
+export const stackLinks: Record<string, string> = {
+  TypeScript: "https://www.typescriptlang.org/",
+  JavaScript: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+  Python: "https://www.python.org/",
+  C: "https://www.c-language.org/",
+  "C++": "https://isocpp.org/",
+  Java: "https://dev.java/",
+  SQL: "https://www.iso.org/standard/76583.html",
+  "Next.js": "https://nextjs.org/",
+  React: "https://react.dev/",
+  "Tailwind CSS": "https://tailwindcss.com/",
+  "MapLibre GL JS": "https://maplibre.org/projects/gl-js/",
+  Motion: "https://motion.dev/",
+  Figma: "https://www.figma.com/",
+  "Node.js": "https://nodejs.org/",
+  "Express.js": "https://expressjs.com/",
+  PostgreSQL: "https://www.postgresql.org/",
+  MySQL: "https://www.mysql.com/",
+  SQLite: "https://sqlite.org/",
+  "Redis (Upstash)": "https://upstash.com/",
+  "Drizzle ORM": "https://orm.drizzle.team/",
+  Postman: "https://www.postman.com/",
+  Ubuntu: "https://ubuntu.com/",
+  "Kali Linux": "https://www.kali.org/",
+  Docker: "https://www.docker.com/",
+  ESP32: "https://www.espressif.com/en/products/socs/esp32",
+  Arduino: "https://www.arduino.cc/",
+  Vercel: "https://vercel.com/",
+  Netlify: "https://www.netlify.com/",
+  Git: "https://git-scm.com/",
+  GitHub: "https://github.com/",
+  Playwright: "https://playwright.dev/",
+  ChatGPT: "https://chatgpt.com/",
+  Claude: "https://claude.com/",
+  Gemini: "https://gemini.google.com/",
+  "T3 Code": "https://t3.codes/",
+};
 
 export const experience: ExperienceItem[] = [
   {
