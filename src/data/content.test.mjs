@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { notes } from "./notes.ts";
-import { projects } from "./projects.ts";
+import { certifications, projects } from "./projects.ts";
 
 // Copy rules from docs/CONTENT_BRIEF.md: banned words, no em dash, no open marker, no phone number.
 const banned =
@@ -29,6 +29,16 @@ test("all five flagship project slugs and two required technical note slugs exis
     notes.map((item) => item.slug),
     ["pmtiles-maplibre-transit-maps", "esp32-dual-core-freertos-solar-bms"],
   );
+});
+
+test("media.ts maps every flagship project slug and certification id", () => {
+  const mediaSource = readFileSync("src/data/media.ts", "utf8");
+  for (const { slug } of projects) {
+    assert.ok(mediaSource.includes(slug), `missing project media mapping for ${slug}`);
+  }
+  for (const { id } of certifications) {
+    assert.ok(mediaSource.includes(id), `missing certificate media mapping for ${id}`);
+  }
 });
 
 test("layout JSON-LD exposes no telephone field", () => {

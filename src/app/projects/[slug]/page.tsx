@@ -1,11 +1,13 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectCode, StatusTag } from "@/components/sections/projects-section";
 import { BackBar, Block, Facts, Pager } from "@/components/shell/detail";
 import { GitHubMark } from "@/components/shell/marks";
 import { PanelSeparator } from "@/components/shell/panel-separator";
+import { PROJECT_IMAGES } from "@/data/media";
 import { notes } from "@/data/notes";
 import { type Project, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
@@ -61,6 +63,9 @@ export default async function ProjectPage({ params }: Props) {
   const { title, role, year, type, status, summary, problem, architecture, stack, liveUrl, repoUrl } =
     project;
   const relatedNote = notes.find((note) => note.relatedProjectSlug === slug);
+  const cover = PROJECT_IMAGES[slug];
+  // Static .svg imports keep their extension; swapping to .webp or .png drops the label automatically.
+  const isPlaceholder = cover?.src.endsWith(".svg") ?? false;
   const siteUrl = getSiteUrl();
 
   const projectJsonLd = {
@@ -115,6 +120,25 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         )}
+        {cover && (
+          <figure className="mt-6">
+            <div className="overflow-hidden rounded-md border border-edge bg-surface">
+              <Image
+                src={cover}
+                alt={`${title}${isPlaceholder ? ", placeholder drawing" : " preview"}`}
+                sizes="(max-width: 768px) calc(100vw - 2rem), 734px"
+                preload
+                fetchPriority="high"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            {isPlaceholder && (
+              <figcaption className="mt-2 text-xs leading-5 text-fg-subtle">
+                Placeholder drawing
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
       <Facts
         items={[
@@ -134,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
       />
       <PanelSeparator />
 
-      <Block title="Context & Problem">
+      <Block title="Context & Constraint">
         <div className="space-y-4">
           {problem.map((paragraph) => (
             <p key={paragraph} className="body">
@@ -185,7 +209,7 @@ export default async function ProjectPage({ params }: Props) {
         </ul>
       </Block>
 
-      <Block title="Status & Next Steps">
+      <Block title="Current Status & Next Steps">
         <p className="body">{project.outcome}</p>
         <ul className="body mt-4 list-disc space-y-2 pl-4 marker:text-edge-strong">
           {project.nextSteps.map((step) => (

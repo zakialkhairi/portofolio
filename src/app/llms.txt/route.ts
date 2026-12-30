@@ -27,7 +27,8 @@ function buildLlmsTxt(): string {
   });
 
   const noteLines = notes.map(
-    (note) => `[${note.title}](${siteUrl}/notes/${note.slug}) (${note.topic}, ${note.publishedAt}): ${note.summary}`,
+    (note) =>
+      `[${note.title}](${siteUrl}/notes/${note.slug}) (${note.topic}, ${note.publishedAt}): ${note.summary}`,
   );
 
   const labLines = labs.map((lab) => {
@@ -48,6 +49,11 @@ function buildLlmsTxt(): string {
     return `${item.program}, ${item.institution} (${item.period}).${extra}`;
   });
 
+  const certificationLines = certifications.map((item) => {
+    const label = item.credentialUrl ? `[${item.name}](${item.credentialUrl})` : item.name;
+    return `${label} (${item.issuer}, ${item.date})`;
+  });
+
   return `# ${siteConfig.name} (${siteConfig.shortName})
 
 > ${siteConfig.description} ${siteConfig.availability}.
@@ -64,7 +70,7 @@ ${list([
 
 ## Site pages
 ${list([
-  `[Portfolio home](${siteUrl}/): Single-page engineering portfolio overview`,
+  `[Portfolio home](${siteUrl}/): Single-page engineering portfolio overview with interactive projects and certificates explorer`,
   `[Home in Markdown](${siteUrl}/index.md): Plain Markdown mirror of the homepage`,
   `[Projects index](${siteUrl}/projects): Filterable archive of flagship projects and labs`,
   `[Sitemap](${siteUrl}/sitemap.xml): XML index of all public routes`,
@@ -90,7 +96,7 @@ ${list(experienceLines)}
 ${list(educationLines)}
 
 ## Certifications
-${list(certifications.map((item) => `${item.name} (${item.issuer}, ${item.date})`))}
+${list(certificationLines)}
 
 ## Public contact
 ${list([

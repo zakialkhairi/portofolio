@@ -7,41 +7,42 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const EDGE = "1px solid rgba(255, 255, 255, 0.10)";
-const RAIL = 88;
-const INNER_WIDTH = size.width - RAIL * 2;
-const HATCH_HEIGHT = 36;
-const HATCH_STEP = 12;
+const GUTTER = 112;
+const HATCH_STEP = 14;
+const HEADER_HEIGHT = 112;
+const FOOTER_HEIGHT = 92;
 
-const HATCH_OFFSETS = Array.from(
-  { length: Math.ceil((INNER_WIDTH + HATCH_HEIGHT) / HATCH_STEP) + 1 },
-  (_, index) => -HATCH_HEIGHT + index * HATCH_STEP,
+// Matches the 14px 315-degree page hatch in globals.css along the left and right side gutters.
+const GUTTER_OFFSETS = Array.from(
+  { length: Math.ceil((GUTTER + size.height) / HATCH_STEP) + 1 },
+  (_, index) => -size.height + index * HATCH_STEP,
 );
 
-function HatchStrip({ edge }: { edge: "top" | "bottom" }) {
+function SideGutter({ side }: { side: "left" | "right" }) {
   return (
     <div
       style={{
-        height: HATCH_HEIGHT,
-        width: "100%",
+        width: GUTTER,
+        height: "100%",
         display: "flex",
-        justifyContent: "center",
-        ...(edge === "top" ? { borderBottom: EDGE } : { borderTop: EDGE }),
+        flexShrink: 0,
+        ...(side === "left" ? { borderRight: EDGE } : { borderLeft: EDGE }),
       }}
     >
       <svg
-        width={INNER_WIDTH}
-        height={HATCH_HEIGHT}
-        viewBox={`0 0 ${INNER_WIDTH} ${HATCH_HEIGHT}`}
+        width={GUTTER}
+        height={size.height}
+        viewBox={`0 0 ${GUTTER} ${size.height}`}
         fill="none"
       >
-        {HATCH_OFFSETS.map((x) => (
+        {GUTTER_OFFSETS.map((x) => (
           <line
             key={x}
             x1={x}
-            y1={HATCH_HEIGHT}
-            x2={x + HATCH_HEIGHT}
+            y1={size.height}
+            x2={x + size.height}
             y2={0}
-            stroke="rgba(255, 255, 255, 0.065)"
+            stroke="rgba(255, 255, 255, 0.055)"
             strokeWidth="1"
           />
         ))}
@@ -65,7 +66,7 @@ function Crosshair({ left, top }: { left: number; top: number }) {
   );
 }
 
-/** Matches the site's hairline column architecture, diagonal hatch strips, and ZK monogram. */
+/** Mirrors the live layout: subtle diagonal side gutters framing a solid #09090b hairline column. */
 export default function OpenGraphImage() {
   const host = new URL(getSiteUrl()).host;
 
@@ -76,87 +77,94 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
+          flexDirection: "row",
           position: "relative",
           backgroundColor: "#09090b",
           color: "#f4f4f5",
           fontFamily: "Geist, sans-serif",
         }}
       >
-        <div style={{ position: "absolute", top: 0, bottom: 0, left: RAIL, borderLeft: EDGE }} />
-        <div style={{ position: "absolute", top: 0, bottom: 0, right: RAIL, borderRight: EDGE }} />
-
-        <Crosshair left={RAIL} top={HATCH_HEIGHT} />
-        <Crosshair left={size.width - RAIL} top={HATCH_HEIGHT} />
-        <Crosshair left={RAIL} top={size.height - HATCH_HEIGHT} />
-        <Crosshair left={size.width - RAIL} top={size.height - HATCH_HEIGHT} />
-
-        <HatchStrip edge="top" />
-
-        <div
-          style={{
-            height: 108,
-            padding: `0 ${RAIL + 44}px`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderBottom: EDGE,
-          }}
-        >
-          <svg
-            width="87"
-            height="40"
-            viewBox="0 0 104 48"
-            fill="none"
-            stroke="#d4d4d8"
-            strokeWidth="5"
-            strokeMiterlimit="10"
-          >
-            <path d="M4 6.5H40L8 41.5H44" />
-            <path d="M59 4V44" />
-            <path d="M98 5L62 27" />
-            <path d="M74 20L98 43" />
-          </svg>
-          <span style={{ fontSize: 22, color: "#82828c" }}>Universitas Indonesia</span>
-        </div>
+        <SideGutter side="left" />
 
         <div
           style={{
             flex: 1,
-            padding: `0 ${RAIL + 44}px`,
+            height: "100%",
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
+            backgroundColor: "#09090b",
           }}
         >
-          <div style={{ fontSize: 64, lineHeight: 1.1, letterSpacing: "-0.025em", color: "#f4f4f5" }}>
-            {siteConfig.name}
+          <div
+            style={{
+              height: HEADER_HEIGHT,
+              padding: "0 48px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              borderBottom: EDGE,
+            }}
+          >
+            <svg
+              width="87"
+              height="40"
+              viewBox="0 0 104 48"
+              fill="none"
+              stroke="#d4d4d8"
+              strokeWidth="5"
+              strokeMiterlimit="10"
+            >
+              <path d="M4 6.5H40L8 41.5H44" />
+              <path d="M59 4V44" />
+              <path d="M98 5L62 27" />
+              <path d="M74 20L98 43" />
+            </svg>
+            <span style={{ fontSize: 22, color: "#82828c" }}>Universitas Indonesia</span>
           </div>
-          <div style={{ marginTop: 22, fontSize: 28, lineHeight: 1.35, color: "#a1a1aa" }}>
-            Computer Engineering · Systems, Networking &amp; Web
+
+          <div
+            style={{
+              flex: 1,
+              padding: "0 48px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+            }}
+          >
+            <div style={{ fontSize: 64, lineHeight: 1.12, letterSpacing: "-0.02em", color: "#f4f4f5" }}>
+              {siteConfig.name}
+            </div>
+            <div style={{ marginTop: 22, fontSize: 28, lineHeight: 1.35, color: "#a1a1aa" }}>
+              Computer Engineering · Systems, Networking &amp; Web
+            </div>
+          </div>
+
+          <div
+            style={{
+              height: FOOTER_HEIGHT,
+              padding: "0 48px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              borderTop: EDGE,
+              fontSize: 22,
+              color: "#a1a1aa",
+            }}
+          >
+            <span>{host}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, color: "#d4d4d8" }}>
+              <div style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: "#34d399" }} />
+              <span>{siteConfig.availability}</span>
+            </div>
           </div>
         </div>
 
-        <div
-          style={{
-            height: 84,
-            padding: `0 ${RAIL + 44}px`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: EDGE,
-            fontSize: 22,
-            color: "#a1a1aa",
-          }}
-        >
-          <span>{host}</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, color: "#d4d4d8" }}>
-            <div style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: "#34d399" }} />
-            <span>{siteConfig.availability}</span>
-          </div>
-        </div>
+        <SideGutter side="right" />
 
-        <HatchStrip edge="bottom" />
+        <Crosshair left={GUTTER} top={HEADER_HEIGHT} />
+        <Crosshair left={size.width - GUTTER} top={HEADER_HEIGHT} />
+        <Crosshair left={GUTTER} top={size.height - FOOTER_HEIGHT} />
+        <Crosshair left={size.width - GUTTER} top={size.height - FOOTER_HEIGHT} />
       </div>
     ),
     { ...size },

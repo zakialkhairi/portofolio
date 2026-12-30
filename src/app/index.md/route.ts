@@ -46,9 +46,9 @@ function buildIndexMarkdown(): string {
 
 ${project.summary}
 
-- **Context & problem:** ${project.problem.join(" ")}
+- **Context & constraint:** ${project.problem.join(" ")}
 - **System architecture:** ${project.architecture.overview}
-- **Status:** ${project.outcome}
+- **Current status:** ${project.outcome}
 - **Stack:** ${project.stack.join(", ")}
 - **Links:** ${links}`;
     })
@@ -80,7 +80,10 @@ ${project.summary}
     .join("\n");
 
   const certificationSection = certifications
-    .map((item) => `- ${item.name} (${item.issuer}, ${item.date})`)
+    .map((item) => {
+      const label = item.credentialUrl ? `[${item.name}](${item.credentialUrl})` : item.name;
+      return `- ${label} (${item.issuer}, ${item.date})`;
+    })
     .join("\n");
 
   const notesSection = notes
