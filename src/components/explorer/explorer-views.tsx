@@ -108,6 +108,10 @@ export function DetailsView({ folder, items, selected, onSelect, onOpen, sort, o
                   <span className="meta-mono block @lg:hidden">
                     {[item.status, item.date].filter(Boolean).join(" · ")}
                   </span>
+                  {/* Stands in for the Type and Stack or Issuer columns while they are dropped. */}
+                  <span className="block truncate text-xs leading-5 text-fg-subtle @3xl:hidden">
+                    {item.type} · {item.detail}
+                  </span>
                 </span>
               </button>
             </td>

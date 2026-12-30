@@ -10,27 +10,29 @@ import { toggleTheme } from "@/components/shell/theme-toggle";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site-config";
-import { folderFromHash, folderHash } from "@/lib/explorer";
+import { type FolderId, folderHash } from "@/lib/explorer";
 import { scrollInPage } from "@/lib/scroll-in-page";
+
+const folders: { label: string; id: FolderId; keywords: string[] }[] = [
+  { label: "Open Projects Folder", id: "projects", keywords: ["labs", "files"] },
+  { label: "Open Certificates Folder", id: "certificates", keywords: ["certifications", "credentials"] },
+];
 
 const sections = [
   ["Home", "/"],
-  ["Projects", "/projects"],
-  ["Labs", "/projects#labs"],
   ["Stack", "/#stack"],
   ["Experience", "/#experience"],
   ["Education", "/#education"],
-  ["Certificates", `/${folderHash("certificates")}`],
   ["Notes", "/#notes"],
-  ["Contact", "/#contact"],
 ];
 
-type ItemProps = { children: ReactNode; onSelect: () => void; value?: string };
+type ItemProps = { children: ReactNode; onSelect: () => void; value?: string; keywords?: string[] };
 
-function Item({ children, onSelect, value }: ItemProps) {
+function Item({ children, onSelect, value, keywords }: ItemProps) {
   return (
     <Command.Item
       value={value}
+      keywords={keywords}
       onSelect={onSelect}
       className="flex min-h-10 cursor-pointer items-center rounded-md px-3 text-sm text-fg-muted data-[selected=true]:bg-surface-elevated data-[selected=true]:text-fg data-[selected=true]:inset-ring data-[selected=true]:inset-ring-edge-strong pointer-coarse:min-h-11"
     >
@@ -66,6 +68,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const afterClose = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -85,7 +88,11 @@ export function CommandPalette() {
     closeOpenPopovers();
     opener.current = document.activeElement as HTMLElement | null;
     return () => {
-      setTimeout(() => opener.current?.focus({ preventScroll: true }));
+      setTimeout(() => {
+        opener.current?.focus({ preventScroll: true });
+        afterClose.current?.();
+        afterClose.current = null;
+      });
     };
   }, [open]);
 
@@ -95,9 +102,14 @@ export function CommandPalette() {
   }
 
   function go(href: string) {
-    const folder = folderFromHash(new URL(href, window.location.href).hash);
-    if (folder && window.location.pathname === "/") openFolder(folder);
-    else if (!scrollInPage(href)) router.push(href);
+    if (!scrollInPage(href)) router.push(href);
+  }
+
+  function openArchive(id: FolderId) {
+    if (window.location.pathname !== "/") return run(() => router.push(`/${folderHash(id)}`));
+    // Open after focus is back on the opener, so closing the explorer returns it there.
+    afterClose.current = () => openFolder(id);
+    setOpen(false);
   }
 
   useEffect(() => {
@@ -158,13 +170,21 @@ export function CommandPalette() {
         contentClassName="cmdk-panel fixed top-[12dvh] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-edge bg-window text-fg"
       >
         <Command.Input
-          placeholder="Search pages, notes, and actions"
+          placeholder="Search pages, folders, and actions"
           className="h-12 w-full border-b border-edge bg-transparent px-4 text-base text-fg -outline-offset-2 placeholder:text-fg-subtle"
         />
         <Command.List className="max-h-[min(24rem,60dvh)] overflow-y-auto p-1">
           <Command.Empty className="px-3 py-6 text-sm text-fg-muted">
             Nothing matches. Try a section, project, or note title.
           </Command.Empty>
+
+          <Group heading="Folders">
+            {folders.map(({ label, id, keywords }) => (
+              <Item key={id} keywords={keywords} onSelect={() => openArchive(id)}>
+                {label}
+              </Item>
+            ))}
+          </Group>
 
           <Group heading="Navigation">
             {sections.map(([label, href]) => (
@@ -195,7 +215,9 @@ export function CommandPalette() {
               Copy email
               <span className="ml-auto truncate pl-3 text-xs text-fg-subtle">{siteConfig.email}</span>
             </Item>
-            <Item onSelect={() => run(toggleTheme)}>Toggle theme</Item>
+            <Item keywords={["dark", "light"]} onSelect={() => run(toggleTheme)}>
+              Toggle theme
+            </Item>
             <Item onSelect={() => run(() => window.location.assign(siteConfig.social.github))}>
               Open GitHub
             </Item>

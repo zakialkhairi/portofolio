@@ -1,6 +1,8 @@
-# Handoff ke Antigravity CLI: `v2.0-rc`
+# Handoff ke Antigravity CLI: release candidate v2.0 (desain folder explorer)
 
-Ditulis 2026-12-31 oleh Claude Code (fase R1 sampai R3). Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
+Ditulis 2026-12-31 oleh Claude Code setelah fase R1 sampai R3 putaran kedua. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
+
+Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan sesudahnya ada di `main`.
 
 ## 0. Sebelum menulis kode
 
@@ -8,93 +10,112 @@ Ditulis 2026-12-31 oleh Claude Code (fase R1 sampai R3). Baca file ini, lalu `do
 - Gerbang wajib: `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`.
 - `src/data/content.test.mjs` menolak di `src/`: kata klise (`seamless`, `robust`, `passionate`, dan lain-lain), em dash, `[TODO`/`[VERIFY`, dan nomor telepon.
 - Jangan tambah GSAP, Three.js, atau dependensi berat. Jangan tampilkan angka yang tidak bisa dibuktikan.
+- Jangan kembalikan penggaris margin kiri, tombol melayang `FX`, atau intro yang memblokir halaman.
 - Push ke `main` otomatis deploy ke Vercel.
 
-## 1. Arsitektur `v2.0-rc`
+## 1. Peta file
 
-### CSS dan sistem garis
+### Halaman dan rute (`src/app/`)
 
 | File | Isi |
 |---|---|
-| `src/app/globals.css` | token tema gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, `.stroke-draw`, animasi palette dan toast, fallback `scripting: none` dan `print` |
-| `src/app/layout.tsx` | kolom `max-w-3xl border-x`, pembungkus `overflow-x-clip`, font Geist, JSON-LD `Person`, skrip boot tema |
-| `src/components/shell/section.tsx` | `Section` (garis selebar viewport) dan `SubSection` (garis dalam kolom) |
-| `src/components/shell/panel-separator.tsx` | strip hatch 32 px |
-| `src/components/shell/detail.tsx` | `BackBar`, `Facts`, `Block`, `Pager` |
+| `layout.tsx` | font Funnel Display, Funnel Sans, Geist Mono; lapisan `hatch overflow-x-clip`; kolom `max-w-3xl border-x`; JSON-LD `Person`; skrip boot tema dan pengaman reveal 4 detik |
+| `page.tsx` | urutan section halaman utama |
+| `projects/`, `projects/[slug]/`, `notes/[slug]/` | indeks, case study, technical notes |
+| `llms.txt/`, `index.md/`, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx` | keluaran mesin, semua dibaca dari `src/data` |
+| `globals.css` | token gelap dan terang, `screen-line-before`/`after`, `hatch`, `.draw-line`, `.stroke-draw`, backdrop explorer, animasi palette dan toast, fallback `scripting: none` dan `print` |
 
-Aturan garis: satu batas hanya digambar oleh satu elemen. Dua garis 1 px yang bersebelahan terlihat sebagai 2 px.
+### Folder dan file explorer (`src/components/explorer/`)
+
+| File | Fungsi |
+|---|---|
+| `interactive-folder-card.tsx` | dua folder tertutup; fan-out 3 gambar dan flap miring saat hover atau fokus keyboard |
+| `portfolio-explorer.tsx` | jendela di atas `<dialog>`: path, cari, sort, filter, view switch; `AnimatePresence` untuk buka dan tutup |
+| `explorer-views.tsx` | tabel `Details` dan grid `Icons`; subline Type dan Stack saat kolomnya disembunyikan |
+| `explorer-preview.tsx` | panel preview |
+| `folder-link.tsx` | hash URL sebagai state buka: `openFolder`, `closeFolder`, `FolderLink` |
 
 ### Motion (`src/components/motion/`)
 
 | File | Fungsi |
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
-| `scroll-progress-bar.tsx` | garis progres, label section dan persen, scroll-spy (`useActiveSection`) |
-| `hero-motion.tsx` | gambar monogram, parallax, crosshair mouse |
+| `scroll-progress-bar.tsx` | garis progres, pill section dan persen, scroll-spy (`useActiveSection`) |
+| `hero-motion.tsx` | monogram, parallax, crosshair mouse |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
 | `timeline-track.tsx` | garis timeline tumbuh |
 | `heatmap-wave.tsx` | gelombang kolom heatmap |
 
-### Data layer
+### Shell, section, data, lib
 
-`src/data/site-config.ts` (identitas, about, nav), `src/data/projects.ts` (proyek, lab, stack, experience, education, certifications), `src/data/notes.ts` (2 technical notes). Halaman, `/llms.txt`, `/index.md`, dan sitemap semuanya membaca dari sini.
-
-### GitHub fetcher
-
-`src/lib/github.ts`: GraphQL bila ada `GITHUB_TOKEN` (server saja), lalu mirror publik `github-contributions-api.jogruber.de`, lalu placeholder tanpa angka. Revalidate 1 jam. Logika grid ada di `src/lib/contributions.ts` beserta testnya. UI: `src/components/sections/github-contributions.tsx`.
+| Lokasi | Isi |
+|---|---|
+| `src/components/shell/` | header, footer, command palette, theme toggle, `Section`/`SubSection`, separator, komponen halaman detail |
+| `src/components/sections/` | satu file per section; `archive-section.tsx` memasang dua folder dan explorer |
+| `src/data/site-config.ts`, `projects.ts`, `notes.ts` | identitas, proyek, lab, stack, experience, education, certifications, notes |
+| `src/data/archive.ts` | baris explorer, diturunkan dari `projects.ts` |
+| `src/data/media.ts` | gambar per slug proyek dan id sertifikat |
+| `src/images/projects/`, `src/images/certificates/` | 8 SVG placeholder; cara mengganti ada di `src/images/README.md` |
+| `src/lib/` | `explorer.ts` (sort, cari, tanggal), `contributions.ts`, `github.ts`, `scroll-in-page.ts`, `wib.ts`; test di file `*.test.mjs` |
 
 ### Command palette
 
-`src/components/shell/command-palette.tsx` (`cmdk`). Grup: Navigation, Projects, Notes, Actions. Fokus kembali ke pemicu diatur manual karena tidak memakai `Dialog.Trigger`. Toast dirender lewat portal karena `backdrop-blur` header mengurung elemen `fixed`. Animasi keluar memakai keyframes CSS pada `[data-state="closed"]`.
+`src/components/shell/command-palette.tsx` (`cmdk`). Grup: Folders, Navigation, Projects, Notes, Actions. Dari halaman utama, explorer dibuka setelah fokus kembali ke pemicu, supaya `Esc` mengembalikan fokus ke sana. Dari halaman lain, palette menavigasi ke `/#folder-…`. `⌘K` menutup explorer lebih dulu, karena dialog modal membuat sisa halaman inert.
 
-### Jebakan yang sudah ditemukan
+## 2. Jebakan yang sudah ditemukan
 
 - `MotionConfig` tidak mengurangi motion value yang diikat ke `style`. Komponen seperti itu harus memeriksa `usePrefersReducedMotion`.
-- `motion` 15 dapat menjalankan `opacity` dari `useScroll` lewat ScrollTimeline dan tidak membaca perubahan rentang setelah render pertama.
+- `<dialog>` explorer adalah panggung transparan selayar. Ia baru ditutup di `onExitComplete`. Menutupnya lebih awal menghilangkan animasi keluar.
+- Saat server render, jendela explorer ikut di HTML supaya daftar proyek ada tanpa JavaScript.
+- `LayoutGroup id` memisahkan dua `explorer-view-indicator`. Tanpa itu indikator melompat antar switch.
+- `sr-only` memakai `position: absolute`. Jangan tambah `relative` pada elemen yang sama.
 - Jangan beri `transform` pada leluhur link judul proyek: link `after:absolute` yang melar ke seluruh baris akan menyusut.
-- Section di bawah hero mulai `opacity: 0` di HTML server. Elemen reveal baru wajib diberi `data-reveal`.
+- Satu batas hanya digambar satu elemen. Dua garis 1 px bersebelahan terlihat sebagai 2 px.
+- Elemen reveal baru wajib diberi `data-reveal`, karena mulai `opacity: 0` di HTML server.
 
-## 2. Fase R4A: audit adversarial
+## 3. Fase R4A: audit adversarial ulang
 
-Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang, pada `/`, `/projects`, `/projects/lintara`, `/notes/sqli-idor-finpro-kemjar`, dan 404. Tidak ada overflow horizontal, tabrakan header, atau teks di bawah 4.5:1. Verifikasi ulang, lalu kerjakan yang belum:
+Audit R4A pertama (`docs/AUDIT_REPORT_V2.md`) dijalankan **sebelum** desain ini. Ulangi untuk tampilan baru.
 
+Sudah dicek di R3 (Chrome headless, build produksi): 390, 768, 1440 px, gelap dan terang. Halaman utama, `/projects`, `/projects/lintara`, satu note, 404, serta explorer (Details, Icons, preview). Tidak ada overflow horizontal, tabrakan header, atau teks di bawah 4.5:1.
+
+- [ ] **C-1 di `AUDIT_REPORT_V2.md` (privasi, di luar kode) tercatat terbuka.** Tanyakan statusnya ke Zaki.
+- [ ] Lebar 320, 344, 360 px: grafik GitHub, folder, explorer. Zoom 200%.
 - [ ] Lighthouse mobile dan desktop pada URL live (target >= 95 di empat kategori).
-- [ ] CLS dan 60fps diukur di perangkat asli atau dengan throttling CPU.
-- [ ] Safari (iOS dan macOS) dan Firefox: `popover`, `dir="rtl"` heatmap, `backdrop-filter`, `@media (scripting: none)`.
-- [ ] Sentuh di HP asli: target >= 44 px, menu mobile, palette dengan keyboard layar.
-- [ ] Screen reader: urutan heading, pengumuman toast, label heatmap (`role="img"`, jadi tooltip per hari tidak terbaca).
-- [ ] Keyboard penuh: tab order, focus ring di dua tema, `Esc` pada palette dan menu.
-- [ ] Zoom 200% dan lebar 320 px.
+- [ ] CLS dan 60fps di perangkat asli. M-2 mencatat frame lambat pada CPU 4x lebih lambat; ukur ulang dengan fan-out dan explorer.
+- [ ] Safari (iOS dan macOS) dan Firefox: `<dialog>`, `::backdrop`, `popover`, flap 3D folder, `dir="rtl"` heatmap, `@media (scripting: none)`.
+- [ ] HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, palette dengan keyboard layar.
+- [ ] Screen reader: nama folder, pengumuman jumlah item dan toast, label heatmap.
 - [ ] Keamanan: header di `next.config.ts` belum punya CSP; `GITHUB_TOKEN` tidak boleh sampai ke client.
-- [ ] Privasi: tidak ada nomor telepon, NPM, atau tanggal lahir di `src/`, `public/`, PDF CV, `/llms.txt`, JSON-LD.
+- [ ] M-1 (fallback GitHub menimpa grafik bagus) dan M-3 (isi lambat di 3G) masih terbuka.
 
-## 3. Fase R4B: konten dan rilis
+## 4. Fase R4B: konten dan rilis
 
-Semua item di bawah **sudah ada** dalam bentuk dasar. Tugasnya memeriksa dan memperbaiki, bukan membuat dari nol.
+Semua sudah ada. Tugasnya memeriksa dan memperbaiki.
 
 | Tugas | File | Yang perlu dikerjakan |
 |---|---|---|
-| Case study `/projects/[slug]` (5) | `src/data/projects.ts`, `src/app/projects/[slug]/page.tsx` | cocokkan klaim dan trade-off dengan repo; minta konfirmasi Zaki |
-| 2 technical notes | `src/data/notes.ts`, `src/app/notes/[slug]/page.tsx` | periksa akurasi teknis, jangan tambah angka karangan |
-| `/llms.txt` | `src/app/llms.txt/route.ts` | cek sinkron dengan data layer setelah revisi konten |
-| `/index.md` | `src/app/index.md/route.ts` | sama |
-| `opengraph-image.tsx` baru | `src/app/opengraph-image.tsx` | desain ulang 1200x630, warna dari token, cek hasil PNG |
-| JSON-LD | `src/app/layout.tsx` | `Person` sudah ada; pertimbangkan `CreativeWork` per proyek dan `TechArticle` per note; tanpa `telephone` |
-| Deploy | Vercel | ikuti `docs/RELEASE_CHECKLIST.md`, smoke test semua rute di URL live |
+| Case study (5) | `src/data/projects.ts`, `src/app/projects/[slug]/page.tsx` | cocokkan klaim dan trade-off dengan repo, minta konfirmasi Zaki |
+| Technical notes (2) | `src/data/notes.ts` | periksa akurasi teknis, jangan tambah angka karangan |
+| Gambar proyek dan sertifikat | `src/images/*`, `src/data/media.ts` | ganti placeholder dengan gambar asli 16:10; SVG placeholder gelap juga saat tema terang |
+| `/llms.txt`, `/index.md` | `src/app/llms.txt/route.ts`, `src/app/index.md/route.ts` | cek sinkron setelah revisi konten |
+| OG image | `src/app/opengraph-image.tsx` | samakan dengan font dan warna desain ini, cek PNG 1200x630 |
+| JSON-LD | `src/app/layout.tsx` | `Person` sudah ada; tanpa `telephone` |
+| `AGENTS.md` | root | tulis ulang sesuai desain ini atau arsipkan (M-4) |
+| Deploy dan tag rilis | Vercel, git | ikuti `docs/RELEASE_CHECKLIST.md`, smoke test semua rute di URL live, lalu beri tag versi baru |
 
-## 4. Menunggu input manual Zaki
+## 5. Menunggu input manual Zaki
 
-Daftar lengkap dan status terakhir ada di `docs/TODO_LINKS.md`. Yang masih terbuka:
+Daftar lengkap di `docs/TODO_LINKS.md`. Yang masih terbuka:
 
 - Konfirmasi email publik; `GITHUB_TOKEN` di Vercel (opsional).
 - Lintara: jadikan repo publik, lalu isi `repoUrl`.
-- Repo atau demo untuk ESP32 Solar Tracker, Multimodal Route (kandidat `NTD`, perlu konfirmasi), Applytics, LAB-01, LAB-02, LAB-04.
-- Avatar (`public/images/avatar-mono.webp`, lalu isi `siteConfig.avatar`) dan gambar preview proyek.
-- CV PDF belum memuat peran TA, Lintara, dan Finpro Kemjar.
-- Tahun masuk UI (2023 atau 2024), periode TA, status Applytics, tautan badge CCNA.
+- Repo atau demo untuk ESP32 Solar Tracker, Multimodal Route, Applytics, LAB-01, LAB-02, LAB-04.
+- Avatar, gambar preview proyek, dan CV PDF (belum memuat peran TA, Lintara, Finpro Kemjar).
+- Tautan kredensial untuk tiga sertifikat. Explorer melabeli ketiganya `Verified` tanpa link.
+- Tahun masuk UI, periode TA, status Applytics.
 - Metrik nyata: ukuran PMTiles dan first paint Lintara, angka dari `main.cpp` ESP32, detail Group 11.
 - Simpan atau hapus: IME FTUI, SMA Negeri 8, CCNA ITN, Red Hat RH104.
 - Ikon `icon.png` dan `favicon.ico` masih bertuliskan `AZ`, bukan `ZK`.
-- `AGENTS.md` perlu ditulis ulang atau diarsipkan.
