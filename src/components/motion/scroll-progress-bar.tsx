@@ -69,14 +69,14 @@ export function ScrollProgressBar() {
 export function SectionTelemetry({ label }: { label?: string }) {
   const [past, setPast] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
-  useMotionValueEvent(scrollY, "change", (value) => setPast(value > 140));
+  useMotionValueEvent(scrollY, "change", (value) => setPast(value > 120));
   // A motion value writes its text straight to the DOM, so scrolling renders nothing in React.
   const percent = useTransform(scrollYProgress, (value) => `· ${Math.round(value * 100)}%`);
 
   return (
     <p
       aria-hidden="true"
-      className={`ml-2 flex gap-1 overflow-hidden font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden ${past && label ? "opacity-100" : "opacity-0"}`}
+      className={`ml-2 flex gap-1 overflow-hidden rounded-full border border-edge px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden ${past && label ? "opacity-100" : "opacity-0"}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

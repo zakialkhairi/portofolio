@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { StatusPill, Thumbnail } from "@/components/explorer/explorer-views";
+import { EASE } from "@/components/motion/section-reveal";
 import { GitHubMark } from "@/components/shell/marks";
 import type { ExplorerItem } from "@/lib/explorer";
 
@@ -21,8 +23,11 @@ export function ExplorerPreview({ item, onClose }: { item: ExplorerItem; onClose
   }, [item.id]);
 
   return (
-    <aside
+    <motion.aside
       ref={panel}
+      initial={{ opacity: 0, x: 12 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.18, ease: EASE }}
       aria-label={`Preview of ${item.name}`}
       className="w-80 shrink-0 overflow-y-auto [scrollbar-width:thin] overscroll-contain border-l border-edge bg-window p-4 @max-3xl/window:absolute @max-3xl/window:inset-0 @max-3xl/window:z-20 @max-3xl/window:w-full @max-3xl/window:border-l-0"
     >
@@ -33,7 +38,14 @@ export function ExplorerPreview({ item, onClose }: { item: ExplorerItem; onClose
         </button>
       </div>
 
-      <div className="max-w-md">
+      {/* Keyed by file, so picking another row fades the new one in. The close button stays put. */}
+      <motion.div
+        key={item.id}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18, ease: EASE }}
+        className="max-w-md"
+      >
         <Thumbnail item={item} alt={`${item.name}${placeholder ? ", placeholder drawing" : ""}`} sizes="448px" />
         {placeholder && <p className="mt-1.5 text-xs text-fg-subtle">Placeholder drawing</p>}
 
@@ -77,7 +89,7 @@ export function ExplorerPreview({ item, onClose }: { item: ExplorerItem; onClose
           {isCertificate ? "Issued by " : ""}
           {item.detail}
         </p>
-      </div>
-    </aside>
+      </motion.div>
+    </motion.aside>
   );
 }

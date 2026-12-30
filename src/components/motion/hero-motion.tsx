@@ -12,7 +12,7 @@ export function HeroCover() {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 26]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 24]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 0.96]);
   // The dim is not movement, so reduced motion keeps it.
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.35]);

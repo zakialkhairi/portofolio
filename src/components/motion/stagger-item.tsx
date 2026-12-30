@@ -15,7 +15,7 @@ export function StaggerItem({ index, className, children }: StaggerItemProps) {
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.35, ease: EASE, delay: Math.min(index * 0.04, 0.2) }}
+      transition={{ duration: 0.35, ease: EASE, delay: Math.min(index * 0.035, 0.21) }}
     >
       {children}
     </motion.li>

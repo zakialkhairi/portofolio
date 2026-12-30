@@ -221,5 +221,6 @@ Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout a
 - **Open state is the URL hash:** `/#folder-projects` and `/#folder-certificates`. Back closes the window, and Back from a case study reopens it. To open a folder from code, call `openFolder`.
 - **Native `<dialog>`:** the browser gives the focus trap, `Esc`, and focus return. `⌘K` closes the window first, because a modal dialog makes the rest of the page inert.
 - **Columns follow the width of the list**, not the viewport, so they also drop out next to an open preview.
-- **For Phase R2:** the three pictures in a folder carry `data-folder-card="0"` to `"2"`, left, right, front. Rest and hover poses are in `POSES`.
+- **Folder motion:** hover or keyboard focus tips the front lip (`rotateX -16deg`) and fans the three pictures out on one spring (340 / 24 / 0.8). Poses are in `CARDS`. Touch screens show a still peek. Reduced motion keeps the folder shut.
+- **Window motion:** `AnimatePresence` scales the window in and out in 0.22s. The `<dialog>` is a clear full-screen stage and closes only after the exit. A view, folder, or file change fades in 0.18s, and `explorer-view-indicator` slides between the view buttons.
 - **Without scripts** the project list shows on the page.

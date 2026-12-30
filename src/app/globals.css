@@ -201,7 +201,7 @@
 /* Cover monogram. Needs pathLength="1" on the path. */
 .stroke-draw {
   stroke-dasharray: 1;
-  animation: stroke-draw 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stroke-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes stroke-draw {
@@ -222,17 +222,17 @@
   }
 }
 
-/* File explorer window. */
-.explorer[open] {
-  animation: pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* File explorer backdrop. motion animates the window itself. */
 .explorer::backdrop {
   background-color: rgb(0 0 0 / 0.6);
 }
 
 .explorer[open]::backdrop {
-  animation: fade-in 0.18s ease-out;
+  animation: fade-in 0.22s ease-out;
+}
+
+.explorer[open][data-closing]::backdrop {
+  animation: fade-out 0.22s ease-in forwards;
 }
 
 /* The folders need a script to open, so without one the project list stands on the page. */
@@ -241,6 +241,12 @@
     display: block;
     position: static;
     width: 100%;
+    height: auto;
+  }
+
+  .explorer-window {
+    width: 100%;
+    max-width: none;
     height: auto;
     border-width: 1px 0;
     border-radius: 0;

@@ -1,14 +1,17 @@
 "use client";
 
 import { ChevronRight, LayoutGrid, Rows3, Search, X } from "lucide-react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ExplorerPreview } from "@/components/explorer/explorer-preview";
 import { columns, DetailsView, IconsView, rowId } from "@/components/explorer/explorer-views";
 import { closeFolder, openFolder, useFolder } from "@/components/explorer/folder-link";
+import { EASE } from "@/components/motion/section-reveal";
 import {
   type ExplorerItem,
   filterItems,
+  folderFromHash,
   type FolderId,
   type ItemKind,
   type Sort,
@@ -35,26 +38,50 @@ const KINDS: { id: ItemKind | null; label: string }[] = [
 ];
 
 const SEGMENT =
-  "inline-flex h-8 items-center justify-center gap-1.5 px-2.5 text-[0.8125rem] text-fg-subtle -outline-offset-2 transition-colors duration-150 hover:text-fg aria-pressed:bg-surface-elevated aria-pressed:text-fg pointer-coarse:h-11 pointer-coarse:min-w-11";
+  "inline-flex h-8 items-center justify-center gap-1.5 px-2.5 text-[0.8125rem] text-fg-subtle -outline-offset-2 transition-colors duration-150 hover:text-fg aria-pressed:text-fg pointer-coarse:h-11 pointer-coarse:min-w-11";
+
+/** How content enters when the view, the folder, or the selected file changes. */
+const ENTER = { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.18, ease: EASE } };
+
+const WINDOW_HIDDEN = { opacity: 0, scale: 0.97, y: 10 };
+
+const useHydrated = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
 type ViewSwitchProps = { view: View; onChange: (view: View) => void; label: string; compact?: boolean };
 
 function ViewSwitch({ view, onChange, label, compact }: ViewSwitchProps) {
   return (
-    <div role="group" aria-label={label} className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge">
-      {VIEWS.map(({ id, label: name, Icon }) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={view === id}
-          onClick={() => onChange(id)}
-          className={`${SEGMENT} ${compact ? "w-8 px-0 pointer-fine:h-6 pointer-coarse:w-11" : "max-sm:w-9 max-sm:px-0 max-sm:pointer-coarse:w-11"}`}
-        >
-          <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-          <span className={compact ? "sr-only" : "max-sm:sr-only"}>{name}</span>
-        </button>
-      ))}
-    </div>
+    // Both switches are on screen at once, so each needs its own indicator namespace.
+    <LayoutGroup id={label}>
+      <div role="group" aria-label={label} className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge">
+        {VIEWS.map(({ id, label: name, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => onChange(id)}
+            className={`${SEGMENT} relative ${compact ? "w-8 px-0 pointer-fine:h-6 pointer-coarse:w-11" : "max-sm:w-9 max-sm:px-0 max-sm:pointer-coarse:w-11"}`}
+          >
+            {view === id && (
+              <motion.span
+                layoutId="explorer-view-indicator"
+                aria-hidden="true"
+                className="absolute inset-0 bg-surface-elevated"
+                transition={{ duration: 0.18, ease: EASE }}
+              />
+            )}
+            <Icon aria-hidden="true" className="relative size-3.5" strokeWidth={1.75} />
+            {/* sr-only positions itself, so only the visible label may be relative. */}
+            <span className={compact ? "sr-only" : "relative max-sm:sr-only"}>{name}</span>
+          </button>
+        ))}
+      </div>
+    </LayoutGroup>
   );
 }
 
@@ -76,6 +103,12 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
 
   const shown = sortItems(filterItems(items, kind, query), sort);
   const selected = shown.find(({ id }) => id === selectedId);
+  const currentFolder = useRef<HTMLButtonElement>(null);
+
+  // A breadcrumb click remounts this window and takes the focused button with it.
+  useEffect(() => {
+    if (document.activeElement === document.body) currentFolder.current?.focus();
+  }, []);
 
   // Dates start with the newest, text starts with A.
   const startSort = (key: SortKey) => setSort({ key, descending: key === "date" });
@@ -113,6 +146,7 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
           {FOLDERS.map(({ id, label }) => (
             <button
               key={id}
+              ref={id === folder ? currentFolder : undefined}
               type="button"
               aria-current={id === folder ? "page" : undefined}
               onClick={() => openFolder(id)}
@@ -161,7 +195,13 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
         {folder === "projects" && (
           <div role="group" aria-label="Filter by kind" className="flex divide-x divide-edge overflow-hidden rounded-md border border-edge">
             {KINDS.map(({ id, label }) => (
-              <button key={label} type="button" aria-pressed={kind === id} onClick={() => setKind(id)} className={SEGMENT}>
+              <button
+                key={label}
+                type="button"
+                aria-pressed={kind === id}
+                onClick={() => setKind(id)}
+                className={`${SEGMENT} aria-pressed:bg-surface-elevated`}
+              >
                 {label}
               </button>
             ))}
@@ -176,25 +216,28 @@ function FolderWindow({ folder, items, view, onView, onClose }: FolderWindowProp
         <div
           className={`@container min-w-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] ${selected ? "@max-3xl/window:invisible" : ""}`}
         >
-          {shown.length === 0 ? (
-            <div className="px-4 py-10 text-sm text-fg-muted">
-              <p>Nothing in this folder matches.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  setKind(null);
-                }}
-                className="btn mt-3"
-              >
-                Show all {items.length} items
-              </button>
-            </div>
-          ) : view === "details" ? (
-            <DetailsView {...viewProps} folder={folder} sort={sort} onSort={toggleSort} />
-          ) : (
-            <IconsView {...viewProps} />
-          )}
+          {/* A new view remounts this and enters. A new folder remounts the whole FolderWindow. */}
+          <motion.div key={view} {...ENTER}>
+            {shown.length === 0 ? (
+              <div className="px-4 py-10 text-sm text-fg-muted">
+                <p>Nothing in this folder matches.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setKind(null);
+                  }}
+                  className="btn mt-3"
+                >
+                  Show all {items.length} items
+                </button>
+              </div>
+            ) : view === "details" ? (
+              <DetailsView {...viewProps} folder={folder} sort={sort} onSort={toggleSort} />
+            ) : (
+              <IconsView {...viewProps} />
+            )}
+          </motion.div>
         </div>
         {selected && <ExplorerPreview item={selected} onClose={closePreview} />}
       </div>
@@ -219,31 +262,56 @@ export function PortfolioExplorer({ folders }: { folders: Record<FolderId, Explo
   const [view, setView] = useState<View>("details");
   const dialog = useRef<HTMLDialogElement>(null);
 
-  // Before paint, so a Back that closes the window never shows the other folder for a frame.
+  // The server HTML holds the window, so the list exists without scripts. After that it mounts per opening.
+  const present = !useHydrated() || open !== null;
+
   useLayoutEffect(() => {
-    if (!open) dialog.current?.close();
-    else if (!dialog.current?.open) dialog.current?.showModal();
+    if (open && !dialog.current?.open) dialog.current?.showModal();
   }, [open]);
 
-  const close = () => dialog.current?.close();
-
   return (
+    // The dialog is a clear full-screen stage. It stays open until the window has animated out.
     <dialog
       ref={dialog}
       aria-label={`Portfolio archive, ${folder}`}
+      data-closing={!open || undefined}
       onClose={closeFolder}
+      onCancel={(event) => {
+        event.preventDefault();
+        closeFolder();
+      }}
       // Pressing on the backdrop. A click would also fire when a text selection ends out there.
-      onMouseDown={(event) => event.target === event.currentTarget && close()}
-      className="explorer m-auto h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-5xl overflow-hidden rounded-lg border border-edge bg-window p-0 text-fg max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+      onMouseDown={(event) => event.target === event.currentTarget && closeFolder()}
+      className="explorer fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center bg-transparent p-0 text-fg open:flex"
     >
-      <FolderWindow
-        key={folder}
-        folder={folder}
-        items={folders[folder]}
-        view={view}
-        onView={setView}
-        onClose={close}
-      />
+      <AnimatePresence
+        initial={false}
+        onExitComplete={() => {
+          // Opened again while the window was leaving: keep the dialog.
+          if (!folderFromHash(window.location.hash)) dialog.current?.close();
+        }}
+      >
+        {present && (
+          <motion.div
+            key="window"
+            layoutRoot
+            initial={WINDOW_HIDDEN}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={WINDOW_HIDDEN}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="explorer-window h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-5xl overflow-hidden rounded-lg border border-edge bg-window max-sm:h-dvh max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+          >
+            <FolderWindow
+              key={folder}
+              folder={folder}
+              items={folders[folder]}
+              view={view}
+              onView={setView}
+              onClose={closeFolder}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </dialog>
   );
 }

@@ -18,7 +18,7 @@ export function SectionReveal({ children }: { children: ReactNode }) {
     <motion.div
       data-reveal
       data-shown={shown}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, ease: EASE }}

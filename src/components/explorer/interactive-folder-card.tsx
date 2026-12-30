@@ -1,13 +1,39 @@
+"use client";
+
+import { motion } from "motion/react";
 import Image from "next/image";
 import { FolderLink } from "@/components/explorer/folder-link";
+import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 import type { ExplorerItem, FolderId } from "@/lib/explorer";
 
-/** Rest and hover pose of the three pictures: left, right, then the front one in the middle. */
-const POSES = [
-  "left-[6%] -rotate-3 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-translate-y-2 motion-safe:group-focus-visible:-rotate-6",
-  "right-[6%] rotate-3 motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:rotate-6 motion-safe:group-focus-visible:-translate-y-2 motion-safe:group-focus-visible:rotate-6",
-  "left-[27%] -translate-y-1 motion-safe:group-hover:-translate-y-4 motion-safe:group-focus-visible:-translate-y-4",
+const FolderAnchor = motion.create(FolderLink);
+const SPRING = { type: "spring", stiffness: 340, damping: 24, mass: 0.8 } as const;
+const card = (rest: { y?: number; rotate?: number }, open: { x: number; y: number; rotate: number; scale: number }) => ({
+  rest: { x: 0, y: 0, rotate: 0, scale: 1, ...rest },
+  open,
+});
+
+/**
+ * Left, right, then the front picture in the middle. Touch screens cannot hover, so CSS adds a small
+ * still peek there, on the translate and rotate properties that motion leaves alone.
+ */
+const CARDS = [
+  {
+    className: "left-[6%] [@media(hover:none)]:-translate-y-2 [@media(hover:none)]:-rotate-3",
+    variants: card({ rotate: -3 }, { x: -18, y: -26, rotate: -9, scale: 1.03 }),
+  },
+  {
+    className: "right-[6%] [@media(hover:none)]:-translate-y-2 [@media(hover:none)]:rotate-3",
+    variants: card({ rotate: 3 }, { x: 18, y: -24, rotate: 9, scale: 1.03 }),
+  },
+  {
+    className: "left-[27%] [@media(hover:none)]:-translate-y-3",
+    variants: card({ y: -4 }, { x: 0, y: -36, rotate: 0, scale: 1.06 }),
+  },
 ];
+
+/** The front lip tips toward the reader, hinged at the bottom. */
+const FLAP = { rest: { rotateX: 0 }, open: { rotateX: -16 } };
 
 type FolderCardProps = {
   folder: FolderId;
@@ -18,15 +44,24 @@ type FolderCardProps = {
 
 /**
  * Closed folder: back sheet with a tab, three pictures in its mouth, and a front lip with the text.
- * data-folder-card marks the pictures for the fan-out of Phase R2.
+ * Hover and keyboard focus open it: the lip tips and the pictures fan out.
  */
 export function InteractiveFolderCard({ folder, name, hint, items }: FolderCardProps) {
+  const reduced = usePrefersReducedMotion();
+  const pose = reduced ? undefined : "open";
   const pictures = items.flatMap(({ id, image }) => (image ? [{ id, image }] : [])).slice(0, 3);
   // The first item gets the front picture, which is painted last.
   pictures.reverse();
 
   return (
-    <FolderLink folder={folder} className="group relative block aspect-[8/5] rounded-lg outline-offset-4">
+    <FolderAnchor
+      folder={folder}
+      initial="rest"
+      animate="rest"
+      whileHover={pose}
+      whileFocus={pose}
+      className="group relative block aspect-[8/5] rounded-lg outline-offset-4"
+    >
       <svg
         viewBox="0 0 356 222"
         aria-hidden="true"
@@ -36,22 +71,29 @@ export function InteractiveFolderCard({ folder, name, hint, items }: FolderCardP
       </svg>
 
       {pictures.map(({ id, image }, index) => (
-        <span
+        <motion.span
           key={id}
           data-folder-card={index}
-          className={`absolute top-[22%] w-[46%] overflow-hidden rounded-md border border-edge-strong bg-surface transition-[translate,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${POSES[index]}`}
+          variants={CARDS[index].variants}
+          transition={SPRING}
+          className={`absolute top-[22%] w-[46%] overflow-hidden rounded-md border border-edge-strong bg-surface ${CARDS[index].className}`}
         >
           <Image src={image} alt="" sizes="170px" className="aspect-[16/10] w-full object-cover" />
-        </span>
+        </motion.span>
       ))}
 
-      <span className="absolute inset-x-0 top-[59%] bottom-0 flex flex-col justify-end gap-0.5 rounded-lg border border-edge-strong bg-surface p-4 shadow-[0_-10px_20px_-12px_rgb(0_0_0/0.55)] transition-colors duration-150 group-hover:bg-surface-elevated light:shadow-[0_-10px_20px_-14px_rgb(0_0_0/0.25)]">
+      <motion.span
+        variants={FLAP}
+        transition={SPRING}
+        style={{ transformPerspective: 800, originY: 1 }}
+        className="absolute inset-x-0 top-[59%] bottom-0 flex flex-col justify-end gap-0.5 rounded-lg border border-edge-strong bg-surface p-4 shadow-[0_-10px_20px_-12px_rgb(0_0_0/0.55)] transition-colors duration-150 group-hover:bg-surface-elevated light:shadow-[0_-10px_20px_-14px_rgb(0_0_0/0.25)]"
+      >
         <span className="flex items-baseline justify-between gap-3">
           <span className="font-display text-xl leading-7 text-fg">{name}</span>
           <span className="meta-mono">{items.length} items</span>
         </span>
         <span className="text-sm text-fg-muted">{hint}</span>
-      </span>
-    </FolderLink>
+      </motion.span>
+    </FolderAnchor>
   );
 }

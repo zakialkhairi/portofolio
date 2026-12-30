@@ -42,7 +42,7 @@ function NavList({ className, linkClassName, active, underline }: NavListProps) 
               {label}
               {underline && current && (
                 <motion.span
-                  layoutId="active-nav-indicator"
+                  layoutId="nav-active-pill"
                   aria-hidden="true"
                   className="absolute inset-x-2.5 bottom-1 h-px bg-fg"
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
