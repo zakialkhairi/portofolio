@@ -102,7 +102,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <MotionProvider>
           {/* The one hatch layer. Panels are solid, so it shows in the side rails and separators. */}
-          <div className="hatch flex min-h-dvh flex-col overflow-x-clip">
+          <div className="hatch relative flex min-h-dvh flex-col overflow-x-clip">
             <SiteHeader />
             <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
               {children}

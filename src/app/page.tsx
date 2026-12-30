@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PixelCatCompanion } from "@/components/motion/pixel-cat-companion";
 import { AboutSection } from "@/components/sections/about-section";
 import { ArchiveSection } from "@/components/sections/archive-section";
 import { ContactSection } from "@/components/sections/contact-section";
@@ -28,6 +29,7 @@ export default function Home() {
       <EducationSection />
       <NotesSection />
       <ContactSection />
+      <PixelCatCompanion />
     </main>
   );
 }
