@@ -6,16 +6,13 @@ import portrait from "@/images/profile/zakialkhairi.jpeg";
 function Avatar() {
   return (
     <div className="size-24 rounded-full border border-edge-strong p-1 sm:size-28">
-      {/* The photo shows the whole upper body. The zoom crops it to head and shoulders. */}
-      <div className="size-full overflow-hidden rounded-full">
-        <Image
-          src={portrait}
-          alt={`Portrait of ${siteConfig.name}`}
-          sizes="214px"
-          preload
-          className="origin-[50%_26%] scale-190"
-        />
-      </div>
+      <Image
+        src={portrait}
+        alt={`Portrait of ${siteConfig.name}`}
+        sizes="112px"
+        preload
+        className="size-full rounded-full"
+      />
     </div>
   );
 }

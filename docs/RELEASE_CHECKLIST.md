@@ -31,7 +31,7 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
 
 - [ ] **Konfirmasi chip SMA Negeri 8 Jakarta:** Chip `Mathematics & Natural Sciences` pada seksi `Education` (`src/data/projects.ts`) berasal dari contoh brief. Konfirmasi apakah ingin disimpan, diubah (mis. `IPA`), atau dikosongkan.
 - [ ] **Environment Variable Opsional (`GITHUB_TOKEN`):** Tambahkan fine-grained read-only token (`read:user`) di **Vercel Dashboard -> Settings -> Environment Variables** (server-side saja, jangan pernah memakai prefix `NEXT_PUBLIC_`). Tanpa token, grafik kontribusi memakai mirror publik `github-contributions-api.jogruber.de`.
-- [x] **Foto profil:** `src/images/profile/zakialkhairi.jpeg`, dipotong ke kepala dan bahu lewat CSS di `src/components/sections/hero-section.tsx`.
+- [x] **Foto profil:** `src/images/profile/zakialkhairi.jpeg`, tampil utuh di `src/components/sections/hero-section.tsx`.
 - [x] **Ikon Browser:** `public/favicon-light.png` dan `public/favicon-dark.png` menampilkan logo ZK.
 - [ ] **Tautan Kredensial Sertifikat (`credentialUrl`):** Isi `credentialUrl` pada 3 entri sertifikat di `src/data/projects.ts` bila tautan Credly/NetAcad/Red Hat publik sudah tersedia.
 - [ ] **Tautan Repositori & Demo Proyek:**
