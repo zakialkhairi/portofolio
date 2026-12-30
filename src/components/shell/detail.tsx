@@ -61,7 +61,19 @@ function PagerLink({ item, label }: { item?: PagerItem; label: string }) {
   );
 }
 
-export function Pager({ label, previous, next }: { label: string; previous?: PagerItem; next?: PagerItem }) {
+export function Pager({
+  label,
+  previous,
+  next,
+  previousLabel = "Previous",
+  nextLabel = "Next",
+}: {
+  label: string;
+  previous?: PagerItem;
+  next?: PagerItem;
+  previousLabel?: string;
+  nextLabel?: string;
+}) {
   return (
     <>
       <PanelSeparator />
@@ -70,8 +82,8 @@ export function Pager({ label, previous, next }: { label: string; previous?: Pag
         aria-label={label}
         className={`grid divide-edge sm:grid-cols-2 sm:divide-x ${previous && next ? "max-sm:divide-y" : ""}`}
       >
-        <PagerLink item={previous} label="Previous" />
-        <PagerLink item={next} label="Next" />
+        <PagerLink item={previous} label={previousLabel} />
+        <PagerLink item={next} label={nextLabel} />
       </nav>
     </>
   );

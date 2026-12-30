@@ -18,15 +18,16 @@ function buildLlmsTxt(): string {
   const siteUrl = getSiteUrl();
 
   const projectLines = projects.map((item) => {
+    const meta = [item.role, String(item.year), item.status].filter(Boolean).join(", ");
     const extras: string[] = [];
     if (item.liveUrl) extras.push(`[Live](${item.liveUrl})`);
     if (item.repoUrl) extras.push(`[Source](${item.repoUrl})`);
     const links = extras.length > 0 ? ` ${extras.join(" · ")}.` : "";
-    return `[${item.title}](${siteUrl}/projects/${item.slug}): ${item.summary} Stack: ${item.stack.join(", ")}.${links}`;
+    return `[${item.title}](${siteUrl}/projects/${item.slug}) (${meta}): ${item.summary} Stack: ${item.stack.join(", ")}.${links}`;
   });
 
   const noteLines = notes.map(
-    (note) => `[${note.title}](${siteUrl}/notes/${note.slug}): ${note.summary}`,
+    (note) => `[${note.title}](${siteUrl}/notes/${note.slug}) (${note.topic}, ${note.publishedAt}): ${note.summary}`,
   );
 
   const labLines = labs.map((lab) => {
@@ -35,6 +36,12 @@ function buildLlmsTxt(): string {
   });
 
   const stackLines = stack.map((group) => `${group.name}: ${group.items.join(", ")}`);
+
+  const experienceLines = experience.map((item) => {
+    const header = [item.role, item.organization, item.period].filter(Boolean).join(", ");
+    const detail = item.highlights.length > 0 ? ` ${item.highlights.join(" ")}` : "";
+    return `${header}.${detail}`;
+  });
 
   const educationLines = education.map((item) => {
     const extra = item.highlights.length > 0 ? ` ${item.highlights.join(" ")}` : "";
@@ -49,27 +56,25 @@ function buildLlmsTxt(): string {
 ${list([
   `Role: ${siteConfig.role}`,
   `Location: ${siteConfig.location} (WIB, UTC+7)`,
-  "Institution: Universitas Indonesia, Department of Electrical Engineering, Faculty of Engineering",
+  "Institution: Universitas Indonesia, Department of Electrical Engineering, Faculty of Engineering (FTUI)",
   "Focus: Linux systems, computer networks, cybersecurity, embedded hardware, full-stack web development",
-  "Looking for: Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering, starting July 2027",
+  "Internship target: Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting July 2027",
   `Expected graduation: ${siteConfig.graduation}`,
-  ...experience.map((item) =>
-    [item.role, item.organization, item.period].filter(Boolean).join(", "),
-  ),
 ])}
 
 ## Site pages
 ${list([
   `[Portfolio home](${siteUrl}/): Single-page engineering portfolio overview`,
   `[Home in Markdown](${siteUrl}/index.md): Plain Markdown mirror of the homepage`,
-  `[Projects index](${siteUrl}/projects): Filterable archive of all flagship projects and labs`,
+  `[Projects index](${siteUrl}/projects): Filterable archive of flagship projects and labs`,
+  `[Sitemap](${siteUrl}/sitemap.xml): XML index of all public routes`,
   `[Curriculum Vitae (PDF)](${siteUrl}${siteConfig.cv}): Downloadable resume`,
 ])}
 
 ## Flagship projects
 ${list(projectLines)}
 
-## Engineering notes
+## Technical notes
 ${list(noteLines)}
 
 ## Labs and coursework
@@ -77,6 +82,9 @@ ${list(labLines)}
 
 ## Stack
 ${list(stackLines)}
+
+## Experience
+${list(experienceLines)}
 
 ## Education
 ${list(educationLines)}

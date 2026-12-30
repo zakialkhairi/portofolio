@@ -1,6 +1,12 @@
+export type NoteSpec = {
+  label: string;
+  detail: string;
+};
+
 export type NoteSection = {
   heading: string;
   body: string[];
+  specs?: NoteSpec[];
 };
 
 export type EngineeringNote = {
@@ -15,66 +21,112 @@ export type EngineeringNote = {
 
 export const notes: EngineeringNote[] = [
   {
-    slug: "pmtiles-maplibre-lintara",
-    title: "Serving the Lintara basemap from one PMTiles file",
-    topic: "Maps · Static hosting",
+    slug: "pmtiles-maplibre-transit-maps",
+    title: "Serving Low-Latency Vector Transit Maps with Protomaps (PMTiles) and MapLibre GL JS",
+    topic: "Maps · Static Vector Tiles",
     publishedAt: "2026-12",
     relatedProjectSlug: "lintara",
     summary:
-      "Why Lintara pairs Protomaps PMTiles with MapLibre GL JS instead of running a tile server, and how static map geometry stays decoupled from live crowd data.",
+      "How Lintara renders Greater Jakarta rail corridors directly from a single static PMTiles archive in MapLibre GL JS while keeping schedules in Neon PostgreSQL and crowd state in Upstash Redis.",
     sections: [
       {
         heading: "Why skip a live tile server",
         body: [
-          "Most interactive transit maps start with a hosted tile API or a self-managed tile server backed by PostGIS. Hosted APIs introduce per-load billing limits, while a self-hosted tile stack adds a database and renderer to monitor even when the underlying road and rail map barely changes.",
-          "Lintara only needs Greater Jakarta (Jabodetabek) coverage. Because the geographic bounding box is fixed and basemap geometry changes much more slowly than train schedules or station crowding, pre-building the basemap into a static archive removes an entire server layer.",
+          "Most interactive transit maps default to either a commercial vector tile API or a self-hosted tile server backed by PostGIS. Metered APIs tie map panning directly to per-request quotas, while a self-managed tile stack adds a database, renderer, and cache layer to keep alive even though street and rail geometry changes infrequently.",
+          "Lintara targets a bounded geographic region: Greater Jakarta (Jabodetabek). Because the bounding box is fixed and the basemap changes far more slowly than daily train timetables or station crowding, pre-building the basemap into a single static archive removes an entire server tier from the deployment.",
         ],
       },
       {
-        heading: "How PMTiles and MapLibre GL JS fetch tiles",
+        heading: "HTTP Range reads with PMTiles and MapLibre GL JS",
         body: [
-          "Protomaps PMTiles packs a vector tile pyramid into a single file ordered along a Hilbert curve, with a small header and directory index at the front. In the browser, MapLibre GL JS uses the PMTiles protocol to issue HTTP Range requests for the exact byte slices needed by the current viewport and zoom level.",
-          "Any static host or CDN that honors HTTP Range requests can serve the archive without custom application logic. The browser caches individual tile ranges naturally while panning across KRL Commuter Line, MRT Jakarta, and LRT Jabodebek corridors.",
+          "Protomaps PMTiles packs a vector tile pyramid into one static file ordered along a Hilbert curve, with a compact header and directory index at the front. Inside the browser, MapLibre GL JS registers the PMTiles protocol handler and fetches only the exact byte ranges required for the active viewport and zoom level via standard HTTP Range requests.",
+          "Any static host or CDN that honors Range requests can serve the archive with zero custom backend code. As commuters pan along KRL Commuter Line, MRT Jakarta, and LRT Jabodebek corridors, the browser reuses cached tile ranges instead of pulling a whole regional payload upfront.",
+        ],
+        specs: [
+          {
+            label: "Archive format",
+            detail: "Single static PMTiles file with Hilbert-ordered vector tiles and a front directory index.",
+          },
+          {
+            label: "Client transport",
+            detail: "MapLibre GL JS + PMTiles protocol handler issuing HTTP Range requests per viewport tile.",
+          },
+          {
+            label: "Rail coverage",
+            detail: "115 stations across five KRL Commuter Line routes (84), MRT Jakarta (13), and LRT Jabodebek (18).",
+          },
         ],
       },
       {
-        heading: "Keeping static geometry away from volatile state",
+        heading: "Decoupling static geometry from live application state",
         body: [
-          "Splitting basemap rendering from application data keeps the dynamic backend focused. Next.js routes read structured station records and timetables from Neon PostgreSQL through Drizzle ORM (84 KRL, 13 MRT Jakarta, and 18 LRT Jabodebek stations), while Upstash Redis holds short-lived crowd state that expires automatically.",
-          "The main trade-off is update granularity. Editing a single street or newly opened station footprint requires regenerating and republishing the PMTiles archive rather than running an in-place SQL update. For a regional commuter map, that rebuild cycle is simpler than maintaining a live tile pipeline.",
+          "Keeping the basemap static simplifies the dynamic backend by matching each storage engine to its actual write frequency. Next.js App Router endpoints query structured line, station, and schedule records from Neon PostgreSQL through Drizzle ORM, while Upstash Redis holds short-lived crowd-density signals that expire automatically via TTL.",
+          "Because crowd markers and station popups sit in client overlay layers above the vector basemap, updating crowd state never invalidates or regenerates cached map tiles. The dark-first basemap keeps road labels quiet so colored transit corridors and station indicators remain legible, with an optional light theme added in v2.3.",
+        ],
+      },
+      {
+        heading: "Operational trade-offs",
+        body: [
+          "The main trade-off is update granularity. When a new station footprint opens or street geometry shifts, updating the basemap means rebuilding and republishing the PMTiles archive rather than running an in-place SQL update against a live PostGIS instance.",
+          "For a solo Greater Jakarta commuter tool, that manual rebuild cycle is much cheaper to operate than a persistent tile server. Keeping Architecture Decision Records for map sidebar, mode hub, and theme changes also ensures style updates stay traceable alongside archive rebuilds.",
         ],
       },
     ],
   },
   {
-    slug: "sqli-idor-finpro-kemjar",
-    title: "Isolating SQL injection and IDOR in Finpro Kemjar",
-    topic: "Web security · Lab notes",
+    slug: "esp32-dual-core-freertos-solar-bms",
+    title: "Separating Real-Time Sensor Loops from Wi-Fi Stalls on Dual-Core ESP32 FreeRTOS",
+    topic: "Embedded · FreeRTOS SMP",
     publishedAt: "2026-12",
-    relatedProjectSlug: "finpro-kemjar",
+    relatedProjectSlug: "esp32-smart-solar-tracker",
     summary:
-      "How Finpro Kemjar places three intentionally vulnerable Next.js route handlers beside one parameterized endpoint on SQLite so SQL injection and IDOR demos stay repeatable.",
+      "How the ESP32 Smart Solar Tracker and BMS pins deterministic hardware tasks to Core 1, isolates Wi-Fi, MQTT, and HTTPS alerts on Core 0, and synchronizes shared peripherals with FreeRTOS queues, mutexes, and a binary semaphore.",
     sections: [
       {
-        heading: "Keeping a security demo reproducible",
+        heading: "Why a single super-loop stalls under network load",
         body: [
-          "Live security walkthroughs break quickly when test accounts disappear or an external database falls out of sync. For our Network Security (Keamanan Jaringan) final project, we backed Next.js 16 route handlers with better-sqlite3 and seeded 21 test accounts (one admin and 20 students) automatically on first access.",
-          "On serverless hosting, the local SQLite file resets across cold starts. What would be a drawback for a production portal becomes useful for a classroom target: every demo run returns to a known set of test records with zero manual cleanup.",
+          "Prototype microcontroller firmware often starts as one sequential loop: read voltage and current sensors, adjust the solar tracker servo, write status to an LCD, and push telemetry over Wi-Fi. That structure holds up on a bench with stable Wi-Fi, then breaks as soon as network conditions degrade.",
+          "Wi-Fi reconnects, MQTT broker retries, and outbound HTTPS TLS handshakes to Discord or Telegram can block execution for long intervals. When those blocking calls share a thread with hardware polling, the SG90 servo jitters, INA219 battery readings skip intervals, and fault protection reacts late.",
         ],
       },
       {
-        heading: "Separating query flaws from broken authorization",
+        heading: "Partitioning Core 1 hardware loops from Core 0 networking",
         body: [
-          "SQL injection and IDOR are often demonstrated together, yet they fail at different layers. On /api/login and /api/search, concatenating user input directly into SQL strings lets crafted payloads rewrite query structure for login bypass, error-based leaks, and UNION-based data extraction.",
-          "On /api/profile, the defect sits in access control rather than SQL syntax. The handler accepts a client-supplied identifier without checking whether the authenticated session owns that record, exposing horizontal IDOR across student accounts and vertical IDOR toward admin-scoped data.",
+          "The ESP32 DevKit V1 provides two Xtensa cores running FreeRTOS Symmetric Multiprocessing (SMP). In our Smart Solar Tracker and BMS prototype, we split responsibilities strictly by timing sensitivity rather than by feature.",
+          "Core 1 runs only deterministic hardware tasks: TaskBMS polls INA219 voltage and current sensors and watches battery limits, TaskSolarTracker reads LDR photoresistor differentials to drive the SG90 servo, and TaskDisplay refreshes the 16x2 I2C LCD. Core 0 owns the entire network stack: Wi-Fi connection recovery, MQTT telemetry publishing, and outbound HTTPS alert webhooks.",
+        ],
+        specs: [
+          {
+            label: "Core 1 tasks",
+            detail: "TaskBMS (INA219 monitoring), TaskSolarTracker (LDR + SG90 servo), TaskDisplay (16x2 I2C LCD).",
+          },
+          {
+            label: "Core 0 tasks",
+            detail: "Wi-Fi management, MQTT telemetry publishing, outbound HTTPS alerts to Discord and Telegram.",
+          },
+          {
+            label: "Inter-core queues",
+            detail: "g_qTelemetry (readings to Core 0), g_qCommand (remote commands to Core 1), g_qAlert (fault payloads).",
+          },
+          {
+            label: "Mutexes & semaphore",
+            detail: "g_mtxI2C (I2C bus lock), g_mtxState (shared state guard), g_semEmergency (immediate fault signal).",
+          },
         ],
       },
       {
-        heading: "Reading the fix beside the flaw",
+        heading: "Synchronizing shared buses and fault signals",
         body: [
-          "We kept /api/register parameterized inside the same codebase so anyone reading the repository can compare prepared statements directly against string-interpolated queries. Parameterization binds user input strictly as values so SQL parsers cannot treat input as commands.",
-          "Stopping IDOR takes a separate check: derive the actor from a verified server-side session and enforce ownership or role checks before returning or mutating a record. The patched branch does both. Login and search bind their input, the session cookie carries an HMAC signature, and /api/profile answers 403 when the requested ID belongs to another account.",
-          "Diagnostic aids in Finpro Kemjar, such as printing executed queries and raw SQLite errors on login, belong strictly inside an isolated lab and must never ship in production.",
+          "Splitting tasks across two cores solves network blocking, yet introduces concurrency hazards if tasks read or mutate globals directly. We replaced raw shared variables with explicit FreeRTOS primitives so data ownership stays unambiguous.",
+          "Both the INA219 power sensors and the 16x2 character LCD share a single hardware I2C bus. Every transaction acquires g_mtxI2C before touching the wire and releases it immediately after, eliminating bus corruption without spending extra GPIO pins on a secondary software I2C interface. Multi-field state snapshots pass through g_mtxState, while telemetry, commands, and alert messages cross cores through bounded queues (g_qTelemetry, g_qCommand, g_qAlert).",
+          "Urgent battery or safety conditions cannot wait behind queued telemetry frames. Raising g_semEmergency wakes the emergency path directly so protection logic fires before Core 0 finishes retrying a stalled webhook.",
+        ],
+      },
+      {
+        heading: "Design trade-offs to plan for up front",
+        body: [
+          "Bounded queues require selecting fixed depths at compile time. When Wi-Fi drops for an extended window, Core 0 stops draining g_qTelemetry, so Core 1 must use non-blocking sends or overwrite policies rather than waiting indefinitely for space in a full queue.",
+          "Pinning tasks across cores also raises upfront engineering work: each FreeRTOS task requires its own stack budget, priority order, and careful lock ordering around g_mtxI2C and g_mtxState to avoid deadlocks. For hardware that mixes battery safety with cloud alerting, that discipline keeps local control deterministic even when the network disappears.",
         ],
       },
     ],

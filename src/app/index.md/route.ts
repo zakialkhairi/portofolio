@@ -20,6 +20,47 @@ function buildIndexMarkdown(): string {
     .map((group) => `- **${group.name}:** ${group.items.join(", ")}`)
     .join("\n");
 
+  const projectsSection = projects
+    .map((project, index) => {
+      const meta = [
+        `PRJ-${pad(index + 1)}`,
+        project.role,
+        project.type,
+        project.year,
+        project.status,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      const links = [
+        `[Case study](${siteUrl}/projects/${project.slug})`,
+        project.liveUrl ? `[Live site](${project.liveUrl})` : null,
+        project.repoUrl ? `[Source](${project.repoUrl})` : null,
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      return `### ${project.title}
+
+*${meta}*
+
+${project.summary}
+
+- **Context & problem:** ${project.problem.join(" ")}
+- **System architecture:** ${project.architecture.overview}
+- **Status:** ${project.outcome}
+- **Stack:** ${project.stack.join(", ")}
+- **Links:** ${links}`;
+    })
+    .join("\n\n");
+
+  const labsSection = labs
+    .map((lab, index) => {
+      const source = lab.repoUrl ? ` ([Source](${lab.repoUrl}))` : "";
+      return `- **LAB-${pad(index + 1)} · ${lab.title}** (${lab.focus}, ${lab.period}): ${lab.summary} Stack: ${lab.stack.join(", ")}.${source}`;
+    })
+    .join("\n");
+
   const experienceSection = experience
     .map((item) => {
       const bullets = item.highlights.map((line) => `  - ${line}`).join("\n");
@@ -42,50 +83,10 @@ function buildIndexMarkdown(): string {
     .map((item) => `- ${item.name} (${item.issuer}, ${item.date})`)
     .join("\n");
 
-  const projectsSection = projects
-    .map((project, index) => {
-      const meta = [
-        `PRJ-${pad(index + 1)}`,
-        project.type,
-        project.year,
-        project.status,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-
-      const links = [
-        `[Case study](${siteUrl}/projects/${project.slug})`,
-        project.liveUrl ? `[Live site](${project.liveUrl})` : null,
-        project.repoUrl ? `[Source](${project.repoUrl})` : null,
-      ]
-        .filter(Boolean)
-        .join(" | ");
-
-      return `### ${project.title}
-
-*${meta}*
-
-${project.summary}
-
-- **Context:** ${project.problem}
-- **Architecture:** ${project.architecture.overview}
-- **Outcome:** ${project.outcome}
-- **Stack:** ${project.stack.join(", ")}
-- **Links:** ${links}`;
-    })
-    .join("\n\n");
-
-  const labsSection = labs
-    .map((lab, index) => {
-      const source = lab.repoUrl ? ` ([Source](${lab.repoUrl}))` : "";
-      return `- **LAB-${pad(index + 1)} · ${lab.title}** (${lab.focus}, ${lab.period}): ${lab.summary} Stack: ${lab.stack.join(", ")}.${source}`;
-    })
-    .join("\n");
-
   const notesSection = notes
     .map(
       (note, index) =>
-        `- **NOTE-${pad(index + 1)} · [${note.title}](${siteUrl}/notes/${note.slug})** (${note.topic}): ${note.summary}`,
+        `- **NOTE-${pad(index + 1)} · [${note.title}](${siteUrl}/notes/${note.slug})** (${note.topic}, ${note.publishedAt}): ${note.summary}`,
     )
     .join("\n");
 
@@ -113,6 +114,14 @@ ${about.highlights.map(({ term, detail }) => `- **${term}:** ${detail}`).join("\
 
 ${stackSection}
 
+## Flagship projects
+
+${projectsSection}
+
+## Labs & systems archive
+
+${labsSection}
+
 ## Experience
 
 ${experienceSection}
@@ -125,15 +134,7 @@ ${educationSection}
 
 ${certificationSection}
 
-## Flagship projects
-
-${projectsSection}
-
-## Labs & systems
-
-${labsSection}
-
-## Engineering notes
+## Technical notes
 
 ${notesSection}
 
