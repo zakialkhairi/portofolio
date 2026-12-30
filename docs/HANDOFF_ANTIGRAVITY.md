@@ -54,7 +54,7 @@ Rilis ini bertag `v2.2.0`. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2
 | Lokasi | Isi |
 |---|---|
 | `src/components/shell/` | header (logo, `Home` dan `Projects` di tengah), theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
-| `src/components/motion/pixel-cat-companion.tsx` | kucing dan rumahnya di pojok kanan bawah halaman utama. Perilakunya di `src/lib/pixel-cat.ts`. Sprite di `public/sprites/cat/` dipotong oleh `scripts/slice-cat-sprites.py` dari `src/images/cat-sheet-raw.jpg` dan dua gambar rumah di `src/images/profile/` |
+| `src/components/motion/pixel-cat-companion.tsx` | kucing dan bantalannya di pojok kanan bawah halaman utama. Kucing bangun saat mouse menyentuhnya, dan selama ia bangun bantalannya bisa digeser. Perilakunya di `src/lib/pixel-cat.ts`. Sprite di `public/sprites/cat/` dipotong oleh `scripts/slice-cat-sprites.py` dari `src/images/cat-sheet-raw.jpg` dan dua gambar bantalan di `src/images/profile/` |
 | `src/components/sections/` | satu file per section; `archive-section.tsx` memasang dua folder dan explorer |
 | `src/data/site-config.ts`, `projects.ts`, `notes.ts` | identitas, proyek, lab, stack, experience, education, certifications, notes |
 | `src/data/archive.ts` | baris explorer, diturunkan dari `projects.ts` |
