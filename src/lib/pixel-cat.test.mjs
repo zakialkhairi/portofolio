@@ -71,29 +71,41 @@ test("it stops 26px from the pointer after the same time at any frame rate", () 
   }
 });
 
-test("it follows anywhere, ignores a small tremble, and sits until 10s without movement", () => {
-  const cat = awake({ x: 700, y: 2500 });
-  pointAt(cat, { x: 700, y: 300 }, W, H, 10);
-  const now = run(cat, 10);
+test("it follows anywhere, ignores a small tremble, and sits until 5s without movement", () => {
+  const cat = awake({ x: 700, y: 2200 });
+  let now = 0;
+  for (const y of [2200, 1300, 400]) {
+    pointAt(cat, { x: 700, y }, W, H, now);
+    now = run(cat, now);
+  }
   assert.ok(cat.y < H / 2);
-  pointAt(cat, { x: 703, y: 300 }, W, H, now);
+  pointAt(cat, { x: 703, y: 400 }, W, H, now);
   assert.equal(cat.state, "ALERT_SIT");
-  step(cat, corner, false, now + 9_999, 0);
+  step(cat, corner, false, now + 4_999, 0);
   assert.equal(cat.state, "ALERT_SIT");
-  step(cat, corner, false, now + 10_000, 0);
+  step(cat, corner, false, now + 5_000, 0);
   assert.equal(cat.state, "RETURNING");
-  pointAt(cat, { x: 200, y: 300 }, W, H, now + 10_100);
+  pointAt(cat, { x: 200, y: 400 }, W, H, now + 5_100);
   assert.equal(cat.state, "CHASING");
 });
 
+test("it turns back after 5s without movement, also when the pointer is too far to reach", () => {
+  const cat = awake({ x: 700, y: 300 }); // 12s away.
+  step(cat, corner, false, 4_999, 1);
+  assert.equal(cat.state, "CHASING");
+  step(cat, corner, false, 5_000, 0);
+  assert.equal(cat.state, "RETURNING");
+});
+
 test("it goes home to where the bed is now, also when that changes on the way", () => {
-  const cat = awake({ x: 0, y: H }); // A corner it cannot reach.
+  const cat = awake({ x: W, y: H }); // A corner it cannot reach.
   const now = run(cat, 0);
-  assert.ok(cat.x >= 16 + 24);
-  step(cat, { x: 1000, y: 100 }, false, now + 10_000, 0.05);
+  assert.equal(cat.state, "ALERT_SIT");
+  assert.ok(cat.x <= W - 40);
+  step(cat, { x: 1000, y: 100 }, false, now + 5_000, 0.05);
   assert.equal(cat.state, "RETURNING");
   const bed = { x: 300, y: 400 };
-  run(cat, now + 10_000, { bed });
+  run(cat, now + 5_000, { bed });
   const home = getBedRestPoint(bed);
   assert.equal(cat.state, "RESTING_ON_BED");
   assert.equal(Math.round(Math.hypot(home.x - cat.x, home.y - cat.y)), 10);

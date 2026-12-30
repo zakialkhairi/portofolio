@@ -16,7 +16,7 @@ export const CAT_WIDTH = 48;
 export const CAT_HEIGHT = 36;
 export const BED_WIDTH = 72;
 export const BED_HEIGHT = 53;
-export const IDLE_MS = 10_000;
+export const IDLE_MS = 5_000;
 
 const SPEED = 215; // px per second
 const STRIDE_MS = 145;
@@ -98,7 +98,8 @@ export function pointAt(cat: Cat, pointer: Point, width: number, height: number,
 }
 
 export function step(cat: Cat, bed: Point, isDragging: boolean, now: number, seconds: number) {
-  if (cat.state === "ALERT_SIT" && now - cat.movedAt >= IDLE_MS) cat.state = "RETURNING";
+  // Also on the way to a pointer it has not reached. A drag keeps movedAt fresh.
+  if (cat.state !== "RESTING_ON_BED" && now - cat.movedAt >= IDLE_MS) cat.state = "RETURNING";
   if (!isRunning(cat)) return;
 
   const returning = cat.state === "RETURNING";
