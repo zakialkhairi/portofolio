@@ -14,48 +14,8 @@ const LOGO_PATH =
 
 const EDGE = "1px solid rgba(255, 255, 255, 0.10)";
 const GUTTER = 112;
-const HATCH_STEP = 14;
 const HEADER_HEIGHT = 112;
 const FOOTER_HEIGHT = 92;
-
-// Matches the 14px 315-degree page hatch in globals.css along the left and right side gutters.
-const GUTTER_OFFSETS = Array.from(
-  { length: Math.ceil((GUTTER + size.height) / HATCH_STEP) + 1 },
-  (_, index) => -size.height + index * HATCH_STEP,
-);
-
-function SideGutter({ side }: { side: "left" | "right" }) {
-  return (
-    <div
-      style={{
-        width: GUTTER,
-        height: "100%",
-        display: "flex",
-        flexShrink: 0,
-        ...(side === "left" ? { borderRight: EDGE } : { borderLeft: EDGE }),
-      }}
-    >
-      <svg
-        width={GUTTER}
-        height={size.height}
-        viewBox={`0 0 ${GUTTER} ${size.height}`}
-        fill="none"
-      >
-        {GUTTER_OFFSETS.map((x) => (
-          <line
-            key={x}
-            x1={x}
-            y1={size.height}
-            x2={x + size.height}
-            y2={0}
-            stroke="rgba(255, 255, 255, 0.055)"
-            strokeWidth="1"
-          />
-        ))}
-      </svg>
-    </div>
-  );
-}
 
 function Crosshair({ left, top }: { left: number; top: number }) {
   return (
@@ -72,7 +32,7 @@ function Crosshair({ left, top }: { left: number; top: number }) {
   );
 }
 
-/** Mirrors the live layout: subtle diagonal side gutters framing a solid #09090b hairline column. */
+/** Mirrors the live layout: a hairline column between two empty gutters. */
 export default function OpenGraphImage() {
   const host = new URL(getSiteUrl()).host;
 
@@ -90,7 +50,7 @@ export default function OpenGraphImage() {
           fontFamily: "Geist, sans-serif",
         }}
       >
-        <SideGutter side="left" />
+        <div style={{ width: GUTTER, borderRight: EDGE }} />
 
         <div
           style={{
@@ -156,7 +116,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <SideGutter side="right" />
+        <div style={{ width: GUTTER, borderLeft: EDGE }} />
 
         <Crosshair left={GUTTER} top={HEADER_HEIGHT} />
         <Crosshair left={size.width - GUTTER} top={HEADER_HEIGHT} />

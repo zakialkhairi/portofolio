@@ -180,7 +180,7 @@
   }
 }
 
-/* 45 degree hatch, used once, on the page wrapper. A 14px tile puts the strokes 10px apart. */
+/* 45 degree hatch, only between panels. A 14px tile puts the strokes 10px apart. */
 @utility hatch {
   background-image: repeating-linear-gradient(
     315deg,

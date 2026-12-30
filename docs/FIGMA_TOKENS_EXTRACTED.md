@@ -165,10 +165,10 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 
 ## 5. Line system
 
-1. `src/app/layout.tsx` wraps the page in `hatch overflow-x-clip`. This is the only hatch on the site. `100vw` includes the scrollbar, so without the clip Windows would scroll sideways.
-2. Header, content, and footer sit in the 768 px column with `border-x border-edge`. The column has no background of its own: every panel in it sets `bg-bg`. A new panel without `bg-bg` would put its text on the hatch.
+1. `src/app/layout.tsx` wraps the page in `overflow-x-clip`. `100vw` includes the scrollbar, so without the clip Windows would scroll sideways.
+2. Header, content, and footer sit in the 768 px column with `border-x border-edge`. The side rails are empty, as in the reference.
 3. `screen-line-before` and `screen-line-after` draw a solid 1 px rule across the viewport from inside the column.
-4. `<PanelSeparator />` is a 32 px gap with both rules and no background, so the page hatch shows through. One layer means the strokes always line up between the side rails and the separators.
+4. `<PanelSeparator />` is a 32 px gap with both rules and the only hatch on the site, from edge to edge of the window. The hatch is painted below the column borders, so crossing strokes do not add up to brighter dots.
 5. The tile is 14 x 14 px at 315 degrees with a 1 px stroke. That puts the strokes 9.9 px apart, as in `15:1030`. The 10 px tile of the brief would give 7.1 px. Under 768 px there are no side rails, as in the reference.
 6. Full-width rules mark panels. Rules inside the column (`divide-edge`, `SubSection`) mark parts of one panel. Entries of Experience and Education are the exception: their rules cross the viewport, as in `1:5030`.
 
@@ -196,7 +196,6 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 | The hero tagline is in the text font | same rule. Both references set it in mono |
 | The tree connector ends at the **first** chip row, with a 6 px corner | brief. The reference runs to the last row with a square corner |
 | Education chips have a 5 px radius and 8 px side padding | brief. The reference has square chips with 6 px |
-| The hatch also fills the full height of both side rails | brief. The reference only has it in the separator bands |
 | Strokes run at 315 degrees, 1 px | brief. The reference uses 45 degrees, 2 px, at 30% opacity |
 | The cover is a panel of polka dots (1 px, 10 px apart, as on rhythmdoshi.xyz) with the availability line | the isometric drawing in `1:1258` is that owner's identity |
 | Project rows use `px-4 py-4 sm:py-5`, not `sm:p-5` | 20 px would break the shared left edge at 16 px |
@@ -207,7 +206,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 
 Design read: personal portfolio for internship recruiters and engineers, in a quiet hairline-architecture language. Dial: **ENERGY 2 / RHYTHM 2 / MOTION 3**. The folders are the one loud moment.
 
-- **Hatch and hairlines (R-07):** the hatch is everything that is not content. No text ever sits on it.
+- **Hatch and hairlines (R-07):** the hatch only marks the breaks between panels. No text ever sits on it.
 - **Funnel Display, Funnel Sans, Geist Mono (R-06):** owner decision to follow `15:1030`, chosen by measurement (section 4).
 - **Zinc with one emerald accent (R-01, R-29):** green appears only on real states: open for internship, project is live.
 - **Dark default with a working light theme (R-21):** technical audience and owner preference.
