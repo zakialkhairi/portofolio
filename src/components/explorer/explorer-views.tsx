@@ -44,9 +44,9 @@ type ViewProps = {
 export const columns = (folder: FolderId): { key: SortKey; label: string; className: string }[] => [
   { key: "name", label: "Name", className: "" },
   { key: "status", label: "Status", className: "w-28 @max-lg:hidden" },
-  { key: "date", label: "Date", className: "w-36 @max-lg:hidden" },
-  { key: "type", label: "Type", className: "w-48 @max-4xl:hidden" },
-  { key: "detail", label: folder === "projects" ? "Stack" : "Issuer", className: "w-56 @max-4xl:hidden" },
+  { key: "date", label: "Date", className: "w-34 @max-lg:hidden" },
+  { key: "type", label: "Type", className: "w-44 @max-[52.5rem]:hidden" },
+  { key: "detail", label: folder === "projects" ? "Stack" : "Issuer", className: "w-40 @max-[52.5rem]:hidden" },
 ];
 
 type DetailsViewProps = ViewProps & {
@@ -107,7 +107,7 @@ export function DetailsView({ folder, items, selected, onSelect, sort, onSort }:
                     {[item.status, item.date].filter(Boolean).join(" · ")}
                   </span>
                   {/* Stands in for the Type and Stack or Issuer columns while they are dropped. */}
-                  <span className="block truncate text-xs leading-5 text-fg-subtle @4xl:hidden">
+                  <span className="block truncate text-xs leading-5 text-fg-subtle @[52.5rem]:hidden">
                     {item.type} · {item.detail}
                   </span>
                 </span>
@@ -141,7 +141,7 @@ export function DetailsView({ folder, items, selected, onSelect, sort, onSort }:
 
 export function IconsView({ items, selected, onSelect }: ViewProps) {
   return (
-    <ul className="grid grid-cols-2 gap-3 p-4 @lg:grid-cols-3 @3xl:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-3 p-4 @lg:grid-cols-3">
       {items.map((item) => (
         <li key={item.id}>
           <button

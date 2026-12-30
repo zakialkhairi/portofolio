@@ -53,10 +53,12 @@ export type ExperienceItem = {
 };
 
 export type EducationItem = {
-  program: string;
   institution: string;
   period: string;
+  degree: string;
+  field: string | null;
   highlights: string[];
+  coursework: string[];
 };
 
 export type Certification = {
@@ -585,16 +587,35 @@ export const experience: ExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    program: "Bachelor of Engineering, Computer Engineering (Teknik Komputer)",
     institution: "Universitas Indonesia, Faculty of Engineering (FTUI)",
     period: "Expected Aug 2027",
-    highlights: ["Undergraduate. Mandatory Kerja Praktik (KP) scheduled for July 2027."],
+    degree: "Bachelor of Engineering",
+    field: "Computer Engineering (Teknik Komputer)",
+    highlights: [
+      "Undergraduate student in the Department of Electrical Engineering.",
+      "Focus on computer networks, systems, and security.",
+      "Mandatory Kerja Praktik (KP) scheduled for July 2027.",
+    ],
+    coursework: [
+      "Operating Systems",
+      "Computer Networks",
+      "Network Security",
+      "Embedded Systems",
+      "Real-Time Systems & IoT",
+      "Database Systems",
+      "Computer Architecture",
+      "Software Engineering",
+      "Algorithms",
+      "Digital Logic",
+    ],
   },
   {
-    program: "Senior high school",
     institution: "SMA Negeri 8 Jakarta",
     period: "2021 to 2024",
+    degree: "Senior High School",
+    field: null,
     highlights: [],
+    coursework: ["Mathematics & Natural Sciences"],
   },
 ];
 

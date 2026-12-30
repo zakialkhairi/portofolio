@@ -1,23 +1,22 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 
-/** label is shown in the header, nav is the data-section-link that gets the underline. */
-const SECTIONS: Record<string, { label: string; nav: string | null }> = {
-  hero: { label: "Home", nav: "hero" },
-  overview: { label: "Overview", nav: "hero" },
-  about: { label: "About", nav: "hero" },
-  github: { label: "GitHub", nav: "hero" },
-  stack: { label: "Stack", nav: "stack" },
-  projects: { label: "Archive", nav: "projects" },
-  flagship: { label: "Projects", nav: "projects" },
-  labs: { label: "Labs", nav: "projects" },
-  experience: { label: "Experience", nav: "experience" },
-  education: { label: "Education", nav: "experience" },
-  notes: { label: "Notes", nav: "notes" },
-  contact: { label: "Contact", nav: null },
+/** Section id to the data-section-link that gets the underline. Contact has none. */
+const NAV: Record<string, string> = {
+  hero: "hero",
+  overview: "hero",
+  about: "hero",
+  github: "hero",
+  stack: "stack",
+  projects: "projects",
+  flagship: "projects",
+  labs: "projects",
+  experience: "experience",
+  education: "education",
+  notes: "notes",
 };
 
 /** Scroll-spy: the section in the band under the header, or the last one at the end of the page. */
@@ -48,7 +47,7 @@ export function useActiveSection(pathname: string) {
     };
   }, [pathname]);
 
-  return spied ? (SECTIONS[atEnd ? spied.last : spied.id] ?? null) : null;
+  return spied ? (NAV[atEnd ? spied.last : spied.id] ?? null) : null;
 }
 
 /** 1px reading progress on the bottom edge of the header. */
@@ -65,31 +64,20 @@ export function ScrollProgressBar() {
   );
 }
 
-/** "Projects · 64%", on desktop once the hero is behind. */
-export function SectionTelemetry({ label }: { label?: string }) {
+/** "64%", on desktop once the hero is behind. The underline in the nav names the section. */
+export function ReadingPercent() {
   const [past, setPast] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (value) => setPast(value > 120));
   // A motion value writes its text straight to the DOM, so scrolling renders nothing in React.
-  const percent = useTransform(scrollYProgress, (value) => `· ${Math.round(value * 100)}%`);
+  const percent = useTransform(scrollYProgress, (value) => `${Math.round(value * 100)}%`);
 
   return (
-    <p
+    <motion.p
       aria-hidden="true"
-      className={`ml-2 flex gap-1 overflow-hidden rounded-full border border-edge px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden ${past && label ? "opacity-100" : "opacity-0"}`}
+      className={`ml-2 rounded-full border border-edge px-2 py-0.5 font-mono text-[11px] text-fg-subtle tabular-nums transition-opacity duration-200 max-md:hidden ${past ? "opacity-100" : "opacity-0"}`}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={label}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18 }}
-        >
-          {label}
-        </motion.span>
-      </AnimatePresence>
-      <motion.span>{percent}</motion.span>
-    </p>
+      {percent}
+    </motion.p>
   );
 }

@@ -45,8 +45,9 @@ function buildLlmsTxt(): string {
   });
 
   const educationLines = education.map((item) => {
-    const extra = item.highlights.length > 0 ? ` ${item.highlights.join(" ")}` : "";
-    return `${item.program}, ${item.institution} (${item.period}).${extra}`;
+    const program = [item.degree, item.field, item.institution].filter(Boolean).join(", ");
+    const extra = [...item.highlights, `Coursework: ${item.coursework.join(", ")}.`].join(" ");
+    return `${program} (${item.period}). ${extra}`;
   });
 
   const certificationLines = certifications.map((item) => {

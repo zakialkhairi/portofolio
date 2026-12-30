@@ -40,19 +40,18 @@ Tag `v2.0.0` menunjuk `16182e6`, yaitu rilis **sebelum** desain ini. Perubahan s
 | File | Fungsi |
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
-| `scroll-progress-bar.tsx` | garis progres, pill section dan persen, scroll-spy (`useActiveSection`) |
+| `scroll-progress-bar.tsx` | garis progres, pill persen (`ReadingPercent`), scroll-spy (`useActiveSection`) |
 | `hero-motion.tsx` | monogram, parallax, crosshair mouse |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
-| `timeline-track.tsx` | garis timeline tumbuh |
 | `heatmap-wave.tsx` | gelombang kolom heatmap |
 
 ### Shell, section, data, lib
 
 | Lokasi | Isi |
 |---|---|
-| `src/components/shell/` | header, footer, command palette, theme toggle, `Section`/`SubSection`, separator, komponen halaman detail |
+| `src/components/shell/` | header, footer, command palette, theme toggle, `Section`/`SubSection`, separator, `entry.tsx` (akordeon Experience dan Education), komponen halaman detail |
 | `src/components/sections/` | satu file per section; `archive-section.tsx` memasang dua folder dan explorer |
 | `src/data/site-config.ts`, `projects.ts`, `notes.ts` | identitas, proyek, lab, stack, experience, education, certifications, notes |
 | `src/data/archive.ts` | baris explorer, diturunkan dari `projects.ts` |

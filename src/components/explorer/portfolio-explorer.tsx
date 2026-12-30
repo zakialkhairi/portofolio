@@ -322,7 +322,7 @@ export function PortfolioExplorer({ folders }: { folders: Record<FolderId, Explo
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={WINDOW_HIDDEN}
             transition={{ duration: 0.22, ease: EASE }}
-            className="explorer-window h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-5xl overflow-hidden rounded-lg border border-edge bg-window max-sm:h-dvh max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+            className="explorer-window h-[min(42rem,calc(100dvh-4rem))] w-[calc(100vw-3rem)] max-w-4xl overflow-hidden rounded-lg border border-edge bg-window max-sm:h-dvh max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
           >
             <FolderWindow
               key={folder}

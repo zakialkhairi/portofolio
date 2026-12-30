@@ -2,6 +2,9 @@ import { InteractiveFolderCard } from "@/components/explorer/interactive-folder-
 import { PortfolioExplorer } from "@/components/explorer/portfolio-explorer";
 import { Section } from "@/components/shell/section";
 import { archive } from "@/data/archive";
+import type { ItemKind } from "@/lib/explorer";
+
+const count = (kind: ItemKind) => archive.projects.filter((item) => item.kind === kind).length;
 
 export function ArchiveSection() {
   return (
@@ -11,7 +14,7 @@ export function ArchiveSection() {
           <InteractiveFolderCard
             folder="projects"
             name="Projects"
-            hint="Explore all projects & labs"
+            hint={`${count("flagship")} Flagship · ${count("lab")} Labs`}
             items={archive.projects}
           />
           <InteractiveFolderCard

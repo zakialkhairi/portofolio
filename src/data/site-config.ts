@@ -21,7 +21,7 @@ export const siteConfig = {
   },
 };
 
-/** Shared by the About section and /index.md, so both always say the same thing. */
+/** paragraphs: the About section and /index.md. highlights: /index.md only. */
 export const about = {
   paragraphs: [
     "I'm Zaki, a Computer Engineering undergraduate at Universitas Indonesia working across Linux systems, computer networks, cybersecurity, embedded hardware, and full-stack web development.",
@@ -29,11 +29,6 @@ export const about = {
     "Currently looking for a Kerja Praktik (engineering internship) in networking, Linux infrastructure, security, or full-stack engineering starting July 2027.",
   ],
   highlights: [
-    {
-      term: "Coursework focus",
-      detail:
-        "Operating Systems, Computer Networks, Network Security, Real-Time Systems & IoT, Embedded Systems, Database Systems, and Modern Computer Architecture.",
-    },
     {
       term: "Credential",
       detail:
@@ -53,5 +48,6 @@ export const navItems = [
   { label: "Projects", href: "/projects", section: "projects" },
   { label: "Stack", href: "/#stack", section: "stack" },
   { label: "Experience", href: "/#experience", section: "experience" },
+  { label: "Education", href: "/#education", section: "education" },
   { label: "Notes", href: "/#notes", section: "notes" },
 ];

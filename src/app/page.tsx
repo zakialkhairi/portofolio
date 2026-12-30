@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/sections/about-section";
 import { ArchiveSection } from "@/components/sections/archive-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import { EducationSection } from "@/components/sections/education-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { GithubContributions } from "@/components/sections/github-contributions";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -24,6 +25,7 @@ export default function Home() {
       <StackSection />
       <ArchiveSection />
       <ExperienceSection />
+      <EducationSection />
       <NotesSection />
       <ContactSection />
     </main>

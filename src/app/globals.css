@@ -210,8 +210,34 @@
   }
 }
 
+/* Details of an Experience or Education entry. visibility takes the closed ones out of the tab order. */
+.entry-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s;
+}
+
+.entry-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.entry-panel[data-open="true"],
+[data-reveal-all]:not([data-hydrated]) .entry-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
 /* Reveals start hidden in the server HTML. Without scripts, or on paper, show everything. */
 @media (scripting: none), print {
+  .entry-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;

@@ -18,6 +18,7 @@ Source of truth for the visual system from Phase R1 on. Phases R2 to R4 can read
 | `get_design_context` | `1:4429` (stack), `1:1311` (name rows), `1:1347` (separator), `15:1044` (profile row) | colors, type, borders |
 | Pixel sampling of `get_screenshot` | both frames | values marked *sampled* |
 | `get_design_context` | `15:1078` (separator), `15:1196` (body text) | band width and opacity, body type |
+| `get_design_context` | `1:5035` (one Education entry), third pass | icon box, tree connector, facts line, chips |
 | Public CSS and font name tables of the secondary site | not in Figma | real font names, hatch formula |
 
 Three limits of the import:
@@ -65,6 +66,20 @@ Three limits of the import:
 | Tagline | Geist Mono Regular 14/20 |
 | Stack label | Geist Regular 14/24 |
 | Chip | Geist Mono Regular 12/16 |
+
+---
+
+### Education entry (`1:5035`)
+
+| Part | Value |
+|---|---|
+| Entry | 766 px wide, 16 px padding, full-width rule between entries |
+| Icon box | 24 px, 0.8 px border `#9f9fa9`, 16 px icon, text starts 12 px after it |
+| Title | Geist Medium 16/24, `#fafafa`, fold icon 16 px at the right edge |
+| Facts line | Geist Regular 14/20, `#9f9fa9`, 8 px on both sides of 1 x 16 px dividers `#27272a` |
+| Tree connector | 1 px line `#27272a` from the center of the icon box, then a 16 px square with left and bottom border |
+| Where it ends | the middle of the **last** chip row |
+| Chips | 21.6 px high, 6 px side padding, 6 px gap, Geist Mono 12/16 on `#18181b`, border `#27272a`, square corners |
 
 ---
 
@@ -137,7 +152,7 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 | `.body` | 15 px, line height 1.625, max 68ch | Funnel Sans 400 |
 | `.meta` | 12 px, 13 px from `sm` | Funnel Sans 400 |
 | `.meta-mono` | 12 px | Geist Mono 400, -0.04em. Dates, counts, and codes |
-| tagline, overview facts | 13 px | Geist Mono 400, -0.05em |
+| overview facts, periods | 13 px | Geist Mono 400, -0.05em and -0.04em |
 
 ### Shape and space
 
@@ -154,7 +169,19 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 3. `screen-line-before` and `screen-line-after` draw a solid 1 px rule across the viewport from inside the column.
 4. `<PanelSeparator />` is a 32 px gap with both rules and no background, so the page hatch shows through. One layer means the strokes always line up between the side rails, the separators, and the cover.
 5. The tile is 14 x 14 px at 315 degrees with a 1 px stroke. That puts the strokes 9.9 px apart, as in `15:1030`. The 10 px tile of the brief would give 7.1 px. Under 768 px there are no side rails, as in the reference.
-6. Full-width rules mark panels. Rules inside the column (`divide-edge`, `SubSection`) mark parts of one panel.
+6. Full-width rules mark panels. Rules inside the column (`divide-edge`, `SubSection`) mark parts of one panel. Entries of Experience and Education are the exception: their rules cross the viewport, as in `1:5030`.
+
+---
+
+### Experience and Education entries
+
+`src/components/shell/entry.tsx` draws both sections. `experience-section.tsx` and `education-section.tsx` only pass data.
+
+- Icon box 28 px, radius 6 px. Text starts 40 px from the padding edge.
+- The whole header is one button with `aria-expanded`. An entry without details has no button and no fold icon.
+- Chips are always visible. Only the details fold away. Experience starts open, because its results are what a recruiter scans for.
+- The connector is two CSS parts: a line beside the header and details, and an elbow beside the chips. It follows the details as they open and measures nothing.
+- Without JavaScript, on paper, or when the scripts never arrive, all details are visible.
 
 ---
 
@@ -164,7 +191,10 @@ To use the real fonts later, buy a web license, put the `.woff2` files in the re
 |---|---|
 | Metadata is `#82828c`, not zinc-500 `#71717a` | zinc-500 is 4.12:1 on `--bg`, below WCAG AA |
 | `--edge` is solid, not `rgba()` | translucent lines add up to brighter dots where they cross |
-| No numbers in the stack, chips in the text font | mono stays with facts and metadata |
+| No numbers in the stack, stack chips in the text font | mono stays with the clock, key caps, dates, coursework chips, and small metadata |
+| The hero tagline is in the text font | same rule. Both references set it in mono |
+| The tree connector ends at the **first** chip row, with a 6 px corner | brief. The reference runs to the last row with a square corner |
+| Education chips have a 5 px radius and 8 px side padding | brief. The reference has square chips with 6 px |
 | The hatch also fills the full height of both side rails | brief. The reference only has it in the separator bands |
 | Strokes run at 315 degrees, 1 px | brief. The reference uses 45 degrees, 2 px, at 30% opacity |
 | The cover is a hatch with the ZK mark | the isometric drawing in `1:1258` is that owner's identity |
@@ -194,11 +224,11 @@ Dial: **MOTION 3**. Only `motion/react` and CSS. Components are in `src/componen
 
 | Motion | Purpose |
 |---|---|
-| Header progress line, `Section · %` label, sliding underline | where the reader is |
+| Header progress line, percent label, sliding underline | where the reader is. The underline names the section |
 | Cover mark draw, parallax, mouse crosshair | the one authored moment, on the cover |
 | Section rise, rule draw-in, separator crosshairs | marks the start of a panel |
 | Row and chip stagger, hover nudges | a list reads as a list, a row reads as clickable |
-| Timeline line growth | progress through the history |
+| Entry details fold open, 220 ms | the connector grows with them, so the chips keep their place in the tree |
 | Heatmap wave | weeks read left to right, as time does |
 
 Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout animations. It does not cover motion values bound to `style`, so those components check `usePrefersReducedMotion`. CSS motion is stopped by the global rule in `globals.css`.
@@ -220,7 +250,8 @@ Reduced motion: `MotionConfig reducedMotion="user"` stops transform and layout a
 
 - **Open state is the URL hash:** `/#folder-projects` and `/#folder-certificates`. Back closes the window, and Back from a case study reopens it. To open a folder from code, call `openFolder`.
 - **Native `<dialog>`:** the browser gives the focus trap, `Esc`, and focus return. `⌘K` closes the window first, because a modal dialog makes the rest of the page inert.
-- **Columns follow the width of the list**, not the viewport, so they also drop out next to an open preview.
+- **Window:** `max-w-4xl` (896 px). `Icons` shows 2 columns, 3 from 512 px of list width.
+- **Columns follow the width of the list**, not the viewport, so they also drop out next to an open preview. Status and Date need 512 px, Type and Stack need 840 px.
 - **Folder motion:** hover or keyboard focus tips the front lip (`rotateX -16deg`) and fans the three pictures out on one spring (340 / 24 / 0.8). Poses are in `CARDS`. Touch screens show a still peek. Reduced motion keeps the folder shut.
 - **Window motion:** `AnimatePresence` scales the window in and out in 0.22s. The `<dialog>` is a clear full-screen stage and closes only after the exit. A view, folder, or file change fades in 0.18s, and `explorer-view-indicator` slides between the view buttons.
 - **Without scripts** the project list shows on the page.

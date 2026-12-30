@@ -42,7 +42,7 @@ export function HeroSection() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-edge px-4 py-3 max-sm:col-span-2">
-          <p className="font-mono text-[0.8125rem] leading-5 tracking-[-0.05em] text-pretty text-fg-muted">
+          <p className="text-sm text-pretty text-fg-muted">
             {siteConfig.role}
           </p>
           <p className="tag inline-flex items-center gap-2 py-1">
