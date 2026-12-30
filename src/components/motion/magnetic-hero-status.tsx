@@ -11,15 +11,19 @@ const MAGNET = { stiffness: 180, damping: 22, mass: 0.5 };
 const REACH = { x: 16, y: 10 };
 
 /**
- * Cover banner with the availability line. The text leans toward a mouse and springs back when it
- * leaves, and drifts away on scroll. Everything moves through motion values, so React stays idle.
+ * Cover banner with the availability line. A mouse anywhere on it draws the text closer and brings a
+ * faint light and crosshair behind it. Scrolling lets the text drift and dim. Everything moves through
+ * motion values, so React stays idle.
  */
 export function MagneticHeroStatus() {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const drift = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 24]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 0.96]);
+  // From the first scrolled pixel until the banner is under the 56px header.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 56px", "end 56px"] });
+  const drift = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 20]);
+  // Slow at first: the text keeps AA contrast until it is under the header, then drops to 0.4.
+  // The dim is not movement, so reduced motion keeps it.
+  const opacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.82, 0.4]);
 
   const leanX = useMotionValue(0);
   const leanY = useMotionValue(0);
@@ -62,7 +66,20 @@ export function MagneticHeroStatus() {
       onPointerLeave={release}
       className="screen-line-after flex h-40 items-center justify-center bg-bg px-7 text-center sm:h-48"
     >
-      <motion.div style={{ y: drift, scale }}>
+      {/* At rest 1%, which shows nothing but gets the light painted at load. From 0 the first hover stalls. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-500 [@media(hover:none)]:hidden ${tracking ? "opacity-100" : "opacity-[0.01]"}`}
+      >
+        <motion.span
+          style={{ x: reduced ? left : smoothLeft, y: reduced ? top : smoothTop }}
+          className="absolute -top-56 -left-56 size-112 will-change-transform bg-radial from-fg/6 to-transparent to-70%"
+        />
+        <motion.span style={{ x: reduced ? left : smoothLeft }} className="absolute inset-y-0 left-0 w-px bg-fg/8" />
+        <motion.span style={{ y: reduced ? top : smoothTop }} className="absolute inset-x-0 top-0 h-px bg-fg/8" />
+      </div>
+      {/* relative: painted above the light and the crosshair. */}
+      <motion.div style={{ y: drift, opacity }} className="relative">
         <motion.div data-hero-status style={{ x, y }}>
           <p className="font-display text-2xl leading-[1.2] text-balance text-fg sm:text-[2rem]">
             {siteConfig.availability}
@@ -76,13 +93,6 @@ export function MagneticHeroStatus() {
           </p>
         </motion.div>
       </motion.div>
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${tracking ? "opacity-100" : "opacity-0"}`}
-      >
-        <motion.span style={{ x: reduced ? left : smoothLeft }} className="absolute inset-y-0 left-0 w-px bg-fg/9" />
-        <motion.span style={{ y: reduced ? top : smoothTop }} className="absolute inset-x-0 top-0 h-px bg-fg/9" />
-      </div>
     </div>
   );
 }

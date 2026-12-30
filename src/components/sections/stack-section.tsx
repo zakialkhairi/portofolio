@@ -17,8 +17,12 @@ const FALLBACK_ICONS: Record<string, LucideIcon> = {
 
 const BLACK = "invert light:invert-0";
 const DIM = "brightness-150 light:brightness-100";
+const PALE = "light:brightness-75";
 
-/** Plain black logos are inverted on dark, never a coloured one. Java has a wide empty border. */
+/**
+ * Plain black logos are inverted on dark, never a coloured one. DIM lifts dark blues on dark, PALE
+ * deepens light tints on white. Java has a wide empty border.
+ */
 const ICON_FIXES: Record<string, string | undefined> = {
   "Next.js": BLACK,
   "Express.js": BLACK,
@@ -27,7 +31,11 @@ const ICON_FIXES: Record<string, string | undefined> = {
   ChatGPT: BLACK,
   MySQL: DIM,
   Netlify: DIM,
-  Java: "scale-150",
+  Java: `scale-150 ${DIM}`,
+  React: PALE,
+  "Tailwind CSS": PALE,
+  "Node.js": PALE,
+  "Redis (Upstash)": PALE,
 };
 
 function StackIcon({ name }: { name: string }) {

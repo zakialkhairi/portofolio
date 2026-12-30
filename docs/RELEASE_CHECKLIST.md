@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST.md
 
-> **Target Release:** `v2.1.0` (Phase R4B Production Release; tag `v2.0.0` sudah dipublikasikan di `origin` pada `4929c1a`, jangan ditimpa)
+> **Target Release:** `v2.2.0` (usulan nama untuk fase P3; tag `v2.0.0` dan `v2.1.0` sudah dipublikasikan di `origin`, jangan ditimpa)
 > **Owner:** Muhammad Zaki Al Khairi (`zakialkhairi`)
 > **Production URL:** `https://zakialkhairi.vercel.app`
 
@@ -103,10 +103,10 @@ Lakukan pengecekan berikut segera setelah deployment aktif di Vercel:
 ## 5. Langkah Deploy ke Vercel & Custom Domain
 
 ### Opsi A: Integrasi GitHub (Auto-Deploy dari `main`, sudah aktif)
-1. Push commit rilis dan tag `v2.1.0` ke GitHub:
+1. Push commit rilis dan tag `v2.2.0` ke GitHub:
    ```bash
    git push origin main
-   git push origin v2.1.0
+   git push origin v2.2.0
    ```
 2. Pantau build di **Vercel Dashboard -> Deployments** untuk project `zakialkhairi`.
 3. Periksa **Settings -> Environment Variables**:

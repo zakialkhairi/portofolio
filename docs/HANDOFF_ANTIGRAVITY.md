@@ -1,8 +1,10 @@
-# Handoff ke Antigravity CLI: release candidate v2.1.0-rc
+# Handoff ke Antigravity CLI: release candidate v2.1-rc
 
-Ditulis ulang 2026-12-30 oleh Claude Code setelah fase R1 sampai R3 putaran ketiga. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
+Diperbarui 2026-12-30 oleh Claude Code setelah fase P1 dan P2. Baca file ini, lalu `docs/FIGMA_TOKENS_EXTRACTED.md`. Untuk visual, file token itu mengalahkan `docs/DESIGN_SPEC.md` dan `AGENTS.md` (`AGENTS.md` masih menggambarkan desain terang lama).
 
-Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0` (`4929c1a`). Keduanya lebih lama dari Education akordeon dan motion baru. Karena nama `v2.0-rc` sudah terpakai, kandidat ini diberi tag `v2.1.0-rc`.
+Kandidat ini bertag `v2.1-rc`. Walau namanya mirip, ia lebih baru dari `v2.1.0` (`1107d36`), yang rilis sebelum P1. Tag lama jangan ditimpa atau dipindah: `v2.0-rc`, `v2.0.0`, `v2.1.0-rc`, `v2.1.0`. Untuk rilis final pakai nama baru, misalnya `v2.2.0`.
+
+**Terkunci sejak P1, jangan diubah tanpa permintaan Zaki:** daftar stack, daftar proyek, lokasi, jurusan, navbar (`Home` dan `Projects` saja), dan susunan Contact. Footer memang sudah dihapus.
 
 ## 0. Sebelum menulis kode
 
@@ -41,7 +43,7 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 |---|---|
 | `motion-provider.tsx` | `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` |
 | `scroll-progress-bar.tsx` | garis progres, pill `Section · %` (`SectionTelemetry`), scroll-spy (`useActiveSection`) |
-| `magnetic-hero-status.tsx` | banner atas: teks ketersediaan yang condong ke kursor (maks 16 px dan 10 px), parallax, crosshair mouse |
+| `magnetic-hero-status.tsx` | banner atas. Seluruh kotak menangkap mouse: teks condong maks 16 px dan 10 px, cahaya 6% dan crosshair 8% di belakangnya. Scroll: turun 0 ke 20 px, opacity 1 ke 0.4 |
 | `section-reveal.tsx` | reveal section, pemicu `.draw-line`, konstanta `EASE` |
 | `animated-separator.tsx` | crosshair di ujung separator |
 | `stagger-item.tsx` | stagger baris dan chip |
@@ -58,6 +60,23 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 | `src/data/media.ts` | gambar per slug proyek, id sertifikat, dan nama item stack |
 | `src/images/` | logo, sertifikat, ikon stack, gambar proyek (3 masih SVG placeholder); cara mengganti ada di `src/images/README.md` |
 | `src/lib/` | `explorer.ts` (sort, cari, tanggal), `contributions.ts`, `github.ts`, `scroll-in-page.ts`, `wib.ts`; test di file `*.test.mjs` |
+
+### Aset gambar final
+
+| Lokasi | Berkas |
+|---|---|
+| Favicon, `public/` | `favicon-light.png` (tab terang), `favicon-dark.png` (tab gelap dan ikon Apple). Diatur di `metadata.icons`, jangan taruh `favicon.ico` atau `icon.png` di `src/app/` karena akan menang |
+| Logo dipakai, `src/images/logo/` | `zk-dark.png` (putih, header gelap dan OG image), `zk-light.png` (hitam, header terang). Keduanya transparan |
+| Logo asli, `src/images/logo/` | `personal-logo-darkMode.png`, `personal-logo-lightMode.png` |
+| `src/images/certificates/` | `CCNASRWE.png`, `CCNAITN.png`, `RH-LINUX-FUNDAMENTAL.png` |
+| `src/images/projects/` | `lntara.png` (asli, ejaan nama berkas memang begitu). Placeholder: `finpro-kemjar.svg`, `esp32-solar-bms.svg`, `multimodal-route.svg` (NTD) |
+| `src/images/stacks/languages/` | `typescript.png`, `javascript.png`, `python.png`, `c.png`, `cpp.png`, `java.png` |
+| `src/images/stacks/frontend-ui/` | `nextjs.png`, `react.png`, `tailwind-css.png`, `maplibre.svg`, `figma.png` |
+| `src/images/stacks/backend-data/` | `nodejs.png`, `express.png`, `postgresql.png`, `mysql.png`, `sqlite.png`, `redis-upstash.png`, `postman.png` |
+| `src/images/stacks/system-network-iot/` | `ubuntu.png`, `kali.png`, `docker.png`, `arduino.png`, `vercel.png`, `netlify.png` |
+| `src/images/stacks/tooling-security/` | `git.png`, `github.png`, `chatgpt.png`, `claude.png`, `gemini.png` |
+
+Item stack tanpa logo memakai ikon Lucide: SQL, Motion, Drizzle ORM, ESP32, Playwright, T3 Code. Koreksi terang dan gelap per logo ada di `ICON_FIXES`, `src/components/sections/stack-section.tsx`.
 
 ### Command palette
 
@@ -76,35 +95,39 @@ Tag yang sudah ada di remote, jangan ditimpa: `v2.0-rc` (`972ddd5`) dan `v2.0.0`
 - Jangan beri `transform` pada leluhur link judul proyek: link `after:absolute` yang melar ke seluruh baris akan menyusut.
 - Satu batas hanya digambar satu elemen. Dua garis 1 px bersebelahan terlihat sebagai 2 px.
 - Elemen reveal baru wajib diberi `data-reveal`, karena mulai `opacity: 0` di HTML server.
+- Varian Tailwind `dark:` mengikuti OS, bukan tombol tema. Pakai `light:`.
+- Cahaya banner sengaja diam di opacity 1%, bukan 0. Dari 0, hover pertama tersendat sekitar 170 ms saat gradien pertama kali digambar.
+- Offset scroll banner memakai `56px` (tinggi header). Dengan `start start`, browser menghitung opacity dan `transform` dari titik mulai yang berbeda.
 
-## 3. Fase R4A: audit adversarial ulang
+## 3. Fase P3: audit adversarial
 
-Laporan: `docs/AUDIT_REPORT_V2.md`, putaran 3 (`f6a99f1`). Tidak ada CRITICAL atau HIGH baru di kode. Putaran itu dikerjakan agen yang juga menulis fiturnya, jadi pemeriksaan pihak kedua tetap berguna.
+Anggap semua klaim di file ini belum terbukti. Fase P1 dan P2 diperiksa oleh agen yang juga menulisnya, jadi pemeriksaan pihak kedua tetap berguna. Temuan lama ada di `docs/AUDIT_REPORT_V2.md` dan nomornya dipakai di bawah.
 
-- [x] 1. `tsc`, `lint`, `test`, `build` hijau.
-- [x] 2. Lighthouse di URL live: mobile 99, desktop 100, CLS 0.
-- [x] 3. Mesin WebKit dan Firefox di Windows: dialog, popover, akordeon, garis pohon, fan-out folder.
-- [ ] 4. Safari di iOS dan macOS.
-- [ ] 5. HP asli: folder (gambar menyembul statis), explorer layar penuh, target sentuh >= 44 px, tooltip heatmap saat di-tap, palette dengan keyboard layar, dan kelancaran scroll (M-2).
-- [ ] 6. Screen reader: nama folder, `aria-expanded` akordeon, pengumuman jumlah item dan toast, label heatmap.
-- [ ] 7. Perbaikan kecil yang siap dikerjakan: M-6 (`Esc` menutup tooltip), L-14 dan L-15 (ukuran dalam `rem`), L-9 (palette tanpa Contact).
-- [ ] 8. Butuh keputusan: M-1 (fallback GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa bukti), L-4 (CSP).
-- [ ] 9. **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
+- [ ] 1. `pnpm tsc --noEmit && pnpm lint && pnpm test && pnpm build`.
+- [ ] 2. Setiap rute di 390, 768, dan 1440 px, tema gelap dan terang: tanpa scroll mendatar, navbar tetap di tengah, Contact di tengah.
+- [ ] 3. HP asli dan Safari (iOS, macOS): folder, explorer layar penuh, target sentuh, tooltip heatmap, palette dengan keyboard layar. Belum pernah diuji.
+- [ ] 4. Screen reader: nama folder, `aria-expanded` akordeon, jumlah item, toast, label heatmap. Belum pernah diuji.
+- [ ] 5. Kelancaran di perangkat lambat (M-2). Dengan CPU 4x lebih lambat, scroll dan buka tutup explorer masih melewatkan frame. Pada CPU penuh semuanya di atas 60 fps.
+- [ ] 6. Butuh keputusan Zaki: M-1 (gangguan API GitHub menimpa grafik bagus), M-3 (isi lambat di 3G), M-5 (label `Verified` tanpa tautan bukti), L-4 (CSP).
+- [ ] 7. **C-1 (privasi, di luar kode) masih terbuka.** Tanyakan statusnya ke Zaki.
 
-## 4. Fase R4B: konten dan rilis
+Sudah beres, jangan dikerjakan ulang: M-6, L-9, L-14, L-15.
 
-Semua sudah ada. Tugasnya memeriksa dan memperbaiki.
+## 4. Fase P3: konten, SEO, dan rilis
+
+Urutannya penting: konten dulu, lalu SEO, lalu deploy.
 
 | Tugas | File | Yang perlu dikerjakan |
 |---|---|---|
-| Case study (4) | `src/data/projects.ts`, `src/app/projects/[slug]/page.tsx` | cocokkan klaim dan trade-off dengan repo, minta konfirmasi Zaki |
-| Technical notes (2) | `src/data/notes.ts` | periksa akurasi teknis, jangan tambah angka karangan |
-| Gambar proyek dan sertifikat | `src/images/*`, `src/data/media.ts` | ganti placeholder dengan gambar asli 16:10; SVG placeholder gelap juga saat tema terang |
-| `/llms.txt`, `/index.md` | `src/app/llms.txt/route.ts`, `src/app/index.md/route.ts` | cek sinkron setelah revisi konten |
-| OG image | `src/app/opengraph-image.tsx` | samakan dengan font dan warna desain ini, cek PNG 1200x630 |
-| JSON-LD | `src/app/layout.tsx` | `Person` sudah ada; tanpa `telephone` |
+| Case study Lintara, Finpro Kemjar, ESP32 | `src/data/projects.ts` | cocokkan klaim dan trade-off dengan repo, isi angka hanya bila ada buktinya |
+| Case study NTD (`/projects/ntd`) | `src/data/projects.ts`, slug `ntd` | minta ke Zaki: framework backend, modul yang Zaki kerjakan sendiri, jumlah test Playwright. Jangan pasang tautan repo atau demo sebelum Zaki setuju. Alamat lama sudah dialihkan di `next.config.ts` |
+| Technical notes (2) | `src/data/notes.ts` | periksa akurasi teknis |
+| Kalimat Kerja Praktik | `src/data/site-config.ts` (`about`) | About hanya menyebut Kerja Praktik, banner menawarkan magang, freelance, dan full-time. Tanyakan mana yang benar |
+| Gambar proyek (3 placeholder) dan 6 logo stack | `src/images/`, `src/data/media.ts` | ikuti `src/images/README.md` |
+| OG image | `src/app/opengraph-image.tsx` | sudah memakai logo heksagon baru (`zk-dark.png`). Cek PNG 1200x630 dan pratinjau di LinkedIn |
+| SEO | `src/app/layout.tsx`, `sitemap.ts`, `robots.ts`, `llms.txt/`, `index.md/` | cek title, description, dan canonical tiap rute, JSON-LD tanpa `telephone`, dan keluaran mesin sinkron dengan konten akhir |
 | `AGENTS.md` | root | tulis ulang sesuai desain ini atau arsipkan (M-4) |
-| Deploy dan tag rilis | Vercel, git | ikuti `docs/RELEASE_CHECKLIST.md`, smoke test semua rute di URL live (13 rute 200, `/nope` 404), lalu beri tag `v2.1.0`; jangan pindahkan tag lama |
+| Deploy | Vercel, git | minta izin Zaki, push ke `main`, lalu smoke test URL live: 13 rute 200, `/projects/multimodal-accessibility-route` 308, `/nope` 404, Lighthouse minimal 95. Terakhir beri tag baru |
 
 ## 5. Menunggu input manual Zaki
 
