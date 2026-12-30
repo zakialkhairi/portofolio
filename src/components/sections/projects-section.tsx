@@ -32,7 +32,7 @@ export function StatusTag({ status }: { status: ProjectStatus }) {
 function IconLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
   // Sits above the stretched title link of its row.
   return (
-    <a href={href} aria-label={label} className="icon-btn relative z-10">
+    <a href={href} aria-label={label} rel="noopener noreferrer" className="icon-btn relative z-10">
       {children}
     </a>
   );
@@ -131,7 +131,7 @@ export function LabList({ items }: { items: LabItem[] }) {
             {lab.repoUrl && (
               <>
                 {" · "}
-                <a href={lab.repoUrl} className="text-link">
+                <a href={lab.repoUrl} rel="noopener noreferrer" className="text-link">
                   Source<span className="sr-only"> of {lab.title}</span>
                 </a>
               </>

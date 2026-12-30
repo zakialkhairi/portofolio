@@ -50,7 +50,7 @@ export async function GithubContributions() {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="meta">
             {summary} · {total === null ? "Profile" : "Source"}:{" "}
-            <a href={siteConfig.social.github} className="text-link">
+            <a href={siteConfig.social.github} rel="noopener noreferrer" className="text-link">
               GitHub
             </a>
           </p>

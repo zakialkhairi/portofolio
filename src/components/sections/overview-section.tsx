@@ -49,6 +49,7 @@ export function OverviewSection() {
             <li key={label}>
               <a
                 href={href}
+                rel="noopener noreferrer"
                 className="group flex items-center gap-2.5 px-4 py-3 text-sm text-fg-secondary -outline-offset-2 transition-colors duration-150 hover:bg-surface hover:text-fg active:bg-surface-elevated"
               >
                 <Icon className="size-4 text-fg-muted" />

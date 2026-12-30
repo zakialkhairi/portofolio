@@ -19,7 +19,7 @@ export function SiteFooter() {
         <ul className="flex gap-x-5">
           {links.map(({ label, href }) => (
             <li key={label}>
-              <a href={href} className="meta tap inline-flex items-center transition-colors duration-150 hover:text-fg">
+              <a href={href} rel="noopener noreferrer" className="meta tap inline-flex items-center transition-colors duration-150 hover:text-fg">
                 {label}
               </a>
             </li>

@@ -61,13 +61,13 @@ export default async function ProjectPage({ params }: Props) {
         {(liveUrl || repoUrl) && (
           <div className="mt-5 flex flex-wrap gap-2">
             {liveUrl && (
-              <a href={liveUrl} className="btn btn-primary">
+              <a href={liveUrl} rel="noopener noreferrer" className="btn btn-primary">
                 Open live site
                 <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
               </a>
             )}
             {repoUrl && (
-              <a href={repoUrl} className="btn">
+              <a href={repoUrl} rel="noopener noreferrer" className="btn">
                 <GitHubMark className="size-4" />
                 View source
               </a>

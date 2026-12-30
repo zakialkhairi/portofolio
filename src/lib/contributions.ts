@@ -33,10 +33,19 @@ export function fromCalendar(weeks: CalendarWeek[]): Day[] {
 /** Days from the first Sunday of a 52-column grid up to a last day with this UTC weekday. */
 const gridLength = (weekday: number) => (WEEKS - 1) * 7 + weekday + 1;
 
-/** Keeps the last 52 Sunday-first weeks, so index / 7 is the column and index % 7 is the row. */
+const isValid = ({ date, level, count }: Day) =>
+  !Number.isNaN(Date.parse(date)) && [0, 1, 2, 3, 4].includes(level) && Number.isFinite(count);
+
+/**
+ * Keeps the last 52 Sunday-first weeks, so index / 7 is the column and index % 7 is the row.
+ * Empty when the source sent too few days or a malformed one: the graph needs every cell.
+ */
 export function lastWeeks(days: Day[]): Day[] {
   const last = days.at(-1);
-  return last ? days.slice(-gridLength(new Date(last.date).getUTCDay())) : [];
+  if (!last) return [];
+  const length = gridLength(new Date(last.date).getUTCDay());
+  const grid = days.slice(-length);
+  return grid.length === length && grid.every(isValid) ? grid : [];
 }
 
 /** Fixed scatter of about one cell in eight, without a visible repeat. */

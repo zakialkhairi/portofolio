@@ -18,7 +18,9 @@ export function HeatmapWave({ label, children }: { label: string; children: Reac
       className="mx-auto flex w-max gap-[3px]"
       initial="hidden"
       whileInView="shown"
-      viewport={{ once: true, amount: 0.5 }}
+      // Half of its height, as a margin. An amount would also count the columns that narrow phones
+      // clip, and under 370px that share can never be reached.
+      viewport={{ once: true, margin: "0px 0px -54px 0px" }}
     >
       {children}
     </motion.div>

@@ -44,8 +44,9 @@ async function readJson<T>(response: Response): Promise<T> {
 }
 
 function check(total: number | undefined, days: Day[] | undefined): Contributions {
-  if (typeof total !== "number" || !days?.length) throw new Error("no contribution calendar");
-  return { total, days: lastWeeks(days) };
+  const grid = lastWeeks(days ?? []);
+  if (typeof total !== "number" || !grid.length) throw new Error("no complete contribution calendar");
+  return { total, days: grid };
 }
 
 /** Runs on the server only: the token never reaches the browser. */

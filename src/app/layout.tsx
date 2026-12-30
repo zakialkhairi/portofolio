@@ -61,8 +61,9 @@ const personJsonLd = {
   ],
 };
 
-// Runs before first paint so a saved light theme never flashes dark.
-const themeBootScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+// Runs before first paint so a saved light theme never flashes dark. Reveals start hidden in the
+// server HTML: if none has hydrated after 4s (lost script, slow network), show them all.
+const bootScript = `{const d=document.documentElement.dataset;try{if(localStorage.getItem("theme")==="light")d.theme="light"}catch{}setTimeout(()=>{if(!("hydrated"in d)&&document.querySelector("[data-reveal]"))d.revealAll=""},4000)}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -74,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

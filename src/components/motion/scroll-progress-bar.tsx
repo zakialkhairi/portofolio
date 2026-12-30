@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/motion-provider";
 
@@ -69,10 +69,10 @@ export function ScrollProgressBar() {
 /** "Projects · 64%", on desktop once the hero is behind. */
 export function SectionTelemetry({ label }: { label?: string }) {
   const [past, setPast] = useState(false);
-  const [percent, setPercent] = useState(0);
   const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (value) => setPast(value > 140));
-  useMotionValueEvent(scrollYProgress, "change", (value) => setPercent(Math.round(value * 100)));
+  // A motion value writes its text straight to the DOM, so scrolling renders nothing in React.
+  const percent = useTransform(scrollYProgress, (value) => `· ${Math.round(value * 100)}%`);
 
   return (
     <p
@@ -90,7 +90,7 @@ export function SectionTelemetry({ label }: { label?: string }) {
           {label}
         </motion.span>
       </AnimatePresence>
-      <span>· {percent}%</span>
+      <motion.span>{percent}</motion.span>
     </p>
   );
 }

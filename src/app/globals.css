@@ -212,6 +212,16 @@
   }
 }
 
+/* Set by the boot script in layout.tsx when no reveal hydrated in time. */
+[data-reveal-all] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-reveal-all] [data-shown="false"] .draw-line::after {
+  transform: none;
+}
+
 /* Command palette and toast. Radix keeps the dialog mounted until the closing animation ends. */
 .cmdk-overlay[data-state="open"] {
   animation: fade-in 0.15s ease-out;
