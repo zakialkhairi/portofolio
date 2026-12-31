@@ -14,7 +14,7 @@ export const siteConfig = {
     "Looking for Teams and New Challenges",
   ],
   graduation: "August 2028 (target)",
-  cv: "/Muhammad_Zaki_Al_Khairi_CV_EN.pdf",
+  cv: "https://drive.google.com/file/d/1706-Jpl3RxzKwRcbWbe_1xgUrwXsiGgk/view?usp=drive_link",
   githubLogin: "zakialkhairi",
   location: "DKI Jakarta, Indonesia",
   email: "zakialkhairi16@gmail.com",

@@ -107,7 +107,7 @@ ${project.summary}
 - **Email:** [${siteConfig.email}](mailto:${siteConfig.email})
 - **GitHub:** [${siteConfig.social.github}](${siteConfig.social.github})
 - **LinkedIn:** [${siteConfig.social.linkedin}](${siteConfig.social.linkedin})
-- **CV (PDF):** [${siteUrl}${siteConfig.cv}](${siteUrl}${siteConfig.cv})
+- **CV (PDF):** [${siteConfig.cv}](${siteConfig.cv})
 - **Agent brief:** [${siteUrl}/llms.txt](${siteUrl}/llms.txt)
 
 ## About

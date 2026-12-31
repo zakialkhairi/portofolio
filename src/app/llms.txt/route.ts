@@ -79,7 +79,7 @@ ${list([
   `[Home in Markdown](${siteUrl}/index.md): Plain Markdown mirror of the homepage`,
   `[Projects index](${siteUrl}/projects): Filterable archive of flagship projects and labs`,
   `[Sitemap](${siteUrl}/sitemap.xml): XML index of all public routes`,
-  `[Curriculum Vitae (PDF)](${siteUrl}${siteConfig.cv}): Downloadable resume`,
+  `[Curriculum Vitae (PDF)](${siteConfig.cv}): Downloadable resume`,
 ])}
 
 ## Flagship projects
