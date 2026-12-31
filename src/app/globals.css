@@ -345,44 +345,6 @@
   }
 }
 
-/* Weather Machine active icon motion and popover entrance. */
-@media (prefers-reduced-motion: no-preference) {
-  .weather-orb-active {
-    animation: weather-orb-sway 4.4s ease-in-out infinite;
-    transform-origin: center;
-  }
-
-  .weather-popover {
-    animation: weather-popover-in 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-    transform-origin: top right;
-  }
-}
-
-@keyframes weather-orb-sway {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-
-@keyframes weather-popover-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.97);
-  }
-}
-
-.command-dialog::backdrop {
-  background-color: rgb(0 0 0 / 0.58);
-}
-
-.command-dialog[open]::backdrop {
-  animation: fade-in 0.14s ease-out;
-}
-
 /* 44px touch target on touch screens, compact with a mouse. */
 @utility tap {
   @media (pointer: coarse) {
