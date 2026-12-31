@@ -12,8 +12,8 @@ export type Cat = Point & {
   ranAt: number;
 };
 
-export const CAT_WIDTH = 48;
-export const CAT_HEIGHT = 36;
+export const CAT_WIDTH = 60;
+export const CAT_HEIGHT = 45;
 export const BED_WIDTH = 72;
 export const BED_HEIGHT = 53;
 export const IDLE_MS = 5_000;
@@ -88,7 +88,7 @@ export function pointAt(cat: Cat, pointer: Point, width: number, height: number,
   if (cat.state === "RESTING_ON_BED") return;
   // Kept inside the page, so it never runs on the spot against an edge.
   cat.target = {
-    x: clamp(pointer.x, 16 + CAT_WIDTH / 2, width - 64 + CAT_WIDTH / 2),
+    x: clamp(pointer.x, 16 + CAT_WIDTH / 2, width - 10 - CAT_WIDTH / 2),
     y: clamp(pointer.y, CAT_HEIGHT / 2, height - CAT_HEIGHT / 2),
   };
   cat.movedAt = now;
