@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { globSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
-import { certifications, projects } from "../data/projects.ts";
+import { certifications, labs, projects } from "../data/projects.ts";
 import { dateValue, filterItems, folderFromHash, folderHash, sortItems } from "./explorer.ts";
 
 const item = (name, date, extra = {}) => ({
@@ -53,9 +53,13 @@ test("only the two folder hashes open a folder", () => {
   assert.equal(folderFromHash(""), null);
 });
 
-test("every flagship project and certificate has a picture in media.ts", () => {
+test("every flagship project, lab, and certificate has a picture in media.ts", () => {
   const source = readFileSync("src/data/media.ts", "utf8");
-  for (const key of [...projects.map(({ slug }) => slug), ...certifications.map(({ id }) => id)]) {
+  for (const key of [
+    ...projects.map(({ slug }) => slug),
+    ...labs.map(({ id }) => id),
+    ...certifications.map(({ id }) => id),
+  ]) {
     assert.match(source, new RegExp(`^  "?${key}"?[:,]`, "m"), key);
   }
 });

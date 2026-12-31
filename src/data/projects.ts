@@ -38,10 +38,13 @@ export type Project = {
 };
 
 export type LabItem = {
+  /** Key of its picture in media.ts. */
+  id: string;
   title: string;
   period: string;
   focus: string;
   category: Category;
+  icon?: "globe" | "chip" | "code";
   origin: ProjectOrigin;
   preparation: string;
   summary: string;
@@ -355,6 +358,7 @@ export const projects: Project[] = [
 
 export const labs: LabItem[] = [
   {
+    id: "smart-door-lock",
     title: "AVR Assembly Hardware Modules",
     period: "Apr to May 2026",
     focus: "Embedded Systems",
@@ -362,11 +366,12 @@ export const labs: LabItem[] = [
     origin: "Lecture Project",
     preparation: "Team of 4",
     summary:
-      "Bare-metal ATmega328P programs covering an Arduino-based Smart Door Lock (group project), I2C/TWI master-slave sensor communication, ADC photoresistor control, buzzer output, and UART serial telemetry.",
+      "Bare-metal ATmega328P programs covering an Arduino-based Smart Door Lock with multi-mode password access, hardware interrupts, timer-based lockout, direct register control, I2C/TWI sensor communication, ADC, and UART serial monitoring.",
     stack: ["AVR Assembly", "ATmega328P", "I2C/TWI", "UART"],
     repoUrl: null,
   },
   {
+    id: "16-bitonic-sorting",
     title: "16-Channel Bitonic Sorting Network",
     period: "Dec 2025",
     focus: "Digital Systems",
@@ -377,6 +382,33 @@ export const labs: LabItem[] = [
       "Team-built parallel hardware sorting network using Bitonic Sort in VHDL, simulated in ModelSim and synthesized in Quartus for Intel FPGA.",
     stack: ["VHDL", "Intel FPGA", "ModelSim / Quartus"],
     repoUrl: "https://github.com/Hadar15/Kelompok10_FINPRO_PSD",
+  },
+  {
+    id: "is-there-anyone",
+    title: "Is There Anyone?",
+    period: "2025",
+    focus: "Object-Oriented Programming",
+    category: "Full-Stack",
+    icon: "code",
+    origin: "Lecture Project",
+    preparation: "Team",
+    summary:
+      "2D top-down indie horror escape game built in Java using object-oriented inheritance, encapsulation, mission progression, ghost avoidance, and a multi-state game loop.",
+    stack: ["Java", "OOP"],
+    repoUrl: null,
+  },
+  {
+    id: "fast",
+    title: "FAST (Flood Alert System)",
+    period: "2024",
+    focus: "Digital Electronics",
+    category: "Systems & IoT",
+    origin: "Lecture Project",
+    preparation: "Team",
+    summary:
+      "Hardware flood early warning system using an HC-SR04 ultrasonic sensor, IC 555 timer, NOR gate latch, binary counter, LED and buzzer alerts, and a 7-segment event counter validated in Proteus.",
+    stack: ["HC-SR04", "IC 555 Timer", "NOR Gate Latch", "7-Segment Display", "Proteus"],
+    repoUrl: null,
   },
 ];
 

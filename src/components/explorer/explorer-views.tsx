@@ -20,11 +20,18 @@ export function StatusPill({ status }: { status: string | null }) {
   );
 }
 
-/** 16:10 frame. Certificates are square badges, so they are shown whole. Labs show their file icon. */
+/** 16:10 frame. Certificates and near-square diagrams stay whole so labels and wiring are never cropped. */
 export function Thumbnail({ item, alt, sizes }: { item: ExplorerItem; alt: string; sizes: string }) {
   const frame = "aspect-[16/10] w-full rounded-md border border-edge-strong";
+  const contain =
+    item.kind === "certificate" || (item.image ? item.image.width / item.image.height < 1.25 : false);
   return item.image ? (
-    <Image src={item.image} alt={alt} sizes={sizes} className={`${frame} ${item.kind === "certificate" ? "bg-surface object-contain p-2" : "object-cover"}`} />
+    <Image
+      src={item.image}
+      alt={alt}
+      sizes={sizes}
+      className={`${frame} ${contain ? (item.kind === "certificate" ? "bg-surface object-contain p-2" : "bg-surface object-contain") : "object-cover"}`}
+    />
   ) : (
     <span className={`${frame} flex items-center justify-center bg-surface`}>
       <FileIcon icon={item.icon} className="size-7 text-fg-subtle" />

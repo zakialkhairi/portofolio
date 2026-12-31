@@ -1,4 +1,4 @@
-import { CERTIFICATE_IMAGES, PROJECT_IMAGES } from "@/data/media";
+import { CERTIFICATE_IMAGES, LAB_IMAGES, PROJECT_IMAGES } from "@/data/media";
 import {
   type Category,
   certifications,
@@ -7,7 +7,6 @@ import {
   STATUS_LABELS,
 } from "@/data/projects";
 import type { ExplorerItem, FolderId } from "@/lib/explorer";
-import { pad } from "@/lib/pad";
 
 const CATEGORY_ICONS: Record<Category, ExplorerItem["icon"]> = {
   "Full-Stack": "globe",
@@ -39,11 +38,11 @@ export const archive: Record<FolderId, ExplorerItem[]> = {
       }),
     ),
     ...labs.map(
-      ({ title, period, category, origin, preparation, summary, repoUrl }, index): ExplorerItem => ({
+      ({ id, title, period, category, icon, origin, preparation, summary, repoUrl }): ExplorerItem => ({
         ...noLinks,
-        id: `lab-${pad(index + 1)}`,
+        id,
         kind: "lab",
-        icon: CATEGORY_ICONS[category],
+        icon: icon ?? CATEGORY_ICONS[category],
         name: title,
         // Coursework with an end date, so it is done.
         status: STATUS_LABELS.COMPLETED,
@@ -51,6 +50,7 @@ export const archive: Record<FolderId, ExplorerItem[]> = {
         type: origin,
         detail: preparation,
         summary,
+        image: LAB_IMAGES[id],
         href: "/projects#labs",
         repoUrl,
       }),
