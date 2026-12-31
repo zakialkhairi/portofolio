@@ -4,8 +4,10 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ScrollProgressBar, SectionTelemetry, useActiveSection } from "@/components/motion/scroll-progress-bar";
+import { CommandPalette } from "@/components/shell/command-palette";
 import { Logo } from "@/components/shell/logo";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
+import { WeatherMachineToggle } from "@/components/weather/weather-machine-toggle";
 import { navItems, siteConfig } from "@/data/site-config";
 import { scrollInPage } from "@/lib/scroll-in-page";
 
@@ -66,8 +68,10 @@ export function SiteHeader() {
 
         <Nav />
 
-        <div className="-mr-1 justify-self-end">
+        <div className="-mr-1 flex items-center gap-1 justify-self-end">
+          <WeatherMachineToggle />
           <ThemeToggle />
+          <CommandPalette />
         </div>
       </div>
       <ScrollProgressBar />

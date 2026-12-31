@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import ccnaItn from "@/images/certificates/CCNAITN.png";
 import ccnaSrwe from "@/images/certificates/CCNASRWE.png";
 import redhatRh104 from "@/images/certificates/RH-LINUX-FUNDAMENTAL.png";
+import weatherMachine from "@/images/elements/weather-machine.png";
 import esp32SolarBms from "@/images/projects/esp32-solar-bms.svg";
 import lintara from "@/images/projects/lntara.png";
 import multimodalRoute from "@/images/projects/multimodal-route.svg";
@@ -88,3 +89,6 @@ export const STACK_ICONS: ImageMap = {
   Gemini: gemini,
   "T3 Code": t3,
 };
+
+/** Interactive pixel-art assets used in chrome controls. */
+export const WEATHER_MACHINE_IMAGE: StaticImageData = weatherMachine;

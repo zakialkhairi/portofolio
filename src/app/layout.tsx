@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { PanelSeparator } from "@/components/shell/panel-separator";
 import { SiteHeader } from "@/components/shell/site-header";
+import { WeatherProvider } from "@/components/weather/weather-provider";
 import { siteConfig } from "@/data/site-config";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -101,13 +102,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <MotionProvider>
-          <div className="relative flex min-h-dvh flex-col overflow-x-clip">
-            <SiteHeader />
-            <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
-              {children}
-              <PanelSeparator />
+          <WeatherProvider>
+            <div className="relative flex min-h-dvh flex-col overflow-x-clip">
+              <SiteHeader />
+              <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col border-x border-edge">
+                {children}
+                <PanelSeparator />
+              </div>
             </div>
-          </div>
+          </WeatherProvider>
         </MotionProvider>
       </body>
     </html>
