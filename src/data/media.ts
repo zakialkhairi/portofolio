@@ -7,7 +7,7 @@ import fast from "@/images/projects/fast.png";
 import isThereAnyone from "@/images/projects/is-there-anyone.png";
 import lintara from "@/images/projects/lntara.png";
 import ntd from "@/images/projects/ntd.png";
-import smartDoorLock from "@/images/projects/smart-door-lock.png";
+import smartDoorLock from "@/images/projects/smart-door-lock.jpeg";
 import solarTracker from "@/images/projects/solar-tracker.jpeg";
 import drizzle from "@/images/stacks/backend-data/drizzle.png";
 import express from "@/images/stacks/backend-data/express.png";
