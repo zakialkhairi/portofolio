@@ -39,7 +39,7 @@ Ringkasan item terbuka sebelum atau sesudah rilis (detail lengkap di [`docs/TODO
   - `PRJ-03` NTD (Group 11): konfirmasi izin tautan repo & live URL sebelum dimasukkan.
   - `LAB-01`: tambahkan `repoUrl` bila repositori sudah publik.
 - [ ] **Konfirmasi Fakta, Tanggal & CV PDF:**
-  - Konfirmasi email publik (`zakialkhairi16@gmail.com`), tahun masuk UI (`2023` vs `2024`), periode Asisten Dosen *Matematika Lanjut*, serta status entri CV (IME FTUI, SMA Negeri 8 Jakarta, CCNA ITN, Red Hat RH104).
+  - Konfirmasi email publik (`zakialkhairi16@gmail.com`), tahun masuk UI (`2023` vs `2024`), serta status entri CV (IME FTUI, SMA Negeri 8 Jakarta, CCNA ITN, Red Hat RH104).
   - Perbarui `public/Muhammad_Zaki_Al_Khairi_CV_EN.pdf` agar memuat peran TA dan Lintara (tanpa nomor telepon pribadi atau NPM).
   - Arsipkan atau perbarui `AGENTS.md` agar tidak bertentangan dengan token visual [`docs/FIGMA_TOKENS_EXTRACTED.md`](./FIGMA_TOKENS_EXTRACTED.md).
 - [ ] **Tindak Lanjut Temuan Privasi (`C-1` di `docs/AUDIT_REPORT_V2.md`):** Selesaikan item di luar repositori kode sesuai catatan pemilik.

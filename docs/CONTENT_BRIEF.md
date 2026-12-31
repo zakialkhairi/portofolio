@@ -54,7 +54,7 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 ### Quick Highlights (3 concise bullets)
 - **Coursework focus:** Operating Systems, Computer Networks, Network Security, Real-Time Systems & IoT, Embedded Systems, Database Systems, and Modern Computer Architecture.
 - **Credential:** CCNA: Switching, Routing, and Wireless Essentials — Cisco Networking Academy (May 2026).
-- **Teaching:** Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*), Universitas Indonesia `[VERIFY_DATES]`.
+- **Teaching:** Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*), Universitas Indonesia, Aug 2026 to Dec 2026.
 
 ---
 
@@ -167,7 +167,7 @@ Bullets about the person. No projects, no internship line (Zaki, 2026-12-30).
 ## 8. Experience, Education & Certifications
 
 ### Experience
-- **Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*)** · Universitas Indonesia `[VERIFY_DATES: e.g., Semester / Year]`
+- **Teaching Assistant — Advanced Mathematics (*Matematika Lanjut*)** · Universitas Indonesia · Aug 2026 to Dec 2026
   - Graded assignments, quizzes, and exams, and assisted with evaluation problem variations `[VERIFY_EXACT_RESPONSIBILITIES]`.
   - *(Note: Do NOT list pending internship applications as completed experience.)*
 

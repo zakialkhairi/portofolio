@@ -440,7 +440,7 @@ export const experience: ExperienceItem[] = [
   {
     role: "Teaching Assistant, Advanced Mathematics (Matematika Lanjut)",
     organization: "Universitas Indonesia",
-    period: null,
+    period: "Aug 2026 to Dec 2026",
     highlights: [],
   },
   {
