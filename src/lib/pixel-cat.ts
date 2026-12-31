@@ -34,10 +34,10 @@ export const getBedRestPoint = (bed: Point): Point => ({
   y: bed.y + BED_HEIGHT * 0.38,
 });
 
-/** Where the bed starts. The component has the same corner in its classes, for the first paint. */
+/** Where the bed starts, above the bottom hatch separator. Matches the initial classes in PixelCatCompanion. */
 export const bedCornerOf = (width: number, height: number): Point => ({
   x: width - BED_WIDTH - 24,
-  y: height - BED_HEIGHT - 20,
+  y: height - BED_HEIGHT - 40,
 });
 
 /** Keeps the whole bed on the page and below the header. */

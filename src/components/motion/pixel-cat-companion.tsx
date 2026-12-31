@@ -202,7 +202,7 @@ export function PixelCatCompanion() {
       {/* The shadows are on the wrappers. On the image itself, Chrome blurs it at 125% to 175%. */}
       <div
         ref={bedElement}
-        className={`absolute right-6 bottom-5 z-20 touch-none drop-shadow-[0_2px_2px_rgb(0_0_0/0.25)] ${bedClasses}`}
+        className={`absolute right-6 bottom-10 z-20 touch-none drop-shadow-[0_2px_2px_rgb(0_0_0/0.25)] ${bedClasses}`}
       >
         <img
           src={`/sprites/cat/bed-${isOnBed ? `occupied-${bedFacing}` : "empty"}.png`}
