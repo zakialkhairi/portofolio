@@ -3,12 +3,12 @@ import ccnaItn from "@/images/certificates/CCNAITN.png";
 import ccnaSrwe from "@/images/certificates/CCNASRWE.png";
 import redhatRh104 from "@/images/certificates/RH-LINUX-FUNDAMENTAL.png";
 import bitonicSorting from "@/images/projects/16-bitonic-sorting.png";
-import esp32SolarBms from "@/images/projects/esp32-solar-bms.svg";
 import fast from "@/images/projects/fast.png";
 import isThereAnyone from "@/images/projects/is-there-anyone.png";
 import lintara from "@/images/projects/lntara.png";
-import multimodalRoute from "@/images/projects/multimodal-route.svg";
+import ntd from "@/images/projects/ntd.png";
 import smartDoorLock from "@/images/projects/smart-door-lock.png";
+import solarTracker from "@/images/projects/solar-tracker.jpeg";
 import drizzle from "@/images/stacks/backend-data/drizzle.png";
 import express from "@/images/stacks/backend-data/express.png";
 import mysql from "@/images/stacks/backend-data/mysql.png";
@@ -47,8 +47,8 @@ type ImageMap = Record<string, StaticImageData | undefined>;
 /** Keyed by project slug. */
 export const PROJECT_IMAGES: ImageMap = {
   lintara,
-  "esp32-smart-solar-tracker": esp32SolarBms,
-  ntd: multimodalRoute,
+  "esp32-smart-solar-tracker": solarTracker,
+  ntd,
 };
 
 /** Keyed by lab id. */

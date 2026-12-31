@@ -391,7 +391,7 @@ export const labs: LabItem[] = [
     category: "Full-Stack",
     icon: "code",
     origin: "Lecture Project",
-    preparation: "Team",
+    preparation: "Team of 4",
     summary:
       "2D top-down indie horror escape game built in Java using object-oriented inheritance, encapsulation, mission progression, ghost avoidance, and a multi-state game loop.",
     stack: ["Java", "OOP"],
@@ -404,7 +404,7 @@ export const labs: LabItem[] = [
     focus: "Digital Electronics",
     category: "Systems & IoT",
     origin: "Lecture Project",
-    preparation: "Team",
+    preparation: "Team of 4",
     summary:
       "Hardware flood early warning system using an HC-SR04 ultrasonic sensor, IC 555 timer, NOR gate latch, binary counter, LED and buzzer alerts, and a 7-segment event counter validated in Proteus.",
     stack: ["HC-SR04", "IC 555 Timer", "NOR Gate Latch", "7-Segment Display", "Proteus"],

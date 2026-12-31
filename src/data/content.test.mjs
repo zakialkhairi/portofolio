@@ -77,7 +77,7 @@ test("archive project origin and preparation metadata match expected records", (
     ["NTD (Navigation of Transportation for Disabled)", "Lecture Project", "Team of 3"],
     ["AVR Assembly Hardware Modules", "Lecture Project", "Team of 4"],
     ["16-Channel Bitonic Sorting Network", "Lecture Project", "Team of 4"],
-    ["Is There Anyone?", "Lecture Project", "Team"],
-    ["FAST (Flood Alert System)", "Lecture Project", "Team"],
+    ["Is There Anyone?", "Lecture Project", "Team of 4"],
+    ["FAST (Flood Alert System)", "Lecture Project", "Team of 4"],
   ]);
 });
