@@ -86,7 +86,7 @@ export function ExplorerPreview({ item, onClose }: { item: ExplorerItem; onClose
           <p className="body-sm mt-3">{item.summary}</p>
         )}
         <p className="mt-3 text-sm leading-5 text-fg-subtle">
-          {isCertificate ? "Issued by " : ""}
+          {isCertificate ? "Issued by " : "Preparation: "}
           {item.detail}
         </p>
       </motion.div>

@@ -9,6 +9,8 @@ export const STATUS_LABELS: Record<ProjectStatus, string> = {
 export const categories = ["Full-Stack", "Systems & IoT", "Security & AI"] as const;
 export type Category = (typeof categories)[number];
 
+export type ProjectOrigin = "Solo Project" | "Lecture Project";
+
 /** null marks a fact that is still open in docs/TODO_LINKS.md. The UI leaves it out. */
 export type Project = {
   slug: string;
@@ -16,6 +18,8 @@ export type Project = {
   role: string;
   year: number;
   type: string;
+  origin: ProjectOrigin;
+  preparation: string;
   status: ProjectStatus | null;
   category: Category;
   summary: string;
@@ -38,6 +42,8 @@ export type LabItem = {
   period: string;
   focus: string;
   category: Category;
+  origin: ProjectOrigin;
+  preparation: string;
   summary: string;
   stack: string[];
   repoUrl: string | null;
@@ -78,6 +84,8 @@ export const projects: Project[] = [
     role: "Solo Developer",
     year: 2026,
     type: "Solo Project · Full-Stack Web",
+    origin: "Solo Project",
+    preparation: "Solo",
     status: "ACTIVE",
     category: "Full-Stack",
     summary:
@@ -172,6 +180,8 @@ export const projects: Project[] = [
     role: "Firmware & IoT Systems Engineer (Team Project)",
     year: 2026,
     type: "Team Project · Real-Time Systems & IoT",
+    origin: "Lecture Project",
+    preparation: "Team of 4",
     status: "COMPLETED",
     category: "Systems & IoT",
     summary:
@@ -250,6 +260,8 @@ export const projects: Project[] = [
     role: "AI/Data Engineer & QA Lead (Group 11)",
     year: 2026,
     type: "Software Engineering Project · Team of Three",
+    origin: "Lecture Project",
+    preparation: "Team of 3",
     status: "COMPLETED",
     category: "Security & AI",
     summary:
@@ -347,6 +359,8 @@ export const labs: LabItem[] = [
     period: "Apr to May 2026",
     focus: "Embedded Systems",
     category: "Systems & IoT",
+    origin: "Lecture Project",
+    preparation: "Team of 4",
     summary:
       "Bare-metal ATmega328P programs covering an Arduino-based Smart Door Lock (group project), I2C/TWI master-slave sensor communication, ADC photoresistor control, buzzer output, and UART serial telemetry.",
     stack: ["AVR Assembly", "ATmega328P", "I2C/TWI", "UART"],
@@ -357,6 +371,8 @@ export const labs: LabItem[] = [
     period: "Dec 2025",
     focus: "Digital Systems",
     category: "Systems & IoT",
+    origin: "Lecture Project",
+    preparation: "Team of 4",
     summary:
       "Team-built parallel hardware sorting network using Bitonic Sort in VHDL, simulated in ModelSim and synthesized in Quartus for Intel FPGA.",
     stack: ["VHDL", "Intel FPGA", "ModelSim / Quartus"],

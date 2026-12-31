@@ -46,7 +46,7 @@ export const columns = (folder: FolderId): { key: SortKey; label: string; classN
   { key: "status", label: "Status", className: "w-28 @max-lg:hidden" },
   { key: "date", label: "Date", className: "w-34 @max-lg:hidden" },
   { key: "type", label: "Type", className: "w-44 @max-[52.5rem]:hidden" },
-  { key: "detail", label: folder === "projects" ? "Stack" : "Issuer", className: "w-40 @max-[52.5rem]:hidden" },
+  { key: "detail", label: folder === "projects" ? "Preparation" : "Issuer", className: "w-40 @max-[52.5rem]:hidden" },
 ];
 
 type DetailsViewProps = ViewProps & {
@@ -106,7 +106,7 @@ export function DetailsView({ folder, items, selected, onSelect, sort, onSort }:
                   <span className="meta-mono block @lg:hidden">
                     {[item.status, item.date].filter(Boolean).join(" · ")}
                   </span>
-                  {/* Stands in for the Type and Stack or Issuer columns while they are dropped. */}
+                  {/* Stands in for the Type and Preparation or Issuer columns while they are dropped. */}
                   <span className="block truncate text-xs leading-5 text-fg-subtle @[52.5rem]:hidden">
                     {item.type} · {item.detail}
                   </span>

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { notes } from "./notes.ts";
-import { certifications, education, projects, stack, stackLinks } from "./projects.ts";
+import { certifications, education, labs, projects, stack, stackLinks } from "./projects.ts";
 import { siteConfig } from "./site-config.ts";
 
 // Copy rules from docs/CONTENT_BRIEF.md: banned words, no em dash, no open marker, no phone number.
@@ -63,4 +63,19 @@ test("every stack item links to a website, and no link is left over", () => {
 test("layout JSON-LD exposes no telephone field", () => {
   const layoutSource = readFileSync("src/app/layout.tsx", "utf8");
   assert.doesNotMatch(layoutSource, /"telephone"|telephone:/i);
+});
+
+test("archive project origin and preparation metadata match expected records", () => {
+  const entries = [...projects, ...labs].map(({ title, origin, preparation }) => [
+    title,
+    origin,
+    preparation,
+  ]);
+  assert.deepEqual(entries, [
+    ["Lintara", "Solo Project", "Solo"],
+    ["ESP32 Smart Solar Tracker & BMS", "Lecture Project", "Team of 4"],
+    ["NTD (Navigation of Transportation for Disabled)", "Lecture Project", "Team of 3"],
+    ["AVR Assembly Hardware Modules", "Lecture Project", "Team of 4"],
+    ["16-Channel Bitonic Sorting Network", "Lecture Project", "Team of 4"],
+  ]);
 });

@@ -21,7 +21,7 @@ const noLinks = { href: null, liveUrl: null, repoUrl: null, credentialUrl: null 
 export const archive: Record<FolderId, ExplorerItem[]> = {
   projects: [
     ...projects.map(
-      ({ slug, title, status, year, category, stack, summary, liveUrl, repoUrl }): ExplorerItem => ({
+      ({ slug, title, status, year, category, origin, preparation, summary, liveUrl, repoUrl }): ExplorerItem => ({
         ...noLinks,
         id: slug,
         kind: "flagship",
@@ -29,8 +29,8 @@ export const archive: Record<FolderId, ExplorerItem[]> = {
         name: title,
         status: status && STATUS_LABELS[status],
         date: String(year),
-        type: `Flagship · ${category}`,
-        detail: stack.join(", "),
+        type: origin,
+        detail: preparation,
         summary,
         image: PROJECT_IMAGES[slug],
         href: `/projects/${slug}`,
@@ -39,7 +39,7 @@ export const archive: Record<FolderId, ExplorerItem[]> = {
       }),
     ),
     ...labs.map(
-      ({ title, period, category, stack, summary, repoUrl }, index): ExplorerItem => ({
+      ({ title, period, category, origin, preparation, summary, repoUrl }, index): ExplorerItem => ({
         ...noLinks,
         id: `lab-${pad(index + 1)}`,
         kind: "lab",
@@ -48,8 +48,8 @@ export const archive: Record<FolderId, ExplorerItem[]> = {
         // Coursework with an end date, so it is done.
         status: STATUS_LABELS.COMPLETED,
         date: period,
-        type: `Lab · ${category}`,
-        detail: stack.join(", "),
+        type: origin,
+        detail: preparation,
         summary,
         href: "/projects#labs",
         repoUrl,

@@ -12,7 +12,7 @@ export type ExplorerItem = {
   status: string | null;
   date: string;
   type: string;
-  /** Stack of a project, issuer of a certificate. */
+  /** Preparation format of a project, issuer of a certificate. */
   detail: string;
   summary: string | null;
   image?: StaticImageData;
