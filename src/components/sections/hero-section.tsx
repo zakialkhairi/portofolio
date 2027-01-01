@@ -25,7 +25,12 @@ export function HeroSection() {
           />
         </div>
         <p className="border-t border-edge px-3 py-1.5 text-[0.9375rem] leading-5 text-pretty text-fg-muted max-sm:col-span-2 sm:px-4 sm:py-1.5">
-          {siteConfig.role}
+          <ScrambleText
+            text={siteConfig.role}
+            startDelay={140}
+            duration={700}
+            frameInterval={38}
+          />
         </p>
       </div>
     </section>
