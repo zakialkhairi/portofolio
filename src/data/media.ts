@@ -2,6 +2,8 @@ import type { StaticImageData } from "next/image";
 import ccnaItn from "@/images/certificates/CCNAITN.png";
 import ccnaSrwe from "@/images/certificates/CCNASRWE.png";
 import redhatRh104 from "@/images/certificates/RH-LINUX-FUNDAMENTAL.png";
+import avatarPixel from "@/images/profile/zakialkhairi-8bit.png";
+import avatarReal from "@/images/profile/zakialkhairi.jpeg";
 import bitonicSorting from "@/images/projects/16-bitonic-sorting.png";
 import fast from "@/images/projects/fast.png";
 import isThereAnyone from "@/images/projects/is-there-anyone.png";
@@ -43,6 +45,10 @@ import t3 from "@/images/stacks/tooling-security/t3.png";
 
 /** A missing key is fine: the site then shows an icon instead. How to swap: src/images/README.md */
 type ImageMap = Record<string, StaticImageData | undefined>;
+
+/** Profile avatars used by the Hero auto-switcher. */
+export const AVATAR_REAL: StaticImageData = avatarReal;
+export const AVATAR_PIXEL: StaticImageData = avatarPixel;
 
 /** Keyed by project slug. */
 export const PROJECT_IMAGES: ImageMap = {
