@@ -28,7 +28,7 @@ export function HeroSection() {
         </div>
         <div aria-hidden="true" className="hidden sm:block sm:min-h-6" />
         <div className="flex min-w-0 items-center px-3 py-1.5 sm:border-t sm:border-edge sm:px-4 sm:py-1">
-          <h1 id="hero-title" className="title-page sm:leading-[1.1]">
+          <h1 id="hero-title" className="title-page font-semibold sm:leading-[1.1]">
             {siteConfig.name}
           </h1>
         </div>
