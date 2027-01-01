@@ -1,5 +1,6 @@
 import { ArrowUpRight, Clock, FileText, GraduationCap, type LucideIcon, Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { CopyEmail } from "@/components/shell/copy-email";
 import { LiveClockWib } from "@/components/shell/live-clock-wib";
@@ -33,7 +34,12 @@ export function OverviewSection() {
         <SectionReveal>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-2.5 px-4 py-4 sm:grid-cols-[3fr_2fr]">
             <Fact term="Studies" Icon={GraduationCap}>
-              {siteConfig.studies}
+              <ScrambleText
+                text={siteConfig.studies}
+                startDelay={140}
+                duration={780}
+                frameInterval={38}
+              />
             </Fact>
             <Fact term="Location" Icon={MapPin}>
               {siteConfig.location}

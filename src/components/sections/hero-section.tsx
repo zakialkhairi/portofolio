@@ -1,5 +1,6 @@
 import { MagneticHeroStatus } from "@/components/motion/magnetic-hero-status";
 import { ProfileAvatarSwitcher } from "@/components/motion/profile-avatar-switcher";
+import { ScrambleText } from "@/components/motion/scramble-text";
 import { siteConfig } from "@/data/site-config";
 
 export function HeroSection() {
@@ -13,9 +14,15 @@ export function HeroSection() {
         </div>
         <div aria-hidden="true" className="hidden sm:block sm:min-h-6" />
         <div className="flex min-w-0 items-center px-3 py-1.5 sm:border-t sm:border-edge sm:px-4 sm:py-1">
-          <h1 id="hero-title" className="title-page font-semibold sm:leading-[1.1]">
-            {siteConfig.name}
-          </h1>
+          <ScrambleText
+            as="h1"
+            id="hero-title"
+            text={siteConfig.name}
+            startDelay={0}
+            duration={680}
+            frameInterval={40}
+            className="title-page w-full font-semibold sm:leading-[1.1]"
+          />
         </div>
         <p className="border-t border-edge px-3 py-1.5 text-[0.9375rem] leading-5 text-pretty text-fg-muted max-sm:col-span-2 sm:px-4 sm:py-1.5">
           {siteConfig.role}
