@@ -33,7 +33,7 @@ export function OverviewSection() {
         <SectionReveal>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-2.5 px-4 py-4 sm:grid-cols-[3fr_2fr]">
             <Fact term="Studies" Icon={GraduationCap}>
-              {siteConfig.studies}
+              Universitas Indonesia
             </Fact>
             <Fact term="Location" Icon={MapPin}>
               {siteConfig.location}
