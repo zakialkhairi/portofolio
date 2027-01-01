@@ -8,21 +8,26 @@ import { EASE } from "@/components/motion/section-reveal";
 import { AVATAR_PIXEL, AVATAR_REAL } from "@/data/media";
 
 const SWITCH_INTERVAL_MS = 5000;
-const TRANSITION_DURATION_S = 0.45;
+const FLIP_DURATION_S = 0.72;
 const AVATAR_SIZES = "(max-width: 639px) 80px, 104px";
+
+const FACE_CLASS =
+  "pointer-events-none absolute inset-0 overflow-hidden rounded-full border border-edge ring-1 ring-inset ring-white/10 light:ring-black/10 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]";
 
 type ProfileAvatarSwitcherProps = {
   name: string;
 };
 
 /**
- * Hero avatar that alternates between the real portrait and its 8-bit version every 5 seconds.
- * Starts on the real photo during SSR, pauses while the tab is hidden, and allows instant manual toggle.
+ * Hero avatar that flips like a 3D vertical coin between the real portrait and pixel version
+ * every 5 seconds. Starts on the real photo during SSR, pauses when hidden, and toggles on click.
  */
 export function ProfileAvatarSwitcher({ name }: ProfileAvatarSwitcherProps) {
   const reduced = usePrefersReducedMotion();
-  const [isPixel, setIsPixel] = useState(false);
+  const [flipCount, setFlipCount] = useState(0);
   const [timerReset, setTimerReset] = useState(0);
+
+  const isPixel = flipCount % 2 === 1;
 
   useEffect(() => {
     if (reduced) return;
@@ -40,7 +45,7 @@ export function ProfileAvatarSwitcher({ name }: ProfileAvatarSwitcherProps) {
       if (document.visibilityState !== "visible") return;
       stop();
       intervalId = window.setInterval(() => {
-        setIsPixel((prev) => !prev);
+        setFlipCount((count) => count + 1);
       }, SWITCH_INTERVAL_MS);
     };
 
@@ -59,7 +64,7 @@ export function ProfileAvatarSwitcher({ name }: ProfileAvatarSwitcherProps) {
   }, [reduced, timerReset]);
 
   function handleToggle() {
-    setIsPixel((prev) => !prev);
+    setFlipCount((count) => count + 1);
     setTimerReset((count) => count + 1);
   }
 
@@ -69,62 +74,42 @@ export function ProfileAvatarSwitcher({ name }: ProfileAvatarSwitcherProps) {
         type="button"
         onClick={handleToggle}
         aria-pressed={isPixel}
-        aria-label={`Switch avatar style for ${name} (currently ${isPixel ? "8-Bit" : "Photo"})`}
-        title="Switch avatar style (Photo / 8-Bit)"
-        className="group relative block size-full cursor-pointer overflow-hidden rounded-full ring-1 ring-inset ring-white/10 light:ring-black/10"
+        aria-label={`Switch portrait style for ${name}`}
+        className="relative block size-full cursor-pointer rounded-full [perspective:900px]"
       >
-        <Image
-          src={AVATAR_REAL}
-          alt={`Portrait of ${name}`}
-          sizes={AVATAR_SIZES}
-          preload
-          fetchPriority="high"
-          draggable={false}
-          className="size-full object-cover object-center select-none"
-        />
-
         <motion.div
-          aria-hidden="true"
           initial={false}
-          animate={
-            reduced
-              ? {
-                  opacity: isPixel ? 1 : 0,
-                  clipPath: "inset(0% 0% 0% 0%)",
-                }
-              : isPixel
-                ? {
-                    opacity: 1,
-                    clipPath: ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"],
-                  }
-                : {
-                    opacity: 0,
-                    clipPath: "inset(0% 0% 100% 0%)",
-                  }
-          }
+          animate={{ rotateY: reduced ? (isPixel ? 180 : 0) : flipCount * 180 }}
           transition={{
-            duration: reduced ? 0 : TRANSITION_DURATION_S,
+            duration: reduced ? 0 : FLIP_DURATION_S,
             ease: EASE,
           }}
-          className="pointer-events-none absolute inset-0"
+          className="relative size-full [transform-style:preserve-3d]"
         >
-          <Image
-            src={AVATAR_PIXEL}
-            alt=""
-            sizes={AVATAR_SIZES}
-            preload
-            unoptimized
-            draggable={false}
-            className="size-full object-cover object-center [image-rendering:pixelated] select-none"
-          />
-        </motion.div>
+          <span className={`${FACE_CLASS} [transform:rotateY(0deg)]`}>
+            <Image
+              src={AVATAR_REAL}
+              alt={`Portrait of ${name}`}
+              sizes={AVATAR_SIZES}
+              preload
+              fetchPriority="high"
+              draggable={false}
+              className="size-full object-cover object-center select-none"
+            />
+          </span>
 
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-sm bg-zinc-950/75 px-1.5 py-0.5 font-mono text-[9px] leading-none tracking-wider text-zinc-200 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          {isPixel ? "8-BIT" : "RAW"}
-        </span>
+          <span aria-hidden="true" className={`${FACE_CLASS} [transform:rotateY(180deg)]`}>
+            <Image
+              src={AVATAR_PIXEL}
+              alt=""
+              sizes={AVATAR_SIZES}
+              preload
+              unoptimized
+              draggable={false}
+              className="size-full object-cover object-center [image-rendering:pixelated] select-none"
+            />
+          </span>
+        </motion.div>
       </button>
     </div>
   );
